@@ -169,6 +169,14 @@ Esecuzione e script (confermati il 22 novembre 2026):
   altrimenti RTS 1); convessità respinta → FDH. Livello 5%. set.seed(20261122).
   Intervalli con dea.subsample / fdh.subsample e subsample.sizes = NULL (ottimizzazione automatica
   di Simar e Wilson 2011a, come raccomanda il FEAR-chapter).
+- 14 (idea B, dal 28/11, sempre eseguito tra 13 e 15): efficienza condizionata a
+  Z = lag_log_teaching_load con dati, input, output e stimatore di 12 (letti dalle sue tabelle);
+  dea documentata con XREF/YREF = osservazioni con |z_j − z_i| <= h; R = λ(x,y|z)/λ(x,y), lo
+  script si ferma se λ condizionato < 1 o R > 1. Bandwidth: stats::bw.SJ(Z) × √5 (semiampiezza
+  Epanechnikov) × (1 + n^(−1/(p+q))) di Daraio e Simar (2005), più h × 0,5 e h × 2; flag < 10
+  vicini e < 5 altri atenei (il secondo è quello rilevante). test.sep.cont.fast, NSPLIT 1000,
+  seed 20261122: usa una bandwidth sua, un solo esito. Controllo con FEAR:::dea.cond solo sotto
+  RUN_SENSITIVITY; bw.condeff e fdh.cond mai.
 - Outlier: analisi principale con tutte le osservazioni (si tolgono solo errori di dati verificati);
   la versione senza gli outlier segnalati da ap si fa sempre come robustezza in 13.
 - 13 (robustezze della frontiera): R1–R3 frontiera per anno, R4 costi nominali, R5 docenti +
@@ -243,6 +251,18 @@ Esecuzione e script (confermati il 22 novembre 2026):
     .fast e stimatore (DEA CRS) invariati. In 10 nuova colonna (8) = (6) + lag_log_phd, solo
     robustezza; la principale resta identica a 06. In 07 phd entra nei mancanti, nelle
     descrittive e nelle note dati; in 16 nuovo nodo PhD students con frecce tratteggiate.
+15. (28 novembre 2026) Idea B realizzata in g4/14 prima della conferma della prof, su decisione
+    di Stefano, e sempre eseguita (non dietro un interruttore). Rispetto al piano (f):
+    - bandwidth basata sui dati (stats::bw.SJ su Z, convertita in semiampiezza Epanechnikov
+      con √5, espansa con 1 + n^(−1/(p+q))) invece di "una bandwidth dichiarata"; globale invece
+      del k-NN locale di Daraio e Simar, per semplicità;
+    - FEAR non ha funzioni documentate per l'efficienza condizionata: si usa dea documentata
+      con XREF/YREF; FEAR:::dea.cond (interna) solo come controllo sotto RUN_SENSITIVITY;
+    - il test di separabilità usa una bandwidth sua: un solo esito, non uno per bandwidth;
+    - nuova nota sull'effetto di bordo (agli estremi di Z le finestre sono piccole e R cala
+      in parte meccanicamente).
+    Inoltre: fig_13 con layout a larghezze 1,7:1 (titolo dell'asse non più tagliato; tabelle
+    invariate); 15 collega figura e tabelle di 14 nell'indice HTML.
 
 ## Piano: lavoro comune (prima della scelta tra idea A e B)
 Blocco 1: dati e benchmark del template
@@ -277,8 +297,12 @@ Poi, scelta ancora da fare con il gruppo:
 - Idea B, didattica come condizione Z:
   - efficienza condizionata calcolata con dea/fdh/orderm limitando il riferimento (XREF/YREF)
     agli atenei con Z vicino (correzione del 23 novembre 2026: in FEAR cdea/cfdh NON sono
-    stimatori condizionati ma DEA/FDH con rendimenti costanti; FEAR 5.0 non ha una funzione
-    pronta per l'efficienza condizionata);
+    stimatori condizionati ma DEA/FDH con rendimenti costanti. Aggiornamento del 28 novembre
+    2026: FEAR 5.0 non ha funzioni documentate per l'efficienza condizionata, ma ha funzioni
+    interne senza help: dea.cond (coincide con dea + XREF/YREF sulla finestra), fdh.cond (fa
+    chiudere R) e bw.condeff (altera la memoria di R e dà sempre lo stesso h): le ultime due
+    non vanno mai usate. test.sep.cont(.fast) con NSPLIT = 1 non ottimizza la bandwidth;
+    con NSPLIT > 1 funziona sui dati simulati);
   - test.sep.cont.fast e grafico del rapporto condizionata/non condizionata;
   - versione snella descritta nel punto (f): nessuna griglia order-m, cross-validation o
     test.means aggiuntivo. Stimatore e interpretazione da verificare dopo la scelta del campione.
@@ -312,8 +336,8 @@ Noi usiamo risorse vere e test formali.
 ## Stato del lavoro (aggiornato al 28 novembre 2026)
 - Ambiente: R 4.5.3 (C:\Program Files\R\R-4.5.3\bin\Rscript.exe; sul PC di Stefano c'è anche
   R 4.4.1 e Rscript non è nel PATH), sfa 1.2.0, FEAR 5.0.
-- Fatto: run_all_g4.R, g4/07–13, 15, 16; data/ (deflatore NIC); report/note_for_professor.md.
-  g4/14 non creato: attende la conferma della prof sull'idea B.
+- Fatto: run_all_g4.R, g4/07–16; data/ (deflatore NIC); report/note_for_professor.md.
+  g4/14 (idea B) fatto il 28/11 prima della conferma della prof (deviazione 15).
 - 27 novembre 2026: audit in sola lettura (report/audit_2026-11-27.md).
 - 28 novembre 2026: correzioni dell'audit (deviazioni 10–13) ed esecuzione completa da sessione
   pulita con RUN_SENSITIVITY = TRUE, exit code 0, tutti gli 8 controlli superati.
@@ -321,7 +345,11 @@ Noi usiamo risorse vere e test formali.
   06, colonne OLS, test .fast, punteggi, intervalli e robustezze identici. Commit fatto.
 - 28 novembre 2026 (secondo passo): dottorandi nell'input lavoro della frontiera (deviazione 14),
   colonna (8) in 10, nodo PhD nel DAG; esecuzione completa da sessione pulita con
-  RUN_SENSITIVITY = TRUE, exit code 0, 8 controlli superati. Modifiche non ancora committate.
+  RUN_SENSITIVITY = TRUE, exit code 0, 8 controlli superati. Commit 669f8b8.
+- 28 novembre 2026 (terzo passo): controllo in sola lettura delle classifiche (diario); g4/14,
+  fig_13 corretta, link in 15; esecuzione completa da sessione pulita con RUN_SENSITIVITY = TRUE,
+  exit code 0, 8 controlli superati; tabelle 07–13 identiche byte per byte a prima.
+  Modifiche non ancora committate.
 - La prof il 27/11 ha chiesto i dottorandi insieme ai ricercatori; il resto della risposta
   alla nota non è documentato.
 - Report e slide non scritti (rinviati da Stefano).
@@ -339,7 +367,14 @@ Noi usiamo risorse vere e test formali.
     Spearman con la vecchia principale solo docenti (R9) 0.84; R8 (tre input) 6 efficienti;
     senza i 3 atenei umanistici (R7) → FDH (37% efficienti);
   - OLS colonna (8) = (6) + lag_log_phd: carico −0.077 (SE cluster 0.333), PhD 0.141 (0.100);
-  - "più studenti a docenti fermi" (±1%): 4 casi su 120 variazioni (esatti 1, ±2% 9).
+  - "più studenti a docenti fermi" (±1%): 4 casi su 120 variazioni (esatti 1, ±2% 9);
+  - 14 (idea B): h principale 0.211 (bw.SJ 0.080 × √5 × 1.176), h × 0.5 = 0.106, h × 2 = 0.422;
+    vicini medi 49 / 92 / 149, altri atenei medi 23 / 36 / 53; osservazioni con < 5 altri
+    atenei 8 / 5 / 0 (a h: Bergamo 2021–22, L'Orientale 2021–22, Perugia Stranieri 2023);
+    mediana di R 0.943 / 1.000 / 1.000; λ condizionato = 1 nel 8% / 4% / 2%. Curva a gobba
+    rovesciata (R ≈ 1 al centro, cala agli estremi, più piatta con h × 2), in buona parte
+    effetto di bordo; separabilità non respinta a 10/5/1%. Senza i 3 umanistici la curva è quasi
+    uguale nel tratto comune, ma la coda sinistra (Z < 2.89) poggia solo su Perugia Stranieri 2023.
 - Limiti da dichiarare nel report: sezione "Verifica di completezza" del diario.
 
 ## Decisioni aperte (prof e gruppo)
@@ -352,12 +387,10 @@ Noi usiamo risorse vere e test formali.
 
 ## Prossimi passi
 1. Inviare la nota alla prof e registrare la risposta.
-2. (f) g4/14_conditional_efficiency.R SOLO dopo la conferma dell'idea B, versione snella:
-   una bandwidth dichiarata con sensibilità h×0.5 e h×2; grafico del rapporto condizionata/non
-   condizionata contro Z; test.sep.cont.fast. ESTIMATOR = 3 (DEA CRS) vale per il campione
-   attuale: se la scelta finale è FDH, rivedere stimatore e condizioni del test. Niente
-   cross-validation np né griglia order-m. Serve la frase esatta di Daraio & Simar (2007)
-   sull'interpretazione del rapporto nell'orientamento output (non è in docs/).
+2. g4/14 fatto il 28/11 (deviazione 15). Resta da fare: registrare il parere della prof
+   sull'idea B; trovare la frase esatta di Daraio & Simar (2007) sull'interpretazione del
+   rapporto nell'orientamento output (non è in docs/). Lo stimatore segue estimator_short di 12:
+   se la scelta finale del campione porta a FDH, 14 usa fdh documentata e il test ESTIMATOR 1.
 3. Report e slide, quando Stefano lo chiede: integrare systematic review, simulazione,
    richiesta dati e limiti.
 4. Facoltativo: theory_QA.md per l'orale.

@@ -17,7 +17,8 @@
 # Reference versions: R 4.5.3, sfa 1.2.0, FEAR 5.0.
 
 # SWITCH ----------------------------------------------------------------------
-# TRUE: run everything, including g4/11 and the g4/13 bootstrap convexity test.
+# TRUE: run everything, including g4/11, the g4/13 bootstrap convexity test and the
+#       g4/14 cross-check with FEAR:::dea.cond.
 #       Required for the submission: every output must be regenerated.
 # FALSE: skip g4/11 and the g4/13 bootstrap test; their previous outputs are left
 #        untouched and may be out of date.
@@ -148,6 +149,9 @@ if (RUN_SENSITIVITY) {
 g4_scripts <- c(g4_scripts, "12_research_frontier.R")
 # 13 always runs its robustness frontiers; its bootstrap tests run only if RUN_SENSITIVITY.
 g4_scripts <- c(g4_scripts, "13_frontier_robustness.R")
+# 14 always runs (idea B): conditional efficiency on the teaching load and separability test;
+# its cross-check with the internal FEAR:::dea.cond runs only if RUN_SENSITIVITY.
+g4_scripts <- c(g4_scripts, "14_conditional_efficiency.R")
 # 15 formats existing results for the report and slides; no new estimation.
 g4_scripts <- c(g4_scripts, "15_final_figures_tables.R")
 g4_scripts <- c(g4_scripts, "16_causal_dag.R")

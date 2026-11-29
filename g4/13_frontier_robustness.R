@@ -172,7 +172,9 @@ labels <- sub(":.*", "", robustness$version)
 k <- nrow(robustness)
 symbols <- c(19, rep(1, k - 1))
 png(file.path(fig_dir, "fig_13_robustness_summary.png"), width = 1800, height = 1000, res = 150)
-par(mfrow = c(1, 2), mar = c(4.5, 19, 3, 1))
+# Wider left panel: its large left margin (version labels) would otherwise clip the x label.
+layout(matrix(1:2, nrow = 1), widths = c(1.7, 1))
+par(mar = c(4.5, 19, 3, 1))
 plot(robustness$median_farrell, k:1, pch = symbols, cex = 1.4, yaxt = "n", ylab = "",
      xlab = "Median Farrell output score (1 = frontier)", main = "Median inefficiency",
      xlim = range(c(1, robustness$median_farrell)))

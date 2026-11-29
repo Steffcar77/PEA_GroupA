@@ -306,6 +306,87 @@ passi restano in CLAUDE.md.
   identici. Figure di 12, 13, 15 e 16 controllate a vista (in fig_13 allargato il margine sinistro).
 - Problemi: nessuno.
 
+28 novembre 2026 – Controllo in sola lettura: perché le classifiche cambiano con il research staff (Stefano)
+- Cosa: confronto tra la nuova principale (research staff + costi) e la vecchia (solo docenti,
+  = R9) sui file di output, senza modificare script né output. Quota = (assegnisti +
+  dottorandi) / docenti in t−1: mediana 0.78 (quartili 0.64–0.99).
+- Perché: capire lo Spearman 0.838 tra nuova e vecchia classifica e verificare che non sia un errore.
+- Risultato:
+  - le classifiche si spostano soprattutto in base alla quota: Spearman tra variazione di rango
+    (positiva = sale) e quota −0.81 (assegnisti −0.67, dottorandi −0.73); variazione media di
+    rango per terzili di quota +22 / +7 / −29. Scendono di più Milano Politecnico (2021–2023,
+    quota 1.8–2.0, fino a −109 posizioni), Torino Politecnico, Trento e Roma Tor Vergata 2022
+    (quote 1.3–2.0); salgono di più Messina, Palermo, Catania, Bari, Foggia e Basilicata
+    (quote 0.35–0.61, fino a +75 posizioni);
+  - frontiera: escono Bari Politecnico 2022 (quota 1.13, 90° percentile; Farrell 1.052) e
+    Catanzaro 2021 (quota 0.89, 63° percentile; Farrell 1.004, uscita di misura, con il costo per
+    unità di staff più alto del gruppo, 0.070 contro una mediana di 0.036). Entrano Foggia 2021
+    (quota 0.35, la più bassa), L'Aquila 2021 (0.58) e Insubria 2021 (0.64), tutte sotto la
+    mediana; Molise 2021 resta (0.55). Chi ha pochi assegnisti e dottorandi per docente vede
+    crescere meno il proprio input rispetto agli altri;
+  - efficienza (1/λ) e lag_log_teaching_load: Spearman pooled +0.007 (vecchia) e −0.037
+    (nuova), p = 0.92 e 0.62; per anno da −0.09 / +0.02 / +0.02 a −0.15 / −0.05 / −0.05.
+    Relazione quasi nulla con entrambi gli input, forma a gobba invariata (mediana più alta nel
+    2° quintile del carico). La quota è quasi incorrelata con il carico (+0.05);
+  - outlier di ap: cambiano ai margini della regola meccanica. Milano Politecnico 2022–2023
+    (quota la più alta) e Bologna 2021 entrano perché con il research staff diventano tra i più
+    grandi (rango per dimensione 30 e 22 → 13 e 10; 8 → 6); Milano 2022 (quota 0.79) entra per
+    dimensione e pubblicazioni, accanto a Milano 2021 e 2023 già segnalati. Napoli Federico II
+    (quota 0.61–0.82) e Verona 2023 escono: erano già casi al limite (1–4 insiemi di
+    eliminazione su 12). Bologna 2021 e Milano Politecnico entrano con 1–2 apparizioni.
+    Restano i casi centrali (Sapienza, Bologna 2022–2023, Padova, Milano 2021 e 2023, Torino 2023);
+  - nessun segnale di errore: research staff = docenti + assegnisti + dottorandi; docenti e
+    costi identici tra le due versioni; la quota spiega la variazione di log λ (Spearman 0.94).
+- Interpretazione: l'efficienza "solo ricerca" dipende dalla definizione dell'input lavoro;
+  nel report R9 va tenuta accanto alla principale. La relazione descrittiva con il carico
+  didattico non cambia.
+- Limite da dichiarare: assegnisti e dottorandi sono spesso finanziati da progetti di ricerca,
+  quindi in parte potrebbero essere un risultato della ricerca e non solo un input (ruolo
+  ambiguo, come nel DAG di 16).
+- Problemi: nessuno.
+
+28 novembre 2026 – Idea B: efficienza condizionata al carico didattico (g4/14) (Stefano)
+- Cosa: nuovo script g4/14_conditional_efficiency.R, sempre eseguito tra 13 e 15 (deviazione 15).
+  Dati, input (research staff e costi deflazionati), output e stimatore (DEA CRS) letti da 12;
+  Z = lag_log_teaching_load. Efficienza condizionata con dea documentata e XREF/YREF = atenei-anno
+  con |z_j − z_i| <= h; R = λ(x,y|z)/λ(x,y). Bandwidth: bw.SJ(Z) = 0.080 × √5 (semiampiezza
+  Epanechnikov) × (1 + 183^(−1/3)) = 1.176 → h = 0.211; prove con h × 0.5 e h × 2. Due flag
+  (< 10 vicini, < 5 altri atenei). test.sep.cont.fast (ESTIMATOR 3, NSPLIT 1000, seed 20261122).
+  Figura fig_14 in bianco e nero, curve loess e banda bootstrap per ateneo (B = 999).
+  Inoltre: fig_13 con pannello sinistro più largo (titolo dell'asse intero); link a 14 in 15.
+- Perché: Stefano ha deciso di fare comunque l'idea B, senza interruttore.
+- Verifiche su FEAR prima di scrivere lo script (help, docs/, prove nello scratchpad):
+  - nessuna funzione documentata per l'efficienza condizionata; le interne dea.cond, fdh.cond e
+    bw.condeff non hanno help. dea.cond coincide con dea + XREF/YREF sulla finestra (differenza
+    massima 7e-15); fdh.cond fa chiudere R; bw.condeff altera la memoria di R e dà sempre
+    h = 2.15. In 14: dea.cond solo come controllo sotto RUN_SENSITIVITY, le altre due mai;
+  - test.sep.cont e test.sep.cont.fast con NSPLIT = 1 non riescono a ottimizzare la bandwidth
+    (0 su 30 seed, anche su dati simulati); con NSPLIT > 1 la versione .fast funziona sui dati
+    simulati (0 rifiuti su 5 senza effetto di Z, 5 su 5 con un effetto forte). Il test sceglie
+    una bandwidth sua: un solo esito per le tre h.
+- Risultato (h × 0.5 / h / h × 2):
+  - vicini medi 49.0 / 91.7 / 149.1; altri atenei medi 22.9 / 36.0 / 52.5;
+  - < 10 vicini: 8 / 5 / 0; < 5 altri atenei: 8 / 5 / 0 (a h: Bergamo 2021 e 2022, Napoli
+    L'Orientale 2021 e 2022, Perugia Stranieri 2023, che ha un solo vicino, se stessa);
+  - mediana di R 0.943 / 1.000 / 1.000; λ condizionato = 1 nel 8.2% / 4.4% / 2.2%;
+    R = 1 (stessa efficienza) nel 23% / 54% / 89% delle osservazioni;
+  - curva a gobba rovesciata per tutte le h: R ≈ 1 tra Z ≈ 3.2 e 3.5, cala agli estremi
+    (curva a h: 0.93 al 10° percentile di Z, 0.99 alla mediana, 0.96 al 90°); con h × 2 è
+    quasi piatta (0.80 al minimo di Z, 1.00 al centro, 0.79 al massimo). Le cadute agli
+    estremi poggiano su poche osservazioni con finestre piccole e unilaterali (effetto di bordo);
+  - separabilità non respinta a 10%, 5% e 1%;
+  - senza i 3 atenei umanistici (solo loess sugli stessi R, nessuna nuova stima): nel tratto
+    comune di Z la curva quasi non cambia (differenze ≤ 0.05, le più grandi a Z massimo); la coda sinistra (Z < 2.89)
+    esiste solo per Perugia Stranieri 2023 e sparisce.
+  - Lettura: nessun segno chiaro che il carico didattico sposti la frontiera della ricerca; la
+    gobba è in buona parte un effetto meccanico dei bordi. Descrizione condizionata, non effetto.
+- Verifica: esecuzione completa da sessione pulita (RUN_SENSITIVITY = TRUE), exit code 0, 8
+  controlli superati; controllo con dea.cond superato; tabelle 07–13 e copia del project panel
+  identiche byte per byte a prima; cambiano solo fig_13, l'indice HTML di 15 e la data interna
+  dei PDF di 15 e 16 (PNG identici). template/ e docs/ invariate.
+- Problemi: nessuno. Da fare: frase esatta di Daraio e Simar (2007) sulla lettura del rapporto
+  in output; parere della prof sull'idea B.
+
 ## Note sui risultati (dagli output del 22 novembre 2026)
 - Interpretazione del coefficiente (10 e 06): con lag_log_faculty sempre presente, il coefficiente
   di log(S/F) coincide con quello di log S a docenti fissi, cioè l'intervento scelto ("più studenti

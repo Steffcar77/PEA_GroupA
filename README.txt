@@ -44,11 +44,12 @@ it does not refresh estimates or
 sessionInfo.txt. The full default run remains required for submission.
 
 Switch at the top of run_all_g4.R:
-  RUN_SENSITIVITY <- TRUE   runs everything, including g4/11 and the g4/13 bootstrap. Use TRUE for
-                            the submission, so that every output is regenerated.
-  RUN_SENSITIVITY <- FALSE  skips g4/11 and the g4/13 bootstrap test while working;
-                            their previous outputs stay in output/
-                            and may be out of date.
+  RUN_SENSITIVITY <- TRUE   runs everything, including g4/11, the g4/13 bootstrap and the g4/14
+                            cross-check with FEAR:::dea.cond. Use TRUE for the submission, so that
+                            every output is regenerated.
+  RUN_SENSITIVITY <- FALSE  skips g4/11, the g4/13 bootstrap test and the g4/14 cross-check while
+                            working; the previous outputs of g4/11 and of the g4/13 bootstrap stay
+                            in output/ and may be out of date.
 
 
 CONTENTS
@@ -126,6 +127,24 @@ g4/            Group scripts (numbered from 07):
                                    p-values (NSPLIT = 10, NREP = 1000) only if
                                    RUN_SENSITIVITY, for information (the estimator rule uses
                                    the fast tests); bootstrap test.rts dropped (over 30 min).
+               14_conditional_efficiency.R  Idea B, always runs (about 2-3 minutes): conditional
+                                   efficiency on Z = lagged log teaching load (Daraio and
+                                   Simar 2005, 2007), with the data, inputs, output and
+                                   estimator of 12 (read from its tables). Conditional
+                                   scores with the documented dea() (or fdh()) using as
+                                   reference the observations with |z_j - z_i| <= h; ratio
+                                   R = lambda(x,y|z) / lambda(x,y) (checked: lambda >= 1,
+                                   R <= 1). Bandwidth: stats::bw.SJ on Z, x sqrt(5)
+                                   (Epanechnikov half-width), x (1 + n^(-1/(p+q))), plus
+                                   h x 0.5 and h x 2, with neighbour counts and two flags
+                                   (< 10 neighbours, < 5 other universities). Separability
+                                   test test.sep.cont.fast (NSPLIT = 1000; own bandwidth).
+                                   Figure fig_14_conditional_ratio (PNG/PDF) with loess
+                                   curves and a university-bootstrap band; tables
+                                   table_14_conditional_efficiency.csv, table_14_curve.csv,
+                                   table_14_summary.csv, table_14_notes.csv. Cross-check
+                                   with the internal FEAR:::dea.cond only if
+                                   RUN_SENSITIVITY; bw.condeff and fdh.cond are never used.
                15_final_figures_tables.R  Presentation assets from existing outputs only:
                                    six CSV tables, table_15_presentation.html (readable index),
                                    four 16:9 figures in PNG and vector PDF: variation,
@@ -135,8 +154,9 @@ g4/            Group scripts (numbered from 07):
                                    cutoffs are medians across the 61 universities.
                                    Estimator and input labels read from 12, robustness
                                    labels read from 13; footer explains why the intervals
-                                   lie above the estimate.
-                                   No new estimation or dependencies. Runs after 13.
+                                   lie above the estimate. The HTML index also links the
+                                   figure and tables of 14.
+                                   No new estimation or dependencies. Runs after 14.
                16_causal_dag.R  Assumed causal DAG in base R (PNG/PDF, 16:9), with
                                    node, edge and assumptions tables. Checks acyclicity.
                                    Distinguishes the deterministic ratio S/F from causal
@@ -171,8 +191,8 @@ CLAUDE.md      Working notes of the group (plan, decisions, deviation log).
 
 COMPLETION STATUS
 -----------------
-The common empirical pipeline, presentation assets and DAG are implemented. The report
-and slide deck have not been written. Idea A/B and sample choices await the instructor;
-g4/14 is intentionally absent. A theory Q&A is optional preparation and is not yet written.
+The common empirical pipeline, idea B (g4/14), presentation assets and DAG are implemented.
+The report and slide deck have not been written. The instructor's confirmation of idea B and
+the sample choice are still pending. A theory Q&A is optional preparation and is not yet written.
 Do not infer causal identification from successful software checks. The DAG and the
 instructor note explain unresolved timing, output-coverage and frontier-inference limits.
