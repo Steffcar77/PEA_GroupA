@@ -4,12 +4,15 @@
 # Inputs:  none (nodes, edges and assumptions are written in this script).
 # Outputs: output/tables/table_16_dag_nodes.csv, table_16_dag_edges.csv, table_16_dag_notes.csv;
 #          output/figures/fig_16_causal_dag.png and .pdf
-# Sources: project booklet pp. 1, 5, 12; intervention and concerns in CLAUDE.md.
+# Sources: project booklet pp. 1, 3, 5, 12; intervention and concerns in CLAUDE.md.
 # Only reputation -> students / research was explicitly specified in the old notes.
 # Other edges below make plausible working assumptions explicit for discussion.
 # PhD students (added 28 November 2026, now in the research-staff input of g4/12): dashed
 # "ambiguous" edges from reputation, size and students, and to publications; they may be a
 # confounder or a mediator, so they are not a control of the main OLS specification.
+# Prior reputation -> faculty (added 29 November 2026): hiring and promotions reflect prior research
+# strength (booklet p. 3, Group 2 card, "Main threat"); this opens a further non-causal path
+# load <- faculty <- reputation -> publications.
 # No additional package, model, random operation or adjustment-set claim.
 
 fig_dir <- file.path("output", "figures")
@@ -36,12 +39,12 @@ nodes <- data.frame(
 edges <- data.frame(
   from = c("reputation", "reputation", "field", "field", "size", "size",
            "students", "faculty", "faculty", "load", "students", "costs",
-           "reputation", "size", "students", "phd"),
+           "reputation", "size", "students", "phd", "reputation"),
   to = c("students", "publications", "students", "publications", "students", "faculty",
          "load", "load", "publications", "publications", "costs", "publications",
-         "phd", "phd", "phd", "publications"),
+         "phd", "phd", "phd", "publications", "faculty"),
   type = c(rep("assumed", 6), "definition", "definition", "assumed", "assumed", "timing", "assumed",
-           rep("ambiguous", 4)),
+           rep("ambiguous", 4), "assumed"),
   rationale = c(
     "Prior reputation can attract students (project card).",
     "Prior reputation / research strength can predict subsequent research (project card).",
@@ -58,7 +61,8 @@ edges <- data.frame(
     "Prior reputation / research strength can attract PhD students and funding (confounding path).",
     "Baseline institutional capacity can determine the size of PhD programmes (confounding path).",
     "Mediator channel: more students -> more resources -> more PhD positions; timing and existence unverified.",
-    "PhD students contribute to research output (co-authorship); part of the research-staff input of g4/12."
+    "PhD students contribute to research output (co-authorship); part of the research-staff input of g4/12.",
+    "Hiring and promotions reflect prior research strength (booklet p. 3, Group 2 card, main threat): reputation can raise faculty and so lower S/F."
   )
 )
 
@@ -82,8 +86,9 @@ notes <- c(
   "L = S/F is deterministic. Changing students at fixed faculty differs from reducing faculty; do not interpret an independent intervention on the ratio without specifying its source.",
   "Prior reputation and institutional capacity are conceptual common causes, not new regressors. University effects cannot guarantee removal of time-varying confounding.",
   "PhD students have an ambiguous role: a confounder if reputation or capacity drive both PhD programmes and publications, a mediator if more students bring resources and PhD positions (dashed S -> PhD). Controlling for them could remove part of the effect of interest, so they are not in the main OLS specification (only in column (8) of g4/10); they enter the frontier as part of research capacity (g4/12).",
+  "Prior reputation -> faculty: hiring and promotions depend on prior research strength (booklet, Group 2 card on fixed-term researchers, main threat). If reputation raises the faculty stock, research success can lower the student-faculty ratio: load <- faculty <- reputation -> publications is a further non-causal path between teaching load and publications.",
   "The diagram is deliberately incomplete: student quality, programme changes, staff responses and common year shocks may add paths. No sufficient adjustment set is claimed.",
-  "Source: docs/VQR_Ten_Group_Projects.pdf, pp. 1, 5 and 12; working assumptions documented in CLAUDE.md."
+  "Source: docs/VQR_Ten_Group_Projects.pdf, pp. 1, 3, 5 and 12; working assumptions documented in CLAUDE.md."
 )
 write.csv(data.frame(note = notes), file.path(tab_dir, "table_16_dag_notes.csv"), row.names = FALSE)
 
@@ -107,6 +112,7 @@ draw_dag <- function() {
       "students:phd" = rbind(c(a$x, a$y - a$height / 2), c(b$x, b$y + b$height / 2)),
       "reputation:phd" = rbind(c(a$x + a$width / 2, a$y - 0.04), c(b$x - b$width / 2, b$y + 0.03)),
       "size:phd" = rbind(c(a$x + a$width / 2, a$y + 0.04), c(b$x - b$width / 2, b$y - 0.03)),
+      "reputation:faculty" = rbind(c(a$x + a$width / 2, a$y - 0.025), c(b$x - b$width / 2, b$y + 0.035)),
       rbind(c(a$x + a$width / 2, a$y), c(b$x - b$width / 2, b$y))
     )
     lty <- switch(edges$type[i], assumed = 1, definition = 3, timing = 2, ambiguous = 2)
@@ -129,7 +135,6 @@ draw_dag <- function() {
   text(0.51, -0.085, "S, F and C share the same annual lag: this does not establish their within-year order.", cex = 0.88)
   text(0.51, -0.14, "If resources precede enrolment, the graph must distinguish baseline resources from later spending responses.", cex = 0.84)
   text(0.51, -0.195, "Student quality, staff responses and year shocks may add paths. This diagram does not establish causal identification.", cex = 0.84)
-  text(0.51, -0.255, "Source: project booklet, pp. 1, 5, 12; explicit working assumptions in table_16_dag_edges.csv and table_16_dag_notes.csv.", cex = 0.75)
 }
 for (format in c("png", "pdf")) {
   path <- file.path(fig_dir, paste0("fig_16_causal_dag.", format))

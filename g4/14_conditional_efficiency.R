@@ -52,6 +52,9 @@
 # Outputs: output/tables/table_14_conditional_efficiency.csv, table_14_curve.csv,
 #          table_14_summary.csv, table_14_notes.csv;
 #          output/figures/fig_14_conditional_ratio.png and .pdf
+# Figure (29 November 2026): curves and band are drawn only where the window around the grid
+# point contains at least 5 universities; table_14_curve.csv marks the excluded stretches in
+# the column excluded_from_figure. No estimate changes.
 
 library(FEAR)
 
@@ -204,8 +207,19 @@ band_draws <- replicate(B_BAND, {
   fit_curve(main_conditional[unlist(rows_by_university[draw], use.names = FALSE), ])
 })
 band <- t(apply(band_draws, 1, quantile, probs = c(0.025, 0.975), na.rm = TRUE))
+# Figure support (added 29 November 2026; the estimates above are unchanged): a grid point is
+# drawn only if its window |z - grid| <= h contains at least MIN_OTHER_UNIVERSITIES distinct
+# universities (a grid point belongs to no university, so all of them are "other").
+grid_universities <- sapply(h_values, function(h) vapply(z_grid, function(g)
+  length(unique(main$id[abs(z - g) <= h])), integer(1)))
+drawn <- grid_universities >= MIN_OTHER_UNIVERSITIES
+stopifnot(all(apply(drawn, 2, function(d) sum(rle(d)$values) == 1L)))   # one drawn stretch per h
+curve_names <- c("h x 0.5", "h (main) and band", "h x 2")
+excluded_from_figure <- apply(!drawn, 1, function(ex)
+  if (any(ex)) paste(curve_names[ex], collapse = "; ") else "none")
 curve_table <- data.frame(lag_log_teaching_load = z_grid, curves,
-                          band95_low_h100 = band[, 1], band95_high_h100 = band[, 2])
+                          band95_low_h100 = band[, 1], band95_high_h100 = band[, 2],
+                          excluded_from_figure = excluded_from_figure)
 write.csv(curve_table, file.path(tab_dir, "table_14_curve.csv"), row.names = FALSE)
 
 
@@ -244,7 +258,10 @@ write.csv(summary_table, file.path(tab_dir, "table_14_summary.csv"), row.names =
 year_pch <- c("2021" = 21, "2022" = 24, "2023" = 22)
 draw_figure <- function() {
   d <- main_conditional
-  par(mar = c(12.5, 5, 5.5, 2))
+  shown <- curves
+  shown[!drawn] <- NA                       # curves only where the window has >= 5 universities
+  band_rows <- which(drawn[, 2])
+  par(mar = c(13.5, 5, 5.5, 2))
   plot(d$lag_log_teaching_load, d$ratio_R, type = "n", ylim = c(0, 1.05),
        xlab = "Teaching load: log(students / faculty), t-1",
        ylab = "R = conditional / unconditional Farrell score")
@@ -254,21 +271,31 @@ draw_figure <- function() {
                "; output: publications. Main h = ", sprintf("%.3f", h_values[2]),
                " (h x 0.5 = ", sprintf("%.3f", h_values[1]), ", h x 2 = ",
                sprintf("%.3f", h_values[3]), ")."), side = 3, line = 1.2, cex = 0.8)
-  polygon(c(z_grid, rev(z_grid)), c(band[, 1], rev(band[, 2])), col = "grey85", border = NA)
+  polygon(c(z_grid[band_rows], rev(z_grid[band_rows])),
+          c(band[band_rows, 1], rev(band[band_rows, 2])), col = "grey85", border = NA)
   abline(h = 1, lty = 3, col = "grey40")
   few <- d$flag_lt5_other_universities
   points(d$lag_log_teaching_load, d$ratio_R, pch = year_pch[as.character(d$year)],
          bg = ifelse(few, "white", "grey45"), col = "black", cex = 1.1)
-  lines(z_grid, curves[, 1], lty = 2, lwd = 2)
-  lines(z_grid, curves[, 3], lty = 3, lwd = 2.5)
-  lines(z_grid, curves[, 2], lty = 1, lwd = 2.5)
+  lines(z_grid, shown[, 1], lty = 2, lwd = 2)
+  lines(z_grid, shown[, 3], lty = 3, lwd = 2.5)
+  lines(z_grid, shown[, 2], lty = 1, lwd = 2.5)
   # Humanities labels: to the left near the right edge, below the points crowded at R = 1.
+  # Points crowded in 2.9 < Z < 3.3 get staggered labels in the empty area below the curves,
+  # with a thin leader line, so that no two labels overlap.
   hum <- which(d$humanities)
+  hum_labels <- paste(HUMANITIES_SHORT[match(d$id[hum], HUMANITIES)], d$year[hum] %% 100)
+  crowded <- d$lag_log_teaching_load[hum] > 2.9 & d$lag_log_teaching_load[hum] < 3.3
   label_pos <- ifelse(d$lag_log_teaching_load[hum] > 3.85, 2,
                       ifelse(d$ratio_R[hum] > 0.97, 1, 4))
-  text(d$lag_log_teaching_load[hum], d$ratio_R[hum],
-       labels = paste(HUMANITIES_SHORT[match(d$id[hum], HUMANITIES)], d$year[hum] %% 100),
-       pos = label_pos, cex = 0.65, offset = 0.4)
+  text(d$lag_log_teaching_load[hum][!crowded], d$ratio_R[hum][!crowded],
+       labels = hum_labels[!crowded], pos = label_pos[!crowded], cex = 0.65, offset = 0.4)
+  moved <- hum[crowded][order(d$lag_log_teaching_load[hum][crowded])]
+  label_y <- 0.72 - 0.06 * (seq_along(moved) - 1)
+  segments(d$lag_log_teaching_load[moved], label_y + 0.02, d$lag_log_teaching_load[moved],
+           d$ratio_R[moved] - 0.015, col = "grey45", lwd = 0.8)
+  text(d$lag_log_teaching_load[moved], label_y,
+       labels = hum_labels[match(moved, hum)], cex = 0.65)
   # Legend filled by column: curves | band and symbol fill | year shapes.
   legend("bottom", inset = c(0, -0.42), xpd = NA, ncol = 3, bty = "n", cex = 0.8,
          legend = c("Smooth curve, main h", "Smooth curve, h x 0.5", "Smooth curve, h x 2",
@@ -293,6 +320,11 @@ draw_figure <- function() {
   mtext(paste("Descriptive, not causal; 183 university-years, not independent; the band reflects",
               "resampling of universities only and ignores the estimation error in R."),
         side = 1, line = 11.4, cex = 0.75)
+  drawn_range <- function(k) sprintf("%.2f-%.2f", min(z_grid[drawn[, k]]), max(z_grid[drawn[, k]]))
+  mtext(paste0("Curves and band are drawn only where the window contains at least ", MIN_OTHER_UNIVERSITIES,
+               " universities (Z ranges: h x 0.5, ", drawn_range(1), "; main h, ", drawn_range(2),
+               "; h x 2, ", drawn_range(3), ")."),
+        side = 1, line = 12.4, cex = 0.75)
 }
 png(file.path(fig_dir, "fig_14_conditional_ratio.png"), width = 1600, height = 1100, res = 150)
 draw_figure()

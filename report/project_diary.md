@@ -469,6 +469,43 @@ passi restano in CLAUDE.md.
   con brush o click mostra lo stato iniziale, non la selezione: le selezioni compaiono nei grafici
   costruiti dopo (profilo, giro 2).
 
+29 novembre 2026 – Tabelle descrittive, ritocchi alle figure, freccia nel DAG (Stefano, richiesta di Filippo)
+- Cosa (deviazione 17; nessuna nuova stima):
+  - g4/15: tre tabelle descrittive dalle mediane 2021–2023 per ateneo usate per i quadranti:
+    table_15_quadrant_profiles (quadranti + totale), table_15_efficiency_load (Spearman efficienza
+    contro carico pooled e per anno; mediana per quintile del carico), table_15_efficiency_correlates
+    (Spearman tra atenei con carico e quote 2018; n = 60 per le quote, Siena Stranieri senza quote).
+    p-value asintotici (exact = FALSE, ci sono pareggi a 1), indicativi.
+  - fig_14: curve e banda solo dove la finestra ha almeno 5 atenei (h × 0,5: Z 2,87–3,79;
+    h: 2,73–3,90; h × 2: tutto); colonna di testo excluded_from_figure in table_14_curve.csv;
+    etichette di Perugia Str. 21 e 22 e Siena Str. 23 spostate sotto le curve con una linea guida.
+  - fig_15_robustness: la frase dei simboli è costruita dagli stimatori presenti (DEA CRS e FDH),
+    non più "square = DEA VRS". Tolte le note "Source: g4/…" dalle figure di 15 e l'ultima riga
+    di fig_16 (nomi di file); le fonti restano nelle tabelle di note, nel README e in
+    results_for_report.md.
+  - g4/16: freccia Prior reputation -> Faculty F (assunzioni e promozioni dipendono dalla forza di
+    ricerca precedente: booklet p. 3, card del gruppo 2, "Main threat"); nuova nota sul percorso
+    non causale carico <- docenti <- reputazione -> pubblicazioni. 17 frecce, aciclicità verificata.
+- Risultati (coincidono con i valori calcolati da Filippo):
+  - quadranti (atenei / efficienza / pubblicazioni / S/F / (ass.+dott.)/docenti / medicina /
+    umanistica): grandi ed efficienti 19 / 0,784 / 3.596 / 27,5 / 0,85 / 0,183 / 0,097; piccoli ed
+    efficienti 12 / 0,880 / 1.280,5 / 31,0 / 0,75 / 0,183 / 0,111; grandi meno efficienti 12 /
+    0,691 / 3.844,5 / 31,3 / 0,98 / 0,184 / 0,112; piccoli meno efficienti 18 / 0,567 / 700,5 /
+    28,3 / 0,66 / 0,036 / 0,151 (S/F in t−1);
+  - efficienza contro carico: pooled −0,037 (p 0,62); 2021 −0,151 (0,25); 2022 −0,053 (0,69);
+    2023 −0,054 (0,68); quintili 0,696 / 0,744 / 0,736 / 0,728 / 0,698;
+  - tra atenei: carico −0,08 (n 61, p 0,54); medicina +0,46 (n 60, p < 0,001); ingegneria/fisica
+    +0,08 (0,56); umanistica −0,54 (p < 0,001). Lettura prudente: l'efficienza va con le discipline
+    più che con il carico, ma può riflettere pratiche di pubblicazione e copertura Scopus.
+- Verifica: esecuzione completa da sessione pulita (Rscript 4.5.3 --vanilla, RUN_SENSITIVITY =
+  TRUE), exit code 0, 1068 s, 8 controlli superati, messaggi del log identici alla precedente.
+  Confronto con 436e06e (fine riga ignorati): 40 tabelle identiche, comprese tutte quelle di 07–14
+  e le 6 già esistenti di 15; table_14_curve cambia solo per la colonna nuova; cambiano
+  table_16_dag_edges, table_16_dag_notes e l'indice HTML. Zip della visual analytics: cambiato solo
+  sessionInfo.txt (data della nuova esecuzione), zip ricostruito; test test_fixture passato (20 s,
+  7 PNG). results_for_report.md rigenerato: sezioni 3.3 e 4.5, data in testa, didascalia di fig_14.
+- Problemi: nessuno.
+
 ## Note sui risultati (dagli output del 22 novembre 2026)
 - Interpretazione del coefficiente (10 e 06): con lag_log_faculty sempre presente, il coefficiente
   di log(S/F) coincide con quello di log S a docenti fissi, cioè l'intervento scelto ("più studenti

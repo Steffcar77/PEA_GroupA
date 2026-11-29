@@ -1,0 +1,10 @@
+"block","group","n","load_min","load_max","spearman_rho","p_value","median_efficiency"
+"(a) Spearman: efficiency vs lagged teaching load","Pooled 2021-2023",183,NA,NA,-0.0370166216462773,0.618842918780306,NA
+"(a) Spearman: efficiency vs lagged teaching load","2021",61,NA,NA,-0.150548725367311,0.2468180050484,NA
+"(a) Spearman: efficiency vs lagged teaching load","2022",61,NA,NA,-0.0527234267583289,0.686547261435203,NA
+"(a) Spearman: efficiency vs lagged teaching load","2023",61,NA,NA,-0.0544685351665785,0.67673565545681,NA
+"(b) Median efficiency by quintile of lagged teaching load (pooled)","Q1",37,2.62760483588347,3.15346626921953,NA,NA,0.695539024788453
+"(b) Median efficiency by quintile of lagged teaching load (pooled)","Q2",36,3.15797731395747,3.29820653535965,NA,NA,0.743966959752912
+"(b) Median efficiency by quintile of lagged teaching load (pooled)","Q3",37,3.30294271499355,3.41579498382909,NA,NA,0.735777493786272
+"(b) Median efficiency by quintile of lagged teaching load (pooled)","Q4",36,3.41887207354462,3.51371576287236,NA,NA,0.728383966550247
+"(b) Median efficiency by quintile of lagged teaching load (pooled)","Q5",37,3.52701310050126,4.06025908558728,NA,NA,0.697581075211973

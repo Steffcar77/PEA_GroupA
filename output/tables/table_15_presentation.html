@@ -141,6 +141,42 @@
 <tr><td>Verona</td><td>0.7046529</td><td>2743</td><td>Below median</td><td>At or above median</td><td>0.712322</td><td>2250</td></tr>
 </tbody></table></div>
 <p><a href='table_15_university_quadrants.csv'>Download CSV</a></p>
+<h2>Quadrant profiles</h2><p>Sources: g4/12 and the project panel copy written by g4/07 (2018 field shares). Per-university medians over 2021-2023, as for the quadrants; each cell is the median across the universities of the quadrant. Large = median publications at or above the median across universities; more efficient = median efficiency (1 / Farrell) at or above the median. Students per faculty, faculty, (fellows + PhD students) per faculty and deflated costs per research-staff member (thousand euro, 2020 prices) refer to t-1. Siena Stranieri has no 2018 field shares, so the share medians use the universities counted in n_with_field_shares. Descriptive statistics across universities, not effects. p-values are indicative only: observations are not independent (repeated university-years, estimated scores) and several comparisons are made.</p>
+<div class='scroll'><table><thead><tr>
+<th>quadrant</th><th>n_universities</th><th>median_efficiency</th><th>median_publications</th><th>median_students_per_faculty</th><th>median_faculty</th><th>median_fellows_phd_per_faculty</th><th>median_cost_per_research_staff_k_eur2020</th><th>n_with_field_shares</th><th>median_medicine_share18</th><th>median_engphys_share18</th><th>median_ssh_share18</th>
+</tr></thead><tbody>
+<tr><td>Large, more efficient</td><td>19</td><td>0.784079</td><td>3596.0</td><td>27.4719</td><td>1026.0</td><td>0.853994</td><td>37.4522</td><td>19</td><td>0.1831386</td><td>0.309442</td><td>0.0968126</td></tr>
+<tr><td>Small, more efficient</td><td>12</td><td>0.880281</td><td>1280.5</td><td>31.0019</td><td>336.0</td><td>0.747230</td><td>27.9927</td><td>12</td><td>0.1829001</td><td>0.312103</td><td>0.1109451</td></tr>
+<tr><td>Large, less efficient</td><td>12</td><td>0.690959</td><td>3844.5</td><td>31.2645</td><td>1133.5</td><td>0.984198</td><td>38.7004</td><td>12</td><td>0.1835386</td><td>0.286613</td><td>0.1121274</td></tr>
+<tr><td>Small, less efficient</td><td>18</td><td>0.567229</td><td>700.5</td><td>28.3017</td><td>312.0</td><td>0.663996</td><td>30.6794</td><td>17</td><td>0.0355642</td><td>0.200229</td><td>0.1509689</td></tr>
+<tr><td>All universities</td><td>61</td><td>0.712322</td><td>2250.0</td><td>28.4616</td><td>690.0</td><td>0.768197</td><td>35.0348</td><td>60</td><td>0.1610018</td><td>0.290495</td><td>0.1130675</td></tr>
+</tbody></table></div>
+<p><a href='table_15_quadrant_profiles.csv'>Download CSV</a></p>
+<h2>Efficiency and teaching load</h2><p>Source: g4/12. Block (a): Spearman correlation between efficiency (1 / Farrell) and the lagged teaching load, pooled and by year, with asymptotic p-values. Block (b): median efficiency by quintile of the lagged teaching load (pooled 183 university-years; quantile breaks, lowest value included). Descriptive statistics across universities, not effects. p-values are indicative only: observations are not independent (repeated university-years, estimated scores) and several comparisons are made.</p>
+<div class='scroll'><table><thead><tr>
+<th>block</th><th>group</th><th>n</th><th>load_min</th><th>load_max</th><th>spearman_rho</th><th>p_value</th><th>median_efficiency</th>
+</tr></thead><tbody>
+<tr><td>(a) Spearman: efficiency vs lagged teaching load</td><td>Pooled 2021-2023</td><td>183</td><td>NA</td><td>NA</td><td>-0.0370166</td><td>0.618843</td><td>NA</td></tr>
+<tr><td>(a) Spearman: efficiency vs lagged teaching load</td><td>2021</td><td>61</td><td>NA</td><td>NA</td><td>-0.1505487</td><td>0.246818</td><td>NA</td></tr>
+<tr><td>(a) Spearman: efficiency vs lagged teaching load</td><td>2022</td><td>61</td><td>NA</td><td>NA</td><td>-0.0527234</td><td>0.686547</td><td>NA</td></tr>
+<tr><td>(a) Spearman: efficiency vs lagged teaching load</td><td>2023</td><td>61</td><td>NA</td><td>NA</td><td>-0.0544685</td><td>0.676736</td><td>NA</td></tr>
+<tr><td>(b) Median efficiency by quintile of lagged teaching load (pooled)</td><td>Q1</td><td>37</td><td>2.62760</td><td>3.15347</td><td>NA</td><td>NA</td><td>0.695539</td></tr>
+<tr><td>(b) Median efficiency by quintile of lagged teaching load (pooled)</td><td>Q2</td><td>36</td><td>3.15798</td><td>3.29821</td><td>NA</td><td>NA</td><td>0.743967</td></tr>
+<tr><td>(b) Median efficiency by quintile of lagged teaching load (pooled)</td><td>Q3</td><td>37</td><td>3.30294</td><td>3.41579</td><td>NA</td><td>NA</td><td>0.735777</td></tr>
+<tr><td>(b) Median efficiency by quintile of lagged teaching load (pooled)</td><td>Q4</td><td>36</td><td>3.41887</td><td>3.51372</td><td>NA</td><td>NA</td><td>0.728384</td></tr>
+<tr><td>(b) Median efficiency by quintile of lagged teaching load (pooled)</td><td>Q5</td><td>37</td><td>3.52701</td><td>4.06026</td><td>NA</td><td>NA</td><td>0.697581</td></tr>
+</tbody></table></div>
+<p><a href='table_15_efficiency_load.csv'>Download CSV</a></p>
+<h2>Efficiency correlates across universities</h2><p>Sources: g4/12 and the project panel copy written by g4/07. Spearman correlations across universities between median efficiency 2021-2023 and the median lagged teaching load or the 2018 field shares (n = 60: Siena Stranieri has no shares). Field composition also affects Scopus coverage, so these correlations may partly reflect measurement. Descriptive statistics across universities, not effects. p-values are indicative only: observations are not independent (repeated university-years, estimated scores) and several comparisons are made.</p>
+<div class='scroll'><table><thead><tr>
+<th>variable</th><th>n</th><th>spearman_rho</th><th>p_value</th>
+</tr></thead><tbody>
+<tr><td>Lagged teaching load, log(students / faculty)</td><td>61</td><td>-0.0804865</td><td>5.37488e-01</td></tr>
+<tr><td>Medicine share, 2018</td><td>60</td><td>0.4562998</td><td>2.48077e-04</td></tr>
+<tr><td>Engineering / physics share, 2018</td><td>60</td><td>0.0770770</td><td>5.58314e-01</td></tr>
+<tr><td>Social sciences / humanities share, 2018</td><td>60</td><td>-0.5430953</td><td>7.34382e-06</td></tr>
+</tbody></table></div>
+<p><a href='table_15_efficiency_correlates.csv'>Download CSV</a></p>
 <h2>variation</h2><img src='../figures/fig_15_variation.png' alt='variation'><p><a href='../figures/fig_15_variation.pdf'>Vector PDF</a></p>
 <h2>efficiency vs load</h2><img src='../figures/fig_15_efficiency_vs_load.png' alt='efficiency vs load'><p><a href='../figures/fig_15_efficiency_vs_load.pdf'>Vector PDF</a></p>
 <h2>robustness</h2><img src='../figures/fig_15_robustness.png' alt='robustness'><p><a href='../figures/fig_15_robustness.pdf'>Vector PDF</a></p>

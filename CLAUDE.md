@@ -278,6 +278,17 @@ Esecuzione e script (confermati il 22 novembre 2026):
     kit 03_exposure_diagnostics.R (esercizio comune), 04_panel_extension.R e 00_first_steps.R
     (facoltativi), mentre 00_run_all.R del kit eseguiva 01, 02 e 03. Era la scelta del piano
     (sezione "Come girano gli script del prof"); ora è scritta anche qui e nel README.
+17. (29 novembre 2026, richiesta di Filippo per il report) Aggiunte non previste dal piano, senza
+    nuove stime:
+    - in 15 tre tabelle descrittive (table_15_quadrant_profiles, table_15_efficiency_load,
+      table_15_efficiency_correlates), dalle mediane 2021–2023 per ateneo dei quadranti; 15 legge
+      anche output/g4_project_panel_2020_2023.csv (quote 2018). Spearman con p-value asintotici,
+      indicativi;
+    - fig_14 disegna curve e banda solo dove la finestra ha almeno 5 atenei (colonna
+      excluded_from_figure in table_14_curve.csv; altri numeri di 14 invariati);
+    - la frase dei simboli di fig_15_robustness è letta dagli stimatori presenti; nessuna figura
+      riporta più nomi di file ("Source: g4/…");
+    - nel DAG di 16 nuova freccia reputazione -> docenti (booklet p. 3, card del gruppo 2).
 
 ## Piano: lavoro comune (prima della scelta tra idea A e B)
 Blocco 1: dati e benchmark del template
@@ -388,6 +399,16 @@ Noi usiamo risorse vere e test formali.
   alla fine, 7 PNG di prova; messaggio chiaro se il provider colab non risponde. Trovato e
   corretto: Altair 6 riscrive i parametri di selezione dentro i layer in modo che Vega rifiuta;
   il notebook disegna la specifica così com'è scritta e verifica il disegno con vl-convert.
+- 29 novembre 2026, richiesta di Filippo (deviazione 17): tabelle descrittive in 15 (profili dei
+  quadranti, efficienza contro carico, correlazioni tra atenei con carico e quote 2018: valori
+  uguali a quelli di Filippo), fig_14 con curve solo dove la finestra ha almeno 5 atenei, legenda
+  di fig_15_robustness dai dati, nessun nome di file nelle figure, freccia reputazione -> docenti
+  nel DAG. Esecuzione completa da sessione pulita con RUN_SENSITIVITY = TRUE, exit code 0, 1068 s,
+  8 controlli superati (sessionInfo.txt del 29/11, 17:26); tabelle di 07–14 identiche byte per
+  byte a 436e06e (table_14_curve: solo la colonna nuova). Zip della visual analytics ricostruito
+  (cambiato solo sessionInfo.txt), test test_fixture passato. Risultati principali: Spearman
+  efficienza-carico pooled −0,037 (p 0,62); tra atenei medicina +0,46 e umanistica −0,54
+  (n = 60, p < 0,001), carico −0,08 (p 0,54): descrittivi, non effetti.
 - La prof il 27/11 ha chiesto i dottorandi insieme ai ricercatori. Il 28/11 (ore 23:47) ha
   risposto alla mail: si possono fare tutte le analisi, comprese quelle descrittive; per la parte
   non parametrica le misure condizionali con Z = carico didattico sarebbero più appropriate, ma i
@@ -448,7 +469,8 @@ Noi usiamo risorse vere e test formali.
    richiesta dati e limiti; R7 in evidenza come limite di misura (copertura Scopus).
 5. Facoltativo: theory_QA.md per l'orale.
 6. Prima della consegna: esecuzione completa di run_all_g4.R con RUN_SENSITIVITY <- TRUE da
-   sessione R pulita (--presentation-only non basta). Fatta il 29/11; va ripetuta solo se dopo
+   sessione R pulita (--presentation-only non basta). Fatta il 29/11 (ultima alle 17:26, dopo la
+   deviazione 17); va ripetuta solo se dopo
    cambia qualcosa in g4/, nel master o nei dati.
 
 ## Diario del percorso

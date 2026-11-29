@@ -5,10 +5,13 @@
 # Inputs:  output/tables/table_sample_flow.csv, table_sample_descriptives.csv,
 #          table_08_ratio_sd.csv, table_10_ols_wide.csv, table_12_efficiency.csv,
 #          table_12_efficiency_summary.csv, table_12_sample_comparison.csv,
-#          table_13_robustness_summary.csv (the HTML index also links the outputs of 14 and 16)
+#          table_13_robustness_summary.csv; output/g4_project_panel_2020_2023.csv (2018 field
+#          shares) (the HTML index also links the outputs of 14 and 16)
 # Outputs: output/tables/table_15_sample_flow.csv, table_15_sample_descriptives.csv,
 #          table_15_sample_comparison.csv, table_15_ols_results.csv,
 #          table_15_frontier_robustness.csv, table_15_university_quadrants.csv,
+#          table_15_quadrant_profiles.csv, table_15_efficiency_load.csv,
+#          table_15_efficiency_correlates.csv (descriptive, added 29 Nov 2026),
 #          table_15_presentation.html; output/figures/fig_15_variation, fig_15_efficiency_vs_load,
 #          fig_15_robustness, fig_15_university_quadrants (.png and .pdf)
 
@@ -56,10 +59,87 @@ quad$publication_group <- ifelse(quad$median_publications >= y_mid,
 quad$efficiency_cutoff <- x_mid
 quad$publication_cutoff <- y_mid
 
+# Descriptive profiles and correlates (added 29 November 2026). Same per-university medians
+# over 2021-2023 as the quadrants. Spearman correlations with asymptotic p-values
+# (exact = FALSE: ties at efficiency 1); descriptive statistics, not effects.
+panel <- read.csv(file.path("output", "g4_project_panel_2020_2023.csv"))
+shares <- unique(panel[, c("id", "medicine_share18", "engphys_share18", "ssh_share18")])
+stopifnot(!anyDuplicated(shares$id), setequal(shares$id, eff$id),
+          identical(shares$id[!complete.cases(shares)], "Siena Stranieri"))
+eff$students_per_faculty <- exp(eff$lag_log_teaching_load)
+eff$fellows_phd_per_faculty <- (eff$fellows_lag + eff$phd_lag) / eff$faculty_lag
+eff$cost_per_research_staff_k <- 1000 * eff$cost_real_lag / eff$research_staff_lag
+profile_vars <- c("efficiency", "publications", "students_per_faculty", "faculty_lag",
+                  "fellows_phd_per_faculty", "cost_per_research_staff_k", "lag_log_teaching_load")
+uni <- aggregate(eff[, profile_vars], by = list(university = eff$id), FUN = median)
+uni <- merge(uni, shares, by.x = "university", by.y = "id")
+uni <- uni[match(quad$university, uni$university), ]
+stopifnot(nrow(uni) == 61L, isTRUE(all.equal(uni$efficiency, quad$median_efficiency)),
+          isTRUE(all.equal(uni$publications, quad$median_publications)))
+uni$quadrant <- paste0(ifelse(quad$publication_group == "Below median", "Small", "Large"), ", ",
+                       ifelse(quad$efficiency_group == "Below median", "less efficient", "more efficient"))
+quadrant_order <- c("Large, more efficient", "Small, more efficient",
+                    "Large, less efficient", "Small, less efficient")
+stopifnot(all(uni$quadrant %in% quadrant_order))
+profile_row <- function(d, label) {
+  data.frame(quadrant = label, n_universities = nrow(d),
+             median_efficiency = median(d$efficiency),
+             median_publications = median(d$publications),
+             median_students_per_faculty = median(d$students_per_faculty),
+             median_faculty = median(d$faculty_lag),
+             median_fellows_phd_per_faculty = median(d$fellows_phd_per_faculty),
+             median_cost_per_research_staff_k_eur2020 = median(d$cost_per_research_staff_k),
+             n_with_field_shares = sum(!is.na(d$medicine_share18)),
+             median_medicine_share18 = median(d$medicine_share18, na.rm = TRUE),
+             median_engphys_share18 = median(d$engphys_share18, na.rm = TRUE),
+             median_ssh_share18 = median(d$ssh_share18, na.rm = TRUE))
+}
+quadrant_profiles <- do.call(rbind, c(
+  lapply(quadrant_order, function(q) profile_row(uni[uni$quadrant == q, ], q)),
+  list(profile_row(uni, "All universities"))))
+
+spearman <- function(x, y) {
+  ok <- complete.cases(x, y)
+  test <- suppressWarnings(cor.test(x[ok], y[ok], method = "spearman", exact = FALSE))
+  c(n = sum(ok), spearman_rho = unname(test$estimate), p_value = test$p.value)
+}
+load_groups <- c(list("Pooled 2021-2023" = eff),
+                 setNames(lapply(2021:2023, function(y) eff[eff$year == y, ]), 2021:2023))
+block_a <- do.call(rbind, lapply(names(load_groups), function(g) {
+  s <- spearman(load_groups[[g]]$efficiency, load_groups[[g]]$lag_log_teaching_load)
+  data.frame(block = "(a) Spearman: efficiency vs lagged teaching load", group = g,
+             n = s[["n"]], load_min = NA_real_, load_max = NA_real_,
+             spearman_rho = s[["spearman_rho"]], p_value = s[["p_value"]],
+             median_efficiency = NA_real_)
+}))
+load_breaks <- quantile(eff$lag_log_teaching_load, probs = 0:5 / 5, names = FALSE)
+quintile <- cut(eff$lag_log_teaching_load, load_breaks, include.lowest = TRUE, labels = FALSE)
+block_b <- do.call(rbind, lapply(1:5, function(k) {
+  d <- eff[quintile == k, ]
+  data.frame(block = "(b) Median efficiency by quintile of lagged teaching load (pooled)",
+             group = paste0("Q", k), n = nrow(d), load_min = min(d$lag_log_teaching_load),
+             load_max = max(d$lag_log_teaching_load), spearman_rho = NA_real_,
+             p_value = NA_real_, median_efficiency = median(d$efficiency))
+}))
+efficiency_load <- rbind(block_a, block_b)
+stopifnot(sum(block_b$n) == nrow(eff))
+
+correlate_vars <- c(lag_log_teaching_load = "Lagged teaching load, log(students / faculty)",
+                    medicine_share18 = "Medicine share, 2018",
+                    engphys_share18 = "Engineering / physics share, 2018",
+                    ssh_share18 = "Social sciences / humanities share, 2018")
+efficiency_correlates <- do.call(rbind, lapply(names(correlate_vars), function(v) {
+  s <- spearman(uni$efficiency, uni[[v]])
+  data.frame(variable = correlate_vars[[v]], n = s[["n"]],
+             spearman_rho = s[["spearman_rho"]], p_value = s[["p_value"]])
+}))
+
 # Keep full original precision in CSV exports. Formatting applies only to HTML.
 tables <- list(sample_flow = flow, sample_descriptives = desc,
                sample_comparison = comparison, ols_results = ols,
-               frontier_robustness = rob, university_quadrants = quad)
+               frontier_robustness = rob, university_quadrants = quad,
+               quadrant_profiles = quadrant_profiles, efficiency_load = efficiency_load,
+               efficiency_correlates = efficiency_correlates)
 for (name in names(tables)) {
   write.csv(tables[[name]], file.path(tab_dir, paste0("table_15_", name, ".csv")),
             row.names = FALSE)
@@ -105,7 +185,7 @@ draw_asset("variation", function() {
   mtext("Teaching-load variation | 60 universities, exposure years 2020-2022", outer = TRUE,
         side = 3, font = 2, cex = 1.2)
   footer(c("Between + within shares = 100%; the net-of-effects component is part of within variation.",
-           "Source: g4/08. SDs use n - 1; the between SD is calculated across university means."))
+           "SDs use n - 1; the between SD is calculated across university means."))
 })
 
 draw_asset("efficiency_vs_load", function() {
@@ -127,7 +207,7 @@ draw_asset("efficiency_vs_load", function() {
   footer(c(paste0("183 university-years, 61 universities. Inputs: ", main_inputs_label,
                   ". Descriptive association; not an estimated causal effect."),
            paste("Intervals lie above the estimate: the", main_estimator, "estimate is biased towards efficiency; the interval is for the true score and already corrects for that bias."),
-           sprintf("Source: g4/12. Tests and subsampling treat repeated observations as independent; %d of %d intervals use a subsample size m < 10 (unstable).",
+           sprintf("Tests and subsampling treat repeated observations as independent; %d of %d intervals use a subsample size m < 10 (unstable).",
                    sum(eff$ci_unstable_m_lt_10), nrow(eff))))
 })
 
@@ -138,7 +218,10 @@ draw_asset("robustness", function() {
   short[1] <- paste0("Main: pooled 2021-2023, ", main_inputs_short)
   labels <- paste0(short, " [", rob$estimator, "]")
   pos <- k:1
-  symbols <- ifelse(rob$estimator == "FDH", 17, ifelse(rob$estimator == "DEA VRS", 0, 1))
+  estimator_pch <- c("DEA CRS" = 1, "DEA VRS" = 0, "FDH" = 17)
+  estimator_shape <- c("DEA CRS" = "circle", "DEA VRS" = "square", "FDH" = "triangle")
+  stopifnot(all(rob$estimator %in% names(estimator_pch)))
+  symbols <- unname(estimator_pch[rob$estimator])
   symbols[1] <- 19
   x_range <- range(c(1, rob$median_farrell))
   # Padding on both sides: labels sit left of points below the main score, right otherwise.
@@ -162,15 +245,20 @@ draw_asset("robustness", function() {
   mtext("Robustness of the research frontier", outer = TRUE, side = 3, font = 2, cex = 1.2)
   changed <- sub("\\..*", "", rob$version[-1][rob$estimator[-1] != rob$estimator[1]])
   changed_estimators <- rob$estimator[-1][rob$estimator[-1] != rob$estimator[1]]
+  # Symbol key built only from the estimators actually present in table_13.
+  other_estimators <- unique(rob$estimator[-1])
+  symbol_key <- paste0("Filled circle = main (", rob$estimator[1], "); ",
+                       paste(sprintf("%s = %s", estimator_shape[other_estimators], other_estimators),
+                             collapse = ", "), ".")
   change_text <- if (length(changed)) {
     paste0("Estimator differs from the main ", rob$estimator[1], " in: ",
            paste(sprintf("%s (%s)", changed, changed_estimators), collapse = ", "),
-           ". Triangle = FDH, square = DEA VRS. Exclusions and extra inputs are sensitivity checks.")
+           ". Exclusions and extra inputs are sensitivity checks.")
   } else {
     paste0("All versions select the same estimator as the main frontier: ", rob$estimator[1], ".")
   }
-  footer(c("Source: g4/13. Correlations use common university-years; score levels across different frontiers are not directly comparable.",
-           change_text))
+  footer(c("Correlations use common university-years; score levels across different frontiers are not directly comparable.",
+           paste(symbol_key, change_text)))
 })
 
 draw_asset("university_quadrants", function() {
@@ -196,7 +284,7 @@ draw_asset("university_quadrants", function() {
        offset = 0.65, cex = 0.8)
   mtext(sprintf("Median cutoffs: efficiency %.3f; publications %s", x_mid,
                 format(y_mid, big.mark = ",", trim = TRUE)), side = 3, line = 0.2, cex = 0.85)
-  footer(c("Source: g4/12; medians of the three annual observations for each of 61 universities. Dashed lines: medians across universities.",
+  footer(c("Medians of the three annual observations for each of 61 universities. Dashed lines: medians across universities.",
            "Descriptive quadrants, not university quality or causal effects. Scopus coverage differs across disciplines."))
 })
 
@@ -218,7 +306,10 @@ html_table <- function(d) {
     "</tbody></table></div>")
 }
 titles <- c("Sample construction", "Descriptive statistics: OLS sample", "OLS and frontier samples",
-            "OLS results: eight specifications", "Frontier robustness", "University quadrant data")
+            "OLS results: eight specifications", "Frontier robustness", "University quadrant data",
+            "Quadrant profiles", "Efficiency and teaching load", "Efficiency correlates across universities")
+descriptive_caveat <- paste("Descriptive statistics across universities, not effects. p-values are indicative only:",
+                            "observations are not independent (repeated university-years, estimated scores) and several comparisons are made.")
 notes <- c(
   "Source: g4/07. Row losses are sequential; Siena Stranieri lacks 2018 field shares.",
   "Source: g4/07. 180 university-years, 60 universities. Costs in this table are nominal; the main frontier uses deflated costs.",
@@ -232,7 +323,18 @@ notes <- c(
         "Correlations use common observations; score levels from different frontiers are not directly comparable.",
         "R7 excludes Napoli L'Orientale, Siena Stranieri and Perugia Stranieri. R8 uses faculty, PhD students and costs as three inputs (more efficient units mechanically).",
         "R9 is the faculty-only frontier, the main version until 28 November 2026. Non-rejection does not prove the null."),
-  "Source: g4/12. Each row aggregates three years by medians. Cutoffs are medians across universities; ties belong to the at-or-above group."
+  "Source: g4/12. Each row aggregates three years by medians. Cutoffs are medians across universities; ties belong to the at-or-above group.",
+  paste("Sources: g4/12 and the project panel copy written by g4/07 (2018 field shares). Per-university medians over 2021-2023, as for the quadrants; each cell is the median across the universities of the quadrant.",
+        "Large = median publications at or above the median across universities; more efficient = median efficiency (1 / Farrell) at or above the median.",
+        "Students per faculty, faculty, (fellows + PhD students) per faculty and deflated costs per research-staff member (thousand euro, 2020 prices) refer to t-1.",
+        "Siena Stranieri has no 2018 field shares, so the share medians use the universities counted in n_with_field_shares.",
+        descriptive_caveat),
+  paste("Source: g4/12. Block (a): Spearman correlation between efficiency (1 / Farrell) and the lagged teaching load, pooled and by year, with asymptotic p-values.",
+        "Block (b): median efficiency by quintile of the lagged teaching load (pooled 183 university-years; quantile breaks, lowest value included).",
+        descriptive_caveat),
+  paste("Sources: g4/12 and the project panel copy written by g4/07. Spearman correlations across universities between median efficiency 2021-2023 and the median lagged teaching load or the 2018 field shares (n = 60: Siena Stranieri has no shares).",
+        "Field composition also affects Scopus coverage, so these correlations may partly reflect measurement.",
+        descriptive_caveat)
 )
 html <- c("<!doctype html><html lang='en'><meta charset='utf-8'>",
           "<title>PEA Group A - Final tables and figures</title>",
@@ -257,4 +359,4 @@ html <- c(html, "<h2>Causal diagram (g4/16)</h2>",
           "<img src='../figures/fig_16_causal_dag.png' alt='Assumed causal diagram'>",
           "<p><a href='../figures/fig_16_causal_dag.pdf'>Vector PDF</a> | <a href='table_16_dag_edges.csv'>Edges and rationale</a> | <a href='table_16_dag_notes.csv'>Assumptions and limits</a></p>")
 writeLines(c(html, "</html>"), file.path(tab_dir, "table_15_presentation.html"), useBytes = TRUE)
-cat("15 completed: six CSV tables, HTML index and four figures (PNG + PDF); no new estimation.\n")
+cat("15 completed: nine CSV tables, HTML index and four figures (PNG + PDF); no new estimation.\n")

@@ -1,0 +1,5 @@
+"variable","n","spearman_rho","p_value"
+"Lagged teaching load, log(students / faculty)",61,-0.0804865150713908,0.537487611028723
+"Medicine share, 2018",60,0.45629975413898,0.000248076779375386
+"Engineering / physics share, 2018",60,0.07707696582384,0.558313598941064
+"Social sciences / humanities share, 2018",60,-0.543095304251181,7.34381737595693e-06
