@@ -32,8 +32,9 @@ Domanda causale: "Would an externally imposed rise in teaching demand reduce res
 - Esiste una sola cartella del progetto, condivisa tra i tre membri tramite il repository GitHub
   privato https://github.com/Steffcar77/PEA_GroupA (branch main). Non lavorare su copie parallele.
 - Regola git: PRIMA di lavorare `git pull`; DOPO aver lavorato `git add`, `git commit` e `git push`.
-  .gitignore esclude .claude/, file di sessione R e output/template_run/; .gitattributes
-  lascia template/ e docs/ identiche byte per byte agli originali.
+  .gitignore esclude .claude/, file di sessione R, output/template_run/ e le uscite di test della
+  visual analytics; .gitattributes lascia template/, docs/ e va/reference/ identiche byte per byte
+  agli originali.
 - Prima di iniziare, leggi "Stato del lavoro" e "Divisione dei compiti" qui sotto. Non modificare
   script assegnati a un altro membro senza che la persona con cui lavori lo confermi.
 - A fine sessione proponi (e aggiorna solo dopo conferma) "Stato del lavoro" e "Registro deviazioni",
@@ -55,8 +56,14 @@ Radice: PEA_GroupA/
   - Group_A_systematic_review.pdf: systematic review del gruppo;
   - comandi_tutorial.R: SOLO esempio di sintassi FEAR. Contiene percorsi assoluti del PC di Filippo:
     non eseguirlo così com'è.
-- Cartelle presenti: g4/ (nostri script, numerati da 07), output/, report/ e data/.
+- Cartelle presenti: g4/ (nostri script, numerati da 07), output/, report/, data/ e va/.
   Lo script master run_all_g4.R è nella radice.
+- va/: visual analytics FUORI dalla pipeline R (dal 29/11): notebook Colab
+  PEA_G4_visual_analytics.ipynb (schema del seminario di Angelini del 27/11), build_va_inputs.py
+  che crea data/pea_g4_va_inputs.zip (6 file di output + MANIFEST con MD5), test_fixture_cache.json
+  (solo test tecnico, "test fixture, not AI output": mai esportato né usato nel report),
+  reference/ (notebook del seminario, copia identica, sola lettura come docs/).
+  Il notebook legge solo output CSV (output/tables e la copia del project panel), nessuna stima.
 - report/project_diary.md: diario del percorso, note sui risultati, verifica di completezza.
 - .claude/: impostazioni locali dell'assistente, NON va consegnata.
 
@@ -374,7 +381,13 @@ Noi usiamo risorse vere e test formali.
   (21 file). Poi solo --presentation-only per un'etichetta di fig_15_robustness. Correzioni
   dell'audit: intestazioni di g4/09–16, legenda di fig_11, etichette di fig_15_robustness,
   README (ordine degli script, durata, file di audit), deviazione 16. Codice chiuso, tranne la
-  visual analytics. Modifiche non ancora committate.
+  visual analytics. Commit f9d49a4; results_for_report.md commit 0b8586f.
+- 29 novembre 2026, visual analytics pronta (non ancora eseguita con l'AI): va/ con notebook,
+  script dello zip, zip degli input e cache di prova. Test locale in un ambiente virtuale nello
+  scratchpad (altair 6.2.2, vl-convert 1.9.0): modalità test_fixture e replay passate dall'inizio
+  alla fine, 7 PNG di prova; messaggio chiaro se il provider colab non risponde. Trovato e
+  corretto: Altair 6 riscrive i parametri di selezione dentro i layer in modo che Vega rifiuta;
+  il notebook disegna la specifica così com'è scritta e verifica il disegno con vl-convert.
 - La prof il 27/11 ha chiesto i dottorandi insieme ai ricercatori. Il 28/11 (ore 23:47) ha
   risposto alla mail: si possono fare tutte le analisi, comprese quelle descrittive; per la parte
   non parametrica le misure condizionali con Z = carico didattico sarebbero più appropriate, ma i
@@ -426,10 +439,11 @@ Noi usiamo risorse vere e test formali.
 2. g4/14 fatto il 28/11 e confermato il 29/11 come versione semplificata e descrittiva
    (deviazione 15). Regola di lettura citata da Badin, Daraio e Simar (2012) (dispensa, §18).
    Lo stimatore segue estimator_short di 12 (campione principale confermato il 29/11: DEA CRS).
-3. Visual analytics martedì 1 dicembre 2026, con l'approccio del seminario. Se si usa il
-   notebook del seminario in una cartella separata che legge solo output/tables, la pipeline R
-   non cambia e non serve un'altra esecuzione completa. Serve solo se si aggiunge uno script R
-   in g4/ (sarebbe g4/17, da inserire nel master e nel README).
+3. Visual analytics martedì 1 dicembre 2026, in gruppo in Colab: va/PEA_G4_visual_analytics.ipynb
+   con PROVIDER "colab" e va/data/pea_g4_va_inputs.zip (istruzioni nella prima cella "Come usarlo
+   martedì", circa 1 ora e 40 minuti). Dopo: copiare il contenuto di va_outputs.zip in va/,
+   commit, poi la sezione 5 di results_for_report.md con le verifiche umane. La pipeline R non
+   cambia: nessuna nuova esecuzione completa (servirebbe solo con uno script R in g4/).
 4. Report e slide, quando Stefano lo chiede: integrare systematic review, simulazione,
    richiesta dati e limiti; R7 in evidenza come limite di misura (copertura Scopus).
 5. Facoltativo: theory_QA.md per l'orale.

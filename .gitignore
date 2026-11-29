@@ -12,3 +12,6 @@ Thumbs.db
 desktop.ini
 .DS_Store
 ~$*
+# Visual analytics: local test outputs (test fixture, never exported)
+va/va_test_outputs/
+va_test_outputs/

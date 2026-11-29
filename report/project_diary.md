@@ -447,6 +447,28 @@ passi restano in CLAUDE.md.
 - Perché: chiudere la pipeline con un'esecuzione pulita e documentata prima del report.
 - Problemi: nessuno. Nessuna correzione ha toccato stime o metodi.
 
+29 novembre 2026 – Visual analytics pronta per il 1° dicembre (Stefano)
+- Cosa: nuova cartella va/, fuori dalla pipeline R.
+  - Notebook Colab va/PEA_G4_visual_analytics.ipynb (35 celle) con l'impostazione del seminario
+    di Angelini del 27/11 (helper ripresi e citati) e tre viste: 1) efficienza contro carico con
+    slider per anno; 2) brush su efficienza contro pubblicazioni e profilo calcolato dal codice;
+    3) ranghi R9 contro research staff sui 61 atenei (mediane 2021–2023), con critica e
+    classificazione delle affermazioni dell'AI.
+  - Aggiunte rispetto al seminario: controllo automatico di colori non grigi e titoli causali con
+    riparazione da parte dell'AI; prova di disegno con vl-convert; selezioni e form salvati per una
+    replica identica senza AI (replay); export di PNG, specifiche e va_provenance.csv.
+  - va/build_va_inputs.py crea va/data/pea_g4_va_inputs.zip (6 file di output + MANIFEST con MD5;
+    zip riproducibile). Copia identica del notebook del seminario in va/reference/ (MD5 uguale).
+- Perché: sezione 5 del report (visual analytics con l'AI), senza toccare la pipeline R.
+- Verifica: test locale in un ambiente virtuale nello scratchpad (altair 6.2.2, vl-convert 1.9.0).
+  Modalità test_fixture (risposte scritte a mano, "test fixture, not AI output") e replay passate
+  dall'inizio alla fine; 7 PNG di prova; il controllo delle regole intercetta un colore rosso e un
+  titolo causale messi apposta nella fixture; messaggio chiaro se il provider colab non risponde.
+- Problemi: Altair 6 riscrive i parametri di selezione dentro i layer in una forma che Vega rifiuta
+  ("Duplicate signal name"); risolto disegnando la specifica così com'è scritta. Il PNG di un grafico
+  con brush o click mostra lo stato iniziale, non la selezione: le selezioni compaiono nei grafici
+  costruiti dopo (profilo, giro 2).
+
 ## Note sui risultati (dagli output del 22 novembre 2026)
 - Interpretazione del coefficiente (10 e 06): con lag_log_faculty sempre presente, il coefficiente
   di log(S/F) coincide con quello di log S a docenti fissi, cioè l'intervento scelto ("più studenti
