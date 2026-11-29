@@ -23,6 +23,8 @@
 # maximum: cluster SE for comparison only) and our refit (higher likelihood: cite = TRUE).
 #
 # Run through run_all_g4.R (working directory = PEA_GroupA). Runtime: a few minutes.
+# Inputs:  output/template_run/results_group_04_sample.csv and the fits of 06 in
+#          output/template_run/results_group_04_sfa_fits.rds
 # Outputs: output/tables/table_11_nhn_starts.csv, table_11_nhn_profile.csv,
 #          table_11_sfa_cluster_se.csv, table_11_nhn_z_returns_to_scale.csv,
 #          table_11_notes.csv; output/figures/fig_11_nhn_starts.png
@@ -381,7 +383,8 @@ text(min(x_all), y_ref[1], "OLS (sigma_u = 0)", adj = c(0, -0.4), cex = 0.8)
 text(max(x_all), y_ref[2], "NHN reported by 06", adj = c(1, -0.4), cex = 0.8)
 points(log10(s$lambda), s$logLik, pch = symbols[match(s$start_group, groups)], cex = 1.2)
 legend("bottomright", legend = c(groups, "Profile log-likelihood (path)"),
-       pch = c(symbols, 20), lty = c(NA, NA, NA, NA, 1), bty = "n", cex = 0.85)
+       pch = c(symbols, 20), lty = c(NA, NA, NA, NA, 1), cex = 0.85,
+       bty = "o", box.lty = 0, bg = "white", inset = c(0.01, 0.04))  # white box: no line crosses it
 dev.off()
 
 cat("11 completed: start, profile and cluster-SE tables and fig_11_nhn_starts.png written.\n")

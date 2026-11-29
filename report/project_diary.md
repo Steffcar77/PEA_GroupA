@@ -385,7 +385,67 @@ passi restano in CLAUDE.md.
   identiche byte per byte a prima; cambiano solo fig_13, l'indice HTML di 15 e la data interna
   dei PDF di 15 e 16 (PNG identici). template/ e docs/ invariate.
 - Problemi: nessuno. Da fare: frase esatta di Daraio e Simar (2007) sulla lettura del rapporto
-  in output; parere della prof sull'idea B.
+  in output; parere della prof sull'idea B (chiuso il 29/11, vedi sotto).
+
+29 novembre 2026 – Risposta della prof e 14 come versione semplificata e descrittiva (Stefano)
+- Cosa: la prof ha risposto alla mail il 28/11 alle 23:47: si possono fare tutte le analisi,
+  comprese quelle descrittive; per la parte non parametrica le misure condizionali con
+  Z = carico didattico sarebbero più appropriate, ma i programmi per calcolarle non sono
+  implementati in R, quindi suggerisce di citarle come possibile estensione futura.
+  Decisione del gruppo: 14 resta, presentato come versione semplificata e descrittiva.
+  Modifiche solo ai testi:
+  - 14: intestazione, nuova nota "Scope" (finestra uniforme su Z, dea documentata con insieme
+    di riferimento ristretto, bandwidth globale Sheather-Jones con il fattore di Daraio e
+    Simar; bandwidth condizionali dai dati (Badin, Daraio e Simar 2010), kernel lisci e
+    inferenza sul rapporto come estensione futura); regola di lettura con la definizione in
+    output di Badin, Daraio e Simar (2012) (dispensa, §18): R(x,y|z) = λ(x,y|z)/λ(x,y) <= 1
+    misura lo spostamento locale della frontiera dovuto a Z; nota sulla banda riscritta ("the
+    band reflects resampling of universities only and ignores the estimation error in R");
+  - fig_14: titolo "(simplified, descriptive)" e piè di pagina su quattro righe;
+  - 15: frase su 14 nell'indice HTML;
+  - nota alla prof, CLAUDE.md (deviazione 15, Stato, Decisioni aperte, Prossimi passi), README.
+- Perché: allineare la presentazione di 14 alla risposta della prof.
+- Verifica: rieseguito solo 14 (RUN_SENSITIVITY = TRUE), poi run_all_g4.R --presentation-only
+  per 15 e 16. table_14_conditional_efficiency.csv, table_14_curve.csv e table_14_summary.csv
+  identiche al commit ee54bf5 (a parità di fine riga); cambiano solo table_14_notes.csv, fig_14,
+  l'indice HTML di 15 e la data interna dei PDF di 15 e 16. sessionInfo.txt resta quello
+  dell'esecuzione completa del 28/11.
+- Punti chiusi: la regola di lettura si cita da Badin, Daraio e Simar (2012), non serve più la
+  frase di Daraio e Simar (2007); parere della prof sull'idea B ricevuto.
+- Problemi: nessuno.
+
+29 novembre 2026 – Esecuzione finale, audit di chiusura e ultime decisioni (Stefano)
+- Cosa: chiusura del codice (tranne la visual analytics del 1° dicembre).
+  - Esecuzione finale: run_all_g4.R da sessione pulita (Rscript 4.5.3 --vanilla,
+    RUN_SENSITIVITY = TRUE), exit code 0 in 1070 s, 8 controlli superati. Dopo le correzioni
+    dell'audit, di nuovo da sessione pulita: exit code 0 in 1000 s, 8 controlli superati;
+    sessionInfo.txt del 29/11 alle 02:58 (R 4.5.3, sfa 1.2.0, FEAR 5.0). Le 36 tabelle sono
+    identiche byte per byte tra le due esecuzioni e alla precedente. Poi solo
+    --presentation-only per un'etichetta di fig_15_robustness.
+  - Audit di chiusura in sola lettura, sette punti:
+    a. riproducibilità OK: template/ e docs/ con MD5 uguali al primo commit (21 file su 21),
+       nessun percorso assoluto, nessun .RData, set.seed prima di ogni procedura casuale;
+    b. coerenza OK: i numeri di CLAUDE.md, README, nota alla prof e diario coincidono con gli
+       output;
+    c. etichette OK: nessun "faculty" come input principale, "DEA CRS" solo generato da 12;
+    d. figure: corrette la legenda di fig_11 (attraversata dalla linea OLS) e le etichette di
+       fig_15_robustness (attraversate dalle linee tratteggiate); nessun rosso/verde;
+    e. script: aggiunti input e output nelle intestazioni di g4/09–16, corretto un commento di
+       13 (R1–R9); nessun codice morto né file temporaneo;
+    f. README: aggiunti l'ordine degli script, la durata (circa 18 minuti) e il file di audit;
+    g. registro: nuova deviazione 16 (03, 04 e 00_first_steps del kit non eseguiti).
+  - Decisioni del gruppo:
+    - idea A: si discute solo nel testo del report, come chiede la card; non si stima;
+    - tre atenei umanistici: restano nel campione principale (DEA CRS), coerente con
+      l'indicazione della prof del 27/11 ("università umanistiche penalizzate"). R7 (senza di
+      loro: FDH, 37% efficienti, Spearman 0.83) va in evidenza nel report come limite di misura
+      (copertura Scopus delle monografie in italiano); la verifica di copertura va nella
+      richiesta di dati. Non restano decisioni aperte sul metodo.
+  - Prossimo passo: visual analytics martedì 1 dicembre con l'approccio del seminario. Con il
+    notebook del seminario in una cartella separata che legge solo output/tables la pipeline R
+    non cambia; un'altra esecuzione completa serve solo se si aggiunge uno script in g4/.
+- Perché: chiudere la pipeline con un'esecuzione pulita e documentata prima del report.
+- Problemi: nessuno. Nessuna correzione ha toccato stime o metodi.
 
 ## Note sui risultati (dagli output del 22 novembre 2026)
 - Interpretazione del coefficiente (10 e 06): con lag_log_faculty sempre presente, il coefficiente

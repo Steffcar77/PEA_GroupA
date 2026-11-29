@@ -45,6 +45,12 @@
 #   2023); the year-by-year frontier in g4/13 is the check.
 #
 # Run through run_all_g4.R (working directory = PEA_GroupA). Runtime: about 2-3 minutes.
+# Inputs:  output/template_run/teaching_panel_2020_2023.csv and results_group_04_sample.csv;
+#          data/istat_nic_annual_2020_2022.csv (deflator)
+# Outputs: output/tables/table_12_sample_comparison.csv, table_12_outliers.csv,
+#          table_12_ap_r0.csv, table_12_tests.csv, table_12_efficiency.csv,
+#          table_12_efficiency_summary.csv, table_12_subsample_sizes.csv, table_12_notes.csv;
+#          output/figures/fig_12_ap_plot.png, fig_12_efficiency_vs_load.png
 
 library(FEAR)
 

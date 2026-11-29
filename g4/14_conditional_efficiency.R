@@ -2,6 +2,12 @@
 # Group A, PEA project 4, idea B (teaching load as an environmental factor Z).
 # Conditional efficiency (Daraio and Simar, 2005, 2007) of the research-only frontier of 12.
 #
+# SIMPLIFIED, DESCRIPTIVE VERSION: uniform window on Z, documented FEAR dea with a restricted
+# reference set, global bandwidth (Sheather-Jones rule with the Daraio-Simar expansion factor).
+# A full implementation with data-driven conditional bandwidths (Badin, Daraio and Simar, 2010),
+# smooth kernels and inference on the ratio is left as a future extension, as suggested by the
+# instructor (reply of 28 November 2026).
+#
 # Data, inputs, output and estimator are read from g4/12 (table_12_efficiency.csv and
 # table_12_efficiency_summary.csv): 183 university-years 2021-2023, inputs in t-1 (research
 # staff and deflated current costs), output Scopus publications in t.
@@ -18,9 +24,10 @@
 # in our tests of 28 November 2026 bw.condeff corrupted the R session (a later rm() failed)
 # and returned the same h for every estimator, and fdh.cond terminated R.
 #
-# Ratio: R = lambda(x, y | z) / lambda(x, y). Each observation is in its own window, so the
-# conditional reference set is a subset of the full one: lambda(x, y | z) >= 1 and R <= 1.
-# The script stops if either condition fails.
+# Ratio (output orientation, as in Badin, Daraio and Simar, 2012; course notes, section 18):
+# R(x, y | z) = lambda(x, y | z) / lambda(x, y) <= 1 measures the local shift of the frontier
+# due to Z. Each observation is in its own window, so the conditional reference set is a
+# subset of the full one: lambda(x, y | z) >= 1 and R <= 1. The script stops otherwise.
 # Reading rule (output orientation, Farrell): a rising curve of R against Z means a
 # favourable Z, a falling curve an unfavourable Z, a flat curve no visible role of Z.
 #
@@ -41,6 +48,10 @@
 # appears three times); conditional efficiency is not overall university quality.
 #
 # Run through run_all_g4.R after 13 (working directory = PEA_GroupA). Runtime: about 3 minutes.
+# Inputs:  output/tables/table_12_efficiency.csv, table_12_efficiency_summary.csv
+# Outputs: output/tables/table_14_conditional_efficiency.csv, table_14_curve.csv,
+#          table_14_summary.csv, table_14_notes.csv;
+#          output/figures/fig_14_conditional_ratio.png and .pdf
 
 library(FEAR)
 
@@ -233,11 +244,12 @@ write.csv(summary_table, file.path(tab_dir, "table_14_summary.csv"), row.names =
 year_pch <- c("2021" = 21, "2022" = 24, "2023" = 22)
 draw_figure <- function() {
   d <- main_conditional
-  par(mar = c(11.5, 5, 5.5, 2))
+  par(mar = c(12.5, 5, 5.5, 2))
   plot(d$lag_log_teaching_load, d$ratio_R, type = "n", ylim = c(0, 1.05),
        xlab = "Teaching load: log(students / faculty), t-1",
        ylab = "R = conditional / unconditional Farrell score")
-  title(main = "Conditional efficiency relative to the teaching load", line = 3.6)
+  title(main = "Conditional efficiency relative to the teaching load (simplified, descriptive)",
+        line = 3.6)
   mtext(paste0(estimator, ", output orientation; inputs: ", total$inputs_short,
                "; output: publications. Main h = ", sprintf("%.3f", h_values[2]),
                " (h x 0.5 = ", sprintf("%.3f", h_values[1]), ", h x 2 = ",
@@ -269,15 +281,18 @@ draw_figure <- function() {
          pt.bg = c(NA, NA, NA, NA, "grey45", "white", "grey45", "grey45", "grey45"),
          col = c("black", "black", "black", "grey85", "black", "black", "black", "black", "black"),
          pt.cex = c(NA, NA, NA, 2, 1.1, 1.1, 1.1, 1.1, 1.1))
-  mtext(paste("Reading rule (output orientation, Farrell): rising curve = favourable load,",
-              "falling = unfavourable, flat = no visible role. R <= 1 by construction."),
+  mtext(paste("R(x,y|z) = lambda(x,y|z)/lambda(x,y) <= 1 (Badin, Daraio, Simar 2012).",
+              "Rising = favourable load, falling = unfavourable, flat = no visible role."),
         side = 1, line = 8.4, cex = 0.75)
   mtext(paste("At both ends of Z the windows contain fewer universities, so R falls partly mechanically",
               "(fewer reference units bring the conditional frontier closer to the data)."),
         side = 1, line = 9.4, cex = 0.75)
-  mtext(paste("Descriptive conditional comparison, not a causal effect; 183 university-years,",
-              "not independent. Band keeps R fixed (ignores its estimation error)."),
+  mtext(paste("Simplified version: uniform window, global bandwidth; data-driven conditional bandwidths,",
+              "smooth kernels and inference on R left as a future extension."),
         side = 1, line = 10.4, cex = 0.75)
+  mtext(paste("Descriptive, not causal; 183 university-years, not independent; the band reflects",
+              "resampling of universities only and ignores the estimation error in R."),
+        side = 1, line = 11.4, cex = 0.75)
 }
 png(file.path(fig_dir, "fig_14_conditional_ratio.png"), width = 1600, height = 1100, res = 150)
 draw_figure()
@@ -291,6 +306,12 @@ dev.off()
 
 notes <- data.frame(topic = character(0), note = character(0))
 add_note <- function(topic, text) notes[nrow(notes) + 1L, ] <<- c(topic, text)
+add_note("Scope", paste0("Simplified, descriptive conditional efficiency: uniform window on Z, documented ",
+                         "FEAR ", if (estimator == "FDH") "fdh" else "dea", " with a restricted reference set, ",
+                         "global bandwidth (Sheather-Jones rule with the Daraio-Simar expansion factor). ",
+                         "A full implementation with data-driven conditional bandwidths (Badin, Daraio and ",
+                         "Simar, 2010), smooth kernels and inference on the ratio is left as a future ",
+                         "extension, as suggested by the instructor (28 November 2026)."))
 add_note("Data", paste0("Read from g4/12: ", n, " university-years 2021-2023; inputs: ",
                         total$inputs_label, "; output: Scopus publications in t; Z = ",
                         "lag_log_teaching_load = log(students / faculty) in t-1. The unconditional ",
@@ -298,8 +319,9 @@ add_note("Data", paste0("Read from g4/12: ", n, " university-years 2021-2023; in
 add_note("Estimator", paste0("Conditional version of the estimator of 12 (", estimator, "), output ",
                              "orientation, Farrell metric. Computed with the documented ",
                              if (estimator == "FDH") "fdh()" else "dea()", " using as reference set ",
-                             "the observations with |z_j - z_i| <= h (Epanechnikov kernel: only the ",
-                             "window matters for conditional DEA/FDH). Windows pool 2021-2023, as the frontier of 12."))
+                             "the observations in the uniform window |z_j - z_i| <= h; the half-width is ",
+                             "calibrated as that of an Epanechnikov kernel with the Sheather-Jones standard ",
+                             "deviation. Windows pool 2021-2023, as the frontier of 12."))
 add_note("FEAR functions", paste("FEAR 5.0 has no documented conditional-efficiency function.",
                                   "The internal bw.condeff and fdh.cond are never called: in tests of",
                                   "28 November 2026 bw.condeff corrupted the R session and returned the",
@@ -321,8 +343,9 @@ add_note("Neighbours", paste0("n_neighbours counts the observations in the windo
                               MIN_OTHER_UNIVERSITIES, " other universities. The second is the relevant one: ",
                               "the same university in other years is not a real comparison. Z varies ",
                               "little within universities, so many neighbours are the same university."))
-add_note("Reading rule", paste("R = lambda(x, y | z) / lambda(x, y) with output-oriented Farrell scores",
-                                "(>= 1). Each observation is in its own window, so lambda(x, y | z) >= 1",
+add_note("Reading rule", paste("Following Badin, Daraio and Simar (2012) (course notes, section 18), in the",
+                                "output orientation R(x,y|z) = lambda(x,y|z) / lambda(x,y) <= 1 measures the",
+                                "local shift of the frontier due to Z (Farrell scores >= 1). Each observation is in its own window, so lambda(x, y | z) >= 1",
                                 "and R <= 1; the script stops otherwise (both verified). A rising curve",
                                 "of R against Z means a favourable Z, a falling curve an unfavourable Z,",
                                 "a flat curve no visible role of Z."))
@@ -346,8 +369,8 @@ add_note("Boundary effect", paste("At both ends of the range of Z the windows ar
                                    "is not by itself evidence that the load is unfavourable."))
 add_note("Curves and band", paste0("loess of R on Z (span ", LOESS_SPAN, ", degree 2) for each h. 95% band ",
                                    "for the main h: percentile bootstrap over universities (", length(universities),
-                                   " clusters, B = ", B_BAND, ", seed ", SEED, "), R kept fixed, so the band ",
-                                   "ignores the estimation error of R."))
+                                   " clusters, B = ", B_BAND, ", seed ", SEED, "): the band reflects resampling ",
+                                   "of universities only and ignores the estimation error in R."))
 add_note("Interpretation", paste("Descriptive conditional comparison, not a causal effect of the teaching",
                                   "load: Z is not exogenous (DAG of g4/16). The 183 observations are not",
                                   "independent (each university appears three times). Conditional",

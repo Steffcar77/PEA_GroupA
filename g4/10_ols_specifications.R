@@ -26,6 +26,8 @@
 # t inference with G - 1 degrees of freedom.
 #
 # Run through run_all_g4.R (working directory = PEA_GroupA).
+# Inputs:  output/template_run/teaching_panel_2020_2023.csv, results_group_04_sample.csv and
+#          results_group_04_mean_coefficients.csv (06); template/Dataset_V3.xlsx (read only)
 # Outputs: output/tables/table_10_ols_long.csv, output/tables/table_10_ols_wide.csv
 
 library(sandwich)

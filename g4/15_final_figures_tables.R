@@ -1,6 +1,16 @@
+# 15_final_figures_tables.R
 # Group A, PEA project 4. Presentation assets from existing outputs only.
-# Run through run_all_g4.R. No model fitting or new dependencies.
-# Figures: 16:9 PNG and vector PDF; tables: CSV and a self-contained HTML index.
+# Run through run_all_g4.R (also in its --presentation-only mode). No model fitting or new
+# dependencies. Figures: 16:9 PNG and vector PDF; tables: CSV and a self-contained HTML index.
+# Inputs:  output/tables/table_sample_flow.csv, table_sample_descriptives.csv,
+#          table_08_ratio_sd.csv, table_10_ols_wide.csv, table_12_efficiency.csv,
+#          table_12_efficiency_summary.csv, table_12_sample_comparison.csv,
+#          table_13_robustness_summary.csv (the HTML index also links the outputs of 14 and 16)
+# Outputs: output/tables/table_15_sample_flow.csv, table_15_sample_descriptives.csv,
+#          table_15_sample_comparison.csv, table_15_ols_results.csv,
+#          table_15_frontier_robustness.csv, table_15_university_quadrants.csv,
+#          table_15_presentation.html; output/figures/fig_15_variation, fig_15_efficiency_vs_load,
+#          fig_15_robustness, fig_15_university_quadrants (.png and .pdf)
 
 tab_dir <- file.path("output", "tables")
 fig_dir <- file.path("output", "figures")
@@ -131,7 +141,8 @@ draw_asset("robustness", function() {
   symbols <- ifelse(rob$estimator == "FDH", 17, ifelse(rob$estimator == "DEA VRS", 0, 1))
   symbols[1] <- 19
   x_range <- range(c(1, rob$median_farrell))
-  x_lim <- c(1, x_range[2] + 0.12 * diff(x_range) + 0.02)
+  # Padding on both sides: labels sit left of points below the main score, right otherwise.
+  x_lim <- c(min(1, x_range[1]) - 0.12 * diff(x_range) - 0.02, x_range[2] + 0.12 * diff(x_range) + 0.02)
   layout(matrix(1:2, nrow = 1), widths = c(1.65, 1))
   par(mar = c(4.5, 22, 3, 1))
   plot(rob$median_farrell, pos, xlim = x_lim, ylim = c(0.6, k + 0.4),
@@ -139,13 +150,15 @@ draw_asset("robustness", function() {
        xlab = "Median Farrell output score (1 = frontier)", main = "Frontier-specific scores")
   axis(2, at = pos, labels = labels, tick = FALSE, cex.axis = 0.72)
   abline(v = rob$median_farrell[1], lty = 2, col = "grey60")
-  text(rob$median_farrell, pos, sprintf("%.3f", rob$median_farrell), pos = 4, cex = 0.8)
+  # Labels on the side away from the dashed main line, so the line never crosses them.
+  text(rob$median_farrell, pos, sprintf("%.3f", rob$median_farrell),
+       pos = ifelse(rob$median_farrell < rob$median_farrell[1], 2, 4), cex = 0.8)
   par(mar = c(4.5, 1.5, 3, 3))
   plot(rob$spearman_with_main, pos, xlim = c(min(0.75, min(rob$spearman_with_main) - 0.02), 1.07),
        ylim = c(0.6, k + 0.4), yaxt = "n", ylab = "", pch = symbols, cex = 1.3,
        xlab = "Spearman correlation with main scores", main = "Ranking stability")
   abline(v = 1, lty = 2, col = "grey60")
-  text(rob$spearman_with_main, pos, sprintf("%.3f", rob$spearman_with_main), pos = 4, cex = 0.8)
+  text(rob$spearman_with_main, pos, sprintf("%.3f", rob$spearman_with_main), pos = 2, cex = 0.8)
   mtext("Robustness of the research frontier", outer = TRUE, side = 3, font = 2, cex = 1.2)
   changed <- sub("\\..*", "", rob$version[-1][rob$estimator[-1] != rob$estimator[1]])
   changed_estimators <- rob$estimator[-1][rob$estimator[-1] != rob$estimator[1]]
@@ -236,7 +249,7 @@ for (name in c("variation", "efficiency_vs_load", "robustness", "university_quad
                          ".png' alt='", gsub("_", " ", name), "'><p><a href='", stem, ".pdf'>Vector PDF</a></p>"))
 }
 html <- c(html, "<h2>Conditional efficiency and teaching load (g4/14)</h2>",
-          "<p>Idea B: ratio of conditional to unconditional Farrell scores against the lagged teaching load, with the separability test. Descriptive, not a causal effect.</p>",
+          "<p>Idea B, simplified and descriptive version: ratio of conditional to unconditional Farrell scores against the lagged teaching load, with the separability test. Uniform window and global bandwidth; data-driven conditional bandwidths, smooth kernels and inference on the ratio are left as a future extension, as suggested by the instructor. Descriptive, not a causal effect.</p>",
           "<img src='../figures/fig_14_conditional_ratio.png' alt='Conditional efficiency ratio against teaching load'>",
           "<p><a href='../figures/fig_14_conditional_ratio.pdf'>Vector PDF</a> | <a href='table_14_summary.csv'>Summary by bandwidth</a> | <a href='table_14_conditional_efficiency.csv'>Scores by observation</a> | <a href='table_14_notes.csv'>Notes and limits</a></p>")
 html <- c(html, "<h2>Causal diagram (g4/16)</h2>",

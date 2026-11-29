@@ -1,5 +1,9 @@
+# 16_causal_dag.R
 # Group A, project 4. Assumed causal structure, not an estimated model.
 # Run through run_all_g4.R, including its --presentation-only mode.
+# Inputs:  none (nodes, edges and assumptions are written in this script).
+# Outputs: output/tables/table_16_dag_nodes.csv, table_16_dag_edges.csv, table_16_dag_notes.csv;
+#          output/figures/fig_16_causal_dag.png and .pdf
 # Sources: project booklet pp. 1, 5, 12; intervention and concerns in CLAUDE.md.
 # Only reputation -> students / research was explicitly specified in the old notes.
 # Other edges below make plausible working assumptions explicit for discussion.

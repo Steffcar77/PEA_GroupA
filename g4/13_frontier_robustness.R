@@ -24,6 +24,11 @@
 # The estimator label of the main version is read from g4/12 (estimator_short).
 #
 # Run through run_all_g4.R after 12 (working directory = PEA_GroupA). Runtime: several minutes.
+# Inputs:  output/tables/table_12_efficiency.csv, table_12_tests.csv,
+#          table_12_efficiency_summary.csv; output/template_run/teaching_panel_2020_2023.csv
+# Outputs: output/tables/table_13_robustness_summary.csv, table_13_robustness_scores.csv,
+#          table_13_notes.csv, table_13_bootstrap_tests.csv (only if RUN_SENSITIVITY);
+#          output/figures/fig_13_robustness_summary.png
 
 library(FEAR)
 
@@ -165,7 +170,7 @@ write.csv(notes, file.path(tab_dir, "table_13_notes.csv"), row.names = FALSE)
 
 # 3. SUMMARY FIGURE (ALSO FOR SLIDES) ---------------------------------------------
 
-# Dot plot, readable without colour: filled dot = main version (12), open dots = R1-R7.
+# Dot plot, readable without colour: filled dot = main version (12), open dots = R1-R9.
 fig_dir <- file.path("output", "figures")
 dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 labels <- sub(":.*", "", robustness$version)

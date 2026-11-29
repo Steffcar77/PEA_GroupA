@@ -137,6 +137,7 @@ Materiale fuori dalla cartella (non va consegnato):
 | Input lavoro (frontiera) | research staff = docenti + assegnisti + dottorandi (dal 28/11, su indicazione della prof del 27/11) | solo docenti (R9, vecchia principale); docenti + assegnisti (R5); docenti, dottorandi e costi separati (R8) |
 | Esposizione       | studenti / docenti (misura la didattica; invariata) | studenti regolari / docenti (colonna 7) |
 | OLS               | identica a 06 (colonna 6)                     | + lag_log_phd (colonna 8) |
+| Campione frontiera | tutti i 61 atenei, con i 3 umanistici (decisione del 29/11) | senza i 3 umanistici (R7, FDH): in evidenza nel report come limite di misura |
 
 Nel report (da scrivere più avanti, su richiesta di Stefano del 23 novembre):
 - le stime sono associazioni: il target è un aumento di studenti a capacità docente iniziale fissa;
@@ -251,8 +252,11 @@ Esecuzione e script (confermati il 22 novembre 2026):
     .fast e stimatore (DEA CRS) invariati. In 10 nuova colonna (8) = (6) + lag_log_phd, solo
     robustezza; la principale resta identica a 06. In 07 phd entra nei mancanti, nelle
     descrittive e nelle note dati; in 16 nuovo nodo PhD students con frecce tratteggiate.
-15. (28 novembre 2026) Idea B realizzata in g4/14 prima della conferma della prof, su decisione
-    di Stefano, e sempre eseguita (non dietro un interruttore). Rispetto al piano (f):
+15. (28 novembre 2026) Idea B realizzata in g4/14 prima della risposta della prof, su decisione
+    di Stefano, e sempre eseguita (non dietro un interruttore). La prof ha risposto il 28/11
+    (ore 23:47): misure condizionali complete come estensione futura, perché non implementate in
+    R. Il 29/11 il gruppo ha confermato 14 come analisi semplificata e descrittiva (note, fig_14
+    e indice di 15 aggiornati; nessuna nuova stima). Rispetto al piano (f):
     - bandwidth basata sui dati (stats::bw.SJ su Z, convertita in semiampiezza Epanechnikov
       con √5, espansa con 1 + n^(−1/(p+q))) invece di "una bandwidth dichiarata"; globale invece
       del k-NN locale di Daraio e Simar, per semplicità;
@@ -263,6 +267,10 @@ Esecuzione e script (confermati il 22 novembre 2026):
       in parte meccanicamente).
     Inoltre: fig_13 con layout a larghezze 1,7:1 (titolo dell'asse non più tagliato; tabelle
     invariate); 15 collega figura e tabelle di 14 nell'indice HTML.
+16. (29 novembre 2026, registrata nell'audit di chiusura) run_all_g4.R non esegue gli script del
+    kit 03_exposure_diagnostics.R (esercizio comune), 04_panel_extension.R e 00_first_steps.R
+    (facoltativi), mentre 00_run_all.R del kit eseguiva 01, 02 e 03. Era la scelta del piano
+    (sezione "Come girano gli script del prof"); ora è scritta anche qui e nel README.
 
 ## Piano: lavoro comune (prima della scelta tra idea A e B)
 Blocco 1: dati e benchmark del template
@@ -310,7 +318,13 @@ Poi, scelta ancora da fare con il gruppo:
 Da ricordare nel report:
 - l'efficienza condizionata non misura la qualità complessiva dell'università;
 - le collocazioni SFA sono specificazioni mantenute, non una scomposizione identificata
-  di un effetto causale.
+  di un effetto causale;
+- i 3 atenei umanistici restano nel campione principale; R7 (senza di loro: FDH, 37% efficienti,
+  Spearman 0.83) va in evidenza come limite di misura (copertura Scopus delle monografie in
+  italiano), con la verifica di copertura nella richiesta di dati;
+- 14 è una versione semplificata e descrittiva (finestra uniforme, bandwidth globale); le
+  misure condizionali complete (bandwidth condizionali dai dati, kernel lisci, inferenza sul
+  rapporto) si citano come estensione futura, su indicazione della prof (28/11).
 
 ## Standard del report (booklet)
 Report breve in inglese + script che gira da una sessione R pulita, con:
@@ -333,11 +347,12 @@ Benchmark dell'anno scorso (progetto di Rita), errori da evitare:
 - "test" ridotti a un confronto tra DEA e FDH.
 Noi usiamo risorse vere e test formali.
 
-## Stato del lavoro (aggiornato al 28 novembre 2026)
+## Stato del lavoro (aggiornato al 29 novembre 2026)
 - Ambiente: R 4.5.3 (C:\Program Files\R\R-4.5.3\bin\Rscript.exe; sul PC di Stefano c'è anche
   R 4.4.1 e Rscript non è nel PATH), sfa 1.2.0, FEAR 5.0.
 - Fatto: run_all_g4.R, g4/07–16; data/ (deflatore NIC); report/note_for_professor.md.
-  g4/14 (idea B) fatto il 28/11 prima della conferma della prof (deviazione 15).
+  g4/14 (idea B) fatto il 28/11 prima della risposta della prof; confermato il 29/11 come
+  versione semplificata e descrittiva (deviazione 15).
 - 27 novembre 2026: audit in sola lettura (report/audit_2026-11-27.md).
 - 28 novembre 2026: correzioni dell'audit (deviazioni 10–13) ed esecuzione completa da sessione
   pulita con RUN_SENSITIVITY = TRUE, exit code 0, tutti gli 8 controlli superati.
@@ -348,10 +363,24 @@ Noi usiamo risorse vere e test formali.
   RUN_SENSITIVITY = TRUE, exit code 0, 8 controlli superati. Commit 669f8b8.
 - 28 novembre 2026 (terzo passo): controllo in sola lettura delle classifiche (diario); g4/14,
   fig_13 corretta, link in 15; esecuzione completa da sessione pulita con RUN_SENSITIVITY = TRUE,
-  exit code 0, 8 controlli superati; tabelle 07–13 identiche byte per byte a prima.
-  Modifiche non ancora committate.
-- La prof il 27/11 ha chiesto i dottorandi insieme ai ricercatori; il resto della risposta
-  alla nota non è documentato.
+  exit code 0, 8 controlli superati; tabelle 07–13 identiche byte per byte a prima. Commit ee54bf5.
+- 29 novembre 2026: testi e note di 14 come versione semplificata e descrittiva, fig_14 e indice
+  di 15 rigenerati (solo 14 rieseguito, poi --presentation-only); tabelle numeriche di 14
+  identiche a ee54bf5.
+- 29 novembre 2026, esecuzione finale e audit di chiusura: run_all_g4.R da sessione pulita
+  (Rscript 4.5.3 --vanilla, RUN_SENSITIVITY = TRUE), exit code 0, 8 controlli superati, prima in
+  1070 s e, dopo le correzioni dell'audit, di nuovo in 1000 s (sessionInfo.txt del 29/11, 02:58);
+  36 tabelle identiche byte per byte tra le esecuzioni; template/ e docs/ con MD5 invariati
+  (21 file). Poi solo --presentation-only per un'etichetta di fig_15_robustness. Correzioni
+  dell'audit: intestazioni di g4/09–16, legenda di fig_11, etichette di fig_15_robustness,
+  README (ordine degli script, durata, file di audit), deviazione 16. Codice chiuso, tranne la
+  visual analytics. Modifiche non ancora committate.
+- La prof il 27/11 ha chiesto i dottorandi insieme ai ricercatori. Il 28/11 (ore 23:47) ha
+  risposto alla mail: si possono fare tutte le analisi, comprese quelle descrittive; per la parte
+  non parametrica le misure condizionali con Z = carico didattico sarebbero più appropriate, ma i
+  programmi per calcolarle non sono implementati in R, quindi suggerisce di citarle come possibile
+  estensione futura. Decisione del gruppo (Stefano, 29/11): 14 resta, presentato come versione
+  semplificata e descrittiva.
 - Report e slide non scritti (rinviati da Stefano).
 - Risultati chiave (dettagli in report/project_diary.md):
   - OLS di 06 = colonna (6) di 10: 0.011 (SE cluster 0.350): stima imprecisa, non "zero";
@@ -378,25 +407,35 @@ Noi usiamo risorse vere e test formali.
 - Limiti da dichiarare nel report: sezione "Verifica di completezza" del diario.
 
 ## Decisioni aperte (prof e gruppo)
-1. Solo tronco comune, oppure anche idea A o B?
-2. Tre atenei umanistici nel campione principale (scelta attuale) o esclusi dopo una verifica
-   di copertura? La scelta cambia lo stimatore da DEA CRS a FDH.
+1. Idee A e B: chiuse.
+   - Idea B (29/11, dopo la risposta della prof del 28/11): g4/14 resta come versione
+     semplificata e descrittiva; le misure condizionali complete si citano come estensione futura.
+   - Idea A (decisione del gruppo, 29/11): si discute solo nel testo del report, come chiede la
+     card; non si stima.
+2. Tre atenei umanistici: chiusa il 29/11 (decisione del gruppo, coerente con l'indicazione della
+   prof del 27/11, "università umanistiche penalizzate"). Restano nel campione principale
+   (DEA CRS). R7 (senza di loro: FDH, 37% efficienti) va in evidenza nel report come limite di
+   misura (copertura Scopus delle monografie in italiano); la verifica di copertura va nella
+   richiesta di dati. Non restano decisioni aperte sul metodo.
 3. Lunghezza del report, durata e formato della presentazione del 18 dicembre.
 4. Gruppo: divisione dei compiti; accesso di Filippo e Alfonso al repository GitHub
    (creato il 24 novembre 2026).
 
 ## Prossimi passi
-1. Inviare la nota alla prof e registrare la risposta.
-2. g4/14 fatto il 28/11 (deviazione 15). Resta da fare: registrare il parere della prof
-   sull'idea B; trovare la frase esatta di Daraio & Simar (2007) sull'interpretazione del
-   rapporto nell'orientamento output (non è in docs/). Lo stimatore segue estimator_short di 12:
-   se la scelta finale del campione porta a FDH, 14 usa fdh documentata e il test ESTIMATOR 1.
-3. Report e slide, quando Stefano lo chiede: integrare systematic review, simulazione,
-   richiesta dati e limiti.
-4. Facoltativo: theory_QA.md per l'orale.
-5. Prima della consegna: esecuzione completa di run_all_g4.R con RUN_SENSITIVITY <- TRUE da
-   sessione R pulita, per rigenerare tutti gli output e sessionInfo.txt
-   (--presentation-only non basta).
+1. Nota inviata alla prof; risposta del 28/11 registrata (Stato del lavoro, diario, nota).
+2. g4/14 fatto il 28/11 e confermato il 29/11 come versione semplificata e descrittiva
+   (deviazione 15). Regola di lettura citata da Badin, Daraio e Simar (2012) (dispensa, §18).
+   Lo stimatore segue estimator_short di 12 (campione principale confermato il 29/11: DEA CRS).
+3. Visual analytics martedì 1 dicembre 2026, con l'approccio del seminario. Se si usa il
+   notebook del seminario in una cartella separata che legge solo output/tables, la pipeline R
+   non cambia e non serve un'altra esecuzione completa. Serve solo se si aggiunge uno script R
+   in g4/ (sarebbe g4/17, da inserire nel master e nel README).
+4. Report e slide, quando Stefano lo chiede: integrare systematic review, simulazione,
+   richiesta dati e limiti; R7 in evidenza come limite di misura (copertura Scopus).
+5. Facoltativo: theory_QA.md per l'orale.
+6. Prima della consegna: esecuzione completa di run_all_g4.R con RUN_SENSITIVITY <- TRUE da
+   sessione R pulita (--presentation-only non basta). Fatta il 29/11; va ripetuta solo se dopo
+   cambia qualcosa in g4/, nel master o nei dati.
 
 ## Diario del percorso
 Spostato in report/project_diary.md (24 novembre 2026). Per ogni passo: data, cosa, perché,

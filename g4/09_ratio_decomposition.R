@@ -23,6 +23,8 @@
 #      in 06, but do not yet partial out its faculty and cost controls.
 #
 # Run through run_all_g4.R (working directory = PEA_GroupA).
+# Inputs:  output/template_run/teaching_panel_2020_2023.csv
+#          output/template_run/results_group_04_sample.csv (sample of 06)
 # Outputs: output/tables/table_09_decomposition.csv
 #          output/tables/table_09_change_sources.csv
 #          output/tables/table_09_fixed_faculty.csv
