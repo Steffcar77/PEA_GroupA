@@ -178,6 +178,10 @@ report/        note_for_professor.md  working note: findings, idea A vs idea B, 
                                    completion audit. Moved from CLAUDE.md on 24/11/2026.
                audit_2026-11-27.md  read-only audit of 27/11/2026 (checks and open points;
                                    its fixes are deviations 10-13 in CLAUDE.md).
+               results_for_report.md  final results organised by report section (draft
+                                   sentences, numbers with their output file, figures and
+                                   tables with captions); numbers frozen at the final run of
+                                   29/11/2026 02:58.
 data/          External data not included in the instructor kit (deviation 6 in CLAUDE.md):
                C16.pdf  ISTAT, Annuario Statistico Italiano 2023, chapter 16 "Prezzi",
                         downloaded on 23/11/2026 from
