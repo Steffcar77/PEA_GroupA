@@ -15,3 +15,5 @@ desktop.ini
 # Visual analytics: local test outputs (test fixture, never exported)
 va/va_test_outputs/
 va_test_outputs/
+# Visual analytics: rehearsal exports (not part of the submission)
+va/_rehearsal_*/

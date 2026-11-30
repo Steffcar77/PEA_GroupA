@@ -506,6 +506,43 @@ passi restano in CLAUDE.md.
   7 PNG). results_for_report.md rigenerato: sezioni 3.3 e 4.5, data in testa, didascalia di fig_14.
 - Problemi: nessuno.
 
+30 novembre 2026 – Visual analytics: prova in Colab e tre correzioni (Stefano)
+- Prova: notebook eseguito tutto in Colab con Gemini (PROVIDER "colab"), dall'inizio alla fine.
+  Le 10 risposte del log di provenienza sono "answer (colab)": chiamate vere. L'export della prova
+  è in va/_rehearsal_2026-11-30/va_outputs.zip, solo come prova: non va consegnato
+  (.gitignore: va/_rehearsal_*/). Brush e click della prova risultano "typed in the form":
+  martedì controllare che la fonte della selezione sia "chart".
+- Cosa (solo il notebook e la fixture di test; g4/, master e output/ non toccati; nessuna stima):
+  1. fig 3b vuota (solo assi): describe_table descriveva all'AI la colonna booleana "selected"
+     come testo ['False', 'True'], mentre i dati arrivano come true/false; la scala della specifica
+     non trovava i valori e i punti restavano nel disegno senza riempimento né bordo. Ora: colonna
+     di testo picked ("Picked" / "Other") e contratto CONTRACT_3B (tutti gli atenei, grigi gli
+     altri, neri con etichetta i scelti); i booleani sono descritti come true/false JSON. Nuovo
+     controllo del codice sul disegno SVG di Vega: punti visibili >= 61 ed etichette per tutti e
+     solo gli atenei scelti, altrimenti il problema torna all'AI come le altre regole.
+  2. fig 2a: l'elenco collegato mostrava tutti i 61 atenei con etichette sovrapposte. Il contratto
+     chiede il filtro {"param": "brush", "empty": false}, "height": {"step": 14} e le legende sotto
+     (orient "bottom"); un controllo lo verifica. Nel prompt di sistema nuova regola: legende sotto
+     o fuori dall'area dei dati (e controllo generale contro le legende sopra i dati). Il PNG
+     statico non ha brush (l'elenco sarebbe vuoto): dopo la lettura della selezione il codice
+     riesporta il PNG di fig 2a con il brush e l'anno scelti dal gruppo; la specifica salvata
+     resta quella dell'AI.
+  3. Classificazione delle frasi dell'AI: valore predefinito "(to classify)" invece di "needs more
+     data". Prima dell'export avviso chiaro (e riga nel log di provenienza), senza bloccare, se
+     resta una frase "(to classify)" o un'osservazione o nota vuota.
+  - Chiamate all'AI: in modalità live (colab, gemini, …) nessuna cache viene letta, ogni chiamata è
+    nuova, quindi i contratti cambiati partono come nuove richieste. In più la cache di replay
+    salva l'MD5 di ogni prompt e il replay rifiuta una risposta registrata per un prompt diverso.
+- Verifica: test locale nello scratchpad (altair 6.2.2, vl-convert 1.9.0). Modalità test_fixture
+  dall'inizio alla fine (27 s, 7 PNG): le prime risposte della fixture per fig 2a e 3b violano i
+  nuovi contratti apposta e vengono intercettate e riparate alla seconda; avviso finale con 11 frasi
+  "(to classify)" e 5 note vuote. Controllo a vista: fig 2a con 16 atenei-anno nel brush (2021) e
+  legenda sotto; fig 3b con 61 atenei visibili e 4 scelti etichettati. Prova delle chiamate:
+  in colab con la cache della prova accanto al notebook, 0 risposte lette dalla cache e 2 chiamate
+  al provider su 2; replay con prompt cambiato rifiutato. Zip dei dati invariato.
+- Da sapere: fig 3c ha lo stesso elenco collegato con tutti gli atenei finché non si fa il brush
+  (non corretto: non era tra le correzioni richieste).
+
 ## Note sui risultati (dagli output del 22 novembre 2026)
 - Interpretazione del coefficiente (10 e 06): con lag_log_faculty sempre presente, il coefficiente
   di log(S/F) coincide con quello di log S a docenti fissi, cioè l'intervento scelto ("più studenti
