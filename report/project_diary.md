@@ -581,6 +581,19 @@ passi restano in CLAUDE.md.
 - Martedì: dopo ogni selezione leggere la sorgente stampata; se è "form" o "form default"
   copiare nel form i valori scelti sul grafico e rieseguire la cella.
 
+30 novembre 2026 – Visual analytics: notebook congelato per la consegna (Stefano)
+- Cosa (solo notebook e fixture; nessuna logica cambiata): la cella "Come usarlo martedì" è
+  sostituita da "How to run" in inglese neutro; tolti dal notebook i riferimenti a martedì, ai
+  tempi, a date di lavoro interne e le frasi in italiano (anche nei messaggi degli helper); fig 3c:
+  etichette di unstable accorciate in "Unstable (m < 10)" e "Stable" (la legenda era tagliata),
+  aggiornati dizionario dei dati e fixture.
+- Verifica: test test_fixture dall'inizio alla fine senza errori (7 PNG); legenda di fig 3c intera.
+- Notebook VA congelato il 30/11. Martedì 1/12: esecuzione in gruppo in Colab (provider colab) con
+  osservazioni, selezioni e classificazioni delle frasi dell'AI. Ruoli e tempi (tolti dal
+  notebook): una persona esegue le celle e scrive nei form, le altre due leggono i grafici e
+  decidono; circa 1 ora e 40 minuti. Dopo: copiare va_outputs.zip in va/, scrivere la Sezione 5 di
+  results_for_report.md, tag v1.0-report.
+
 ## Note sui risultati (dagli output del 22 novembre 2026)
 - Interpretazione del coefficiente (10 e 06): con lag_log_faculty sempre presente, il coefficiente
   di log(S/F) coincide con quello di log S a docenti fissi, cioè l'intervento scelto ("più studenti

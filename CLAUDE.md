@@ -419,6 +419,10 @@ Noi usiamo risorse vere e test formali.
   fuori dall'area dei dati" nel prompt di sistema; frasi dell'AI con valore predefinito
   "(to classify)" e avviso prima dell'export; MD5 di ogni prompt nella cache di replay. Test
   test_fixture passato. Nella prova brush e click risultavano "typed in the form".
+- 30 novembre 2026, notebook VA congelato per la consegna: cella "How to run" in inglese neutro al
+  posto di "Come usarlo martedì", nessun riferimento interno (martedì, tempi, date di lavoro, frasi
+  in italiano); etichette di unstable "Unstable (m < 10)" / "Stable" (legenda di fig 3c intera).
+  Test test_fixture passato. Ruoli e tempi di martedì sono nel diario.
 - La prof il 27/11 ha chiesto i dottorandi insieme ai ricercatori. Il 28/11 (ore 23:47) ha
   risposto alla mail: si possono fare tutte le analisi, comprese quelle descrittive; per la parte
   non parametrica le misure condizionali con Z = carico didattico sarebbero più appropriate, ma i
@@ -470,11 +474,13 @@ Noi usiamo risorse vere e test formali.
 2. g4/14 fatto il 28/11 e confermato il 29/11 come versione semplificata e descrittiva
    (deviazione 15). Regola di lettura citata da Badin, Daraio e Simar (2012) (dispensa, §18).
    Lo stimatore segue estimator_short di 12 (campione principale confermato il 29/11: DEA CRS).
-3. Visual analytics martedì 1 dicembre 2026, in gruppo in Colab: va/PEA_G4_visual_analytics.ipynb
-   con PROVIDER "colab" e va/data/pea_g4_va_inputs.zip (istruzioni nella prima cella "Come usarlo
-   martedì", circa 1 ora e 40 minuti). Dopo: copiare il contenuto di va_outputs.zip in va/,
-   commit, poi la sezione 5 di results_for_report.md con le verifiche umane. La pipeline R non
-   cambia: nessuna nuova esecuzione completa (servirebbe solo con uno script R in g4/).
+3. Visual analytics martedì 1 dicembre 2026 (notebook congelato il 30/11): run in gruppo in Colab
+   di va/PEA_G4_visual_analytics.ipynb con PROVIDER "colab" e va/data/pea_g4_va_inputs.zip, con
+   osservazioni, selezioni e classificazioni (istruzioni nella cella "How to run"; ruoli e tempi,
+   circa 1 ora e 40 minuti, nel diario). Dopo: copiare il contenuto di va_outputs.zip in va/,
+   commit, poi la Sezione 5 di results_for_report.md con le verifiche umane, poi il tag
+   v1.0-report. La pipeline R non cambia: nessuna nuova esecuzione completa (servirebbe solo con
+   uno script R in g4/).
 4. Report e slide, quando Stefano lo chiede: integrare systematic review, simulazione,
    richiesta dati e limiti; R7 in evidenza come limite di misura (copertura Scopus).
 5. Facoltativo: theory_QA.md per l'orale.
