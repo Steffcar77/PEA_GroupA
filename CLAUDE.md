@@ -409,6 +409,16 @@ Noi usiamo risorse vere e test formali.
   (cambiato solo sessionInfo.txt), test test_fixture passato. Risultati principali: Spearman
   efficienza-carico pooled −0,037 (p 0,62); tra atenei medicina +0,46 e umanistica −0,54
   (n = 60, p < 0,001), carico −0,08 (p 0,54): descrittivi, non effetti.
+- 30 novembre 2026, prova della visual analytics in Colab con Gemini (PROVIDER "colab"): eseguita
+  dall'inizio alla fine, 10 risposte vere dell'AI; export della prova in
+  va/_rehearsal_2026-11-30/ (solo prova, ignorata da git, non si consegna). Correzioni (commit
+  d3e15e9; solo notebook, fixture, README e diario; g4/, master, output/ e zip dei dati invariati):
+  fig 3b vuota per la colonna booleana descritta all'AI come testo → colonna di testo picked e
+  controllo sui punti realmente disegnati; fig 2a con lista solo degli atenei nel brush, altezza
+  adattiva, legenda sotto e PNG ridisegnato con la selezione del gruppo; regola "legende sotto o
+  fuori dall'area dei dati" nel prompt di sistema; frasi dell'AI con valore predefinito
+  "(to classify)" e avviso prima dell'export; MD5 di ogni prompt nella cache di replay. Test
+  test_fixture passato. Nella prova brush e click risultavano "typed in the form".
 - La prof il 27/11 ha chiesto i dottorandi insieme ai ricercatori. Il 28/11 (ore 23:47) ha
   risposto alla mail: si possono fare tutte le analisi, comprese quelle descrittive; per la parte
   non parametrica le misure condizionali con Z = carico didattico sarebbero più appropriate, ma i

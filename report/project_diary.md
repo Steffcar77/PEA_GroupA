@@ -543,6 +543,44 @@ passi restano in CLAUDE.md.
 - Da sapere: fig 3c ha lo stesso elenco collegato con tutti gli atenei finché non si fa il brush
   (non corretto: non era tra le correzioni richieste).
 
+30 novembre 2026 – Visual analytics: fig 3c e sorgente delle selezioni in Colab (Stefano)
+- Cosa (solo notebook, fixture, README e diario; g4/, master, output/ e zip dei dati invariati):
+  1. fig 3c come fig 2a: contratto con lista solo degli atenei nel brush (filtro con
+     "empty": false), altezza adattiva ("step": 14) e legenda sotto, con controllo e riparazione.
+     Nuova cella di lettura del brush di fig 3c (cell-29b, MANUAL_BRUSH_3C come alternativa); dopo
+     la lettura il PNG di fig 3c è ridisegnato con il brush del gruppo. parse_ranges accetta numeri
+     negativi ("rank_change: -35--5").
+  2. Selezioni "typed in the form" nella prova. Controlli:
+     - prima ipotesi non confermata: enable_custom_widget_manager() è chiamata con le parentesi
+       nella cella di installazione, prima di ogni grafico, come nel notebook del seminario; la
+       lettura è già in celle separate (18 dopo 16, 25 dopo 24). Tempi della prova: lettura del
+       brush 37 s dopo il grafico, lettura dei click 8,5 minuti dopo: non era un "Run all".
+     - catena controllata in locale per fig 2a e 3a: JupyterChart registra brush e pick, Vega-Lite
+       crea i segnali brush e pick al livello più alto, il JavaScript di Altair li ascolta e li
+       manda a Python (save_changes). Nessun difetto trovato; in Colab non si può provare da qui,
+       e non risulta un problema noto e documentato di Colab.
+     - causa trovata per fig 3c: JupyterChart legge solo i params al livello più alto
+       dell'oggetto Altair; Altair li solleva da hconcat e layer, non da un facet dentro un
+       vconcat, quindi il brush di fig 3c non era registrato. Corretto (register_selections:
+       aggiunge le selezioni annidate solo all'oggetto Python; la specifica disegnata resta
+       quella scritta).
+     - il log non diceva la verità: nella prova brush e scelte erano i valori predefiniti del
+       form (MANUAL_BRUSH e la top 10), registrati come "typed in the form" e come Human.
+     Esito: per fig 2a e 3a la lettura dal grafico in Colab non è verificabile da qui e va
+     considerata non affidabile; il form resta come alternativa, reso chiaro. La cella di lettura
+     stampa e registra la sorgente: "chart", "form" (valori scritti dal gruppo) o "form default"
+     (valori predefiniti, registrati come Code), con il motivo quando dal grafico non arriva nulla
+     (grafico statico, selezione non registrata, nessun valore ricevuto) e la frase "Se la sorgente
+     stampata è 'form', copiate nel form i valori che avete selezionato sul grafico". Nella cella
+     "Come usarlo martedì" nuova riga su come fare la selezione e controllare la sorgente.
+- Verifica: test test_fixture dall'inizio alla fine (7 PNG); la prima risposta della fixture per
+  fig 3c viola apposta il contratto ed è riparata alla seconda; fig 3c controllata a vista (lista
+  con gli 11 atenei del brush salvato, legenda sotto). Selezioni registrate da JupyterChart: fig 2a
+  brush, fig 3a pick, fig 3c brush (anche con le specifiche reali della prova). Messaggi delle
+  sorgenti provati in modalità live simulata (chart / form / form default).
+- Martedì: dopo ogni selezione leggere la sorgente stampata; se è "form" o "form default"
+  copiare nel form i valori scelti sul grafico e rieseguire la cella.
+
 ## Note sui risultati (dagli output del 22 novembre 2026)
 - Interpretazione del coefficiente (10 e 06): con lag_log_faculty sempre presente, il coefficiente
   di log(S/F) coincide con quello di log S a docenti fissi, cioè l'intervento scelto ("più studenti

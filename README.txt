@@ -72,7 +72,10 @@ Replay: with PROVIDER = "replay" the notebook reruns identically without AI from
 va_replay_cache.json and va_selections.json. The cache stores the MD5 of every prompt: replay
 refuses a stored answer whose prompt has changed (live providers never read a cache). Before the
 export the notebook warns (without stopping) if an AI sentence is still "(to classify)" or an
-observation or note is empty. Rehearsal exports go in va/_rehearsal_*/ (ignored by git, not
+observation or note is empty. Each selection (brush of View 2, clicks of View 3, brush of
+fig 3c) is read in its own cell after the interaction; the cell prints and logs its source:
+"chart", "form" (values written by the group) or "form default" (not chosen by the group), with
+the reason when the chart sent nothing back. Rehearsal exports go in va/_rehearsal_*/ (ignored by git, not
 delivered). va/test_fixture_cache.json holds hand-written
 answers for the technical test only ("test fixture, not AI output"): it is never exported and
 must not be used for the report. Python packages are installed by the first cell (altair,
