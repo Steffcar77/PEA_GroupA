@@ -477,8 +477,9 @@ Noi usiamo risorse vere e test formali.
 3. Visual analytics martedì 1 dicembre 2026 (notebook congelato il 30/11): run in gruppo in Colab
    di va/PEA_G4_visual_analytics.ipynb con PROVIDER "colab" e va/data/pea_g4_va_inputs.zip, con
    osservazioni, selezioni e classificazioni (istruzioni nella cella "How to run"; ruoli e tempi,
-   circa 1 ora e 40 minuti, nel diario). Dopo: copiare il contenuto di va_outputs.zip in va/,
-   commit, poi la Sezione 5 di results_for_report.md con le verifiche umane, poi il tag
+   circa 1 ora e 40 minuti, nel diario). Dopo: copiare il contenuto di va_outputs.zip in va/;
+   "re-run the notebook once in replay mode and check that it reproduces the session (same
+   figures, same selections)"; commit, poi la Sezione 5 di results_for_report.md con le verifiche umane, poi il tag
    v1.0-report. La pipeline R non cambia: nessuna nuova esecuzione completa (servirebbe solo con
    uno script R in g4/).
 4. Report e slide, quando Stefano lo chiede: integrare systematic review, simulazione,

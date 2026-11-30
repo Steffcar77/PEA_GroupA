@@ -1,10 +1,10 @@
 # Results for the report (Group A, project 4)
 
-Final complete run: 2026-11-29 17:26 (`output/sessionInfo.txt`; R 4.5.3, sfa 1.2.0, FEAR 5.0; `run_all_g4.R` with RUN_SENSITIVITY = TRUE).
+Compiled from the outputs of the final run of 29/11/2026 (`run_all_g4.R` with RUN_SENSITIVITY = TRUE, `output/sessionInfo.txt` 17:26; R 4.5.3, sfa 1.2.0, FEAR 5.0). Every number is copied from the output file named next to it, or counted directly in it (counts, medians and ranks of the rows of that table); numbers in the sentences to adapt restate those listed with their source in the same section. No number is estimated here.
 
 **Numbers frozen; visual analytics (Section 5) to be added after 1 December.**
 
-How to use this file: each section gives sentences to adapt, the numbers with the output file they come from, and the figure and table to insert. All paths are relative to PEA_GroupA. Tables are in `output/tables/`, figures in `output/figures/` (PDF for the report, PNG for slides), kit results in `output/template_run/`. Every estimate is an association; none is a causal effect. This file was generated from the outputs of the final run (no number typed by hand).
+How to use this file: each section gives sentences to adapt, the numbers with the output file they come from, and the figure and table to insert. All paths are relative to PEA_GroupA. Tables are in `output/tables/`, figures in `output/figures/` (PDF for the report, PNG for slides), kit results in `output/template_run/`. Every estimate is an association; none is a causal effect.
 
 ## 3.2 Data and sample
 
@@ -92,7 +92,7 @@ How to use this file: each section gives sentences to adapt, the numbers with th
 **Sentences to adapt.** The research-only frontier uses one output, Scopus publications in year t, and two inputs measured in t-1: research staff (faculty, research fellows and PhD students) and current-management costs deflated to 2020 euros with the ISTAT consumer price index. PhD students enter the labour input following the instructor's indication of 27 November; the exposure remains students per faculty member, because it measures teaching. One aggregated labour input keeps the dimension low (p + q = 3) for 183 observations. The frontier pools 2021-2023, so each university appears three times.
 
 **Numbers.**
-- 183 university-years, 61 universities (`table_12_efficiency.csv`).
+- 183 university-years, 61 universities (`table_12_efficiency.csv`); one aggregated labour input, p + q = 3 (`table_12_notes.csv`).
 - Medians (t-1; medians do not add up): research staff 1260; faculty 709; fellows 143; PhD students 349; median deflated costs 50.71 million EUR (2020 prices) (`table_12_efficiency.csv`).
 - Deflator (NIC, whole nation, annual mean, 2015 = 100): 2020 102.7, 2021 104.7, 2022 113.2; cost x NIC_2020 / NIC_t (`data/istat_nic_annual_2020_2022.csv`).
 
@@ -122,7 +122,7 @@ How to use this file: each section gives sentences to adapt, the numbers with th
 
 ## 4.5 Results
 
-**Sentences to adapt.** Median research-only inefficiency is moderate: at the median, publications could be about 39% higher with the same inputs, relative to the best practice observed in the pooled sample. Only a few university-years define the frontier, all in 2021. In the pooled frontier the median worsens from 2021 to 2023, but the worsening largely disappears when each year has its own frontier (Section 4.6), consistent with a shift common to all universities, such as incomplete indexing of recent publications. Median efficiency is slightly higher in the middle quintiles of the teaching load than at the two ends, but the rank correlation with the load is close to zero, pooled and in each year: a descriptive comparison, not an effect of the load. The three humanities universities have by far the lowest scores. Across universities, efficiency goes with field composition more than with the teaching load: it is higher where the 2018 medicine share is higher and lower where the social sciences and humanities share is higher. This may reflect publication practices and Scopus coverage that differ by discipline, so it is not evidence that field composition causes efficiency; with field shares fixed in 2018, the university effects of the OLS already absorb them.
+**Sentences to adapt.** Median research-only inefficiency is moderate: at the median, publications could be about 39% higher with the same inputs, relative to the best practice observed in the pooled sample (median Farrell score 1.388, `table_12_efficiency_summary.csv`). Only a few university-years define the frontier, all in 2021. In the pooled frontier the median worsens from 2021 to 2023, but the worsening largely disappears when each year has its own frontier (Section 4.6), consistent with a shift common to all universities, such as incomplete indexing of recent publications. Median efficiency is slightly higher in the middle quintiles of the teaching load than at the two ends, but the rank correlation with the load is close to zero, pooled and in each year: a descriptive comparison, not an effect of the load. The three humanities universities have by far the lowest scores. Across universities, efficiency goes with field composition more than with the teaching load: it is higher where the 2018 medicine share is higher and lower where the social sciences and humanities share is higher. This may reflect publication practices and Scopus coverage that differ by discipline, so it is not evidence that field composition causes efficiency; with field shares fixed in 2018, the university effects of the OLS already absorb them.
 
 **Numbers.**
 - Median Farrell output score: 2021 1.283, 2022 1.404, 2023 1.470; pooled 1.388 (mean 2.062) (`table_12_efficiency_summary.csv`).

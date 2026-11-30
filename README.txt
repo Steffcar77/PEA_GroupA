@@ -67,14 +67,16 @@ every number, the analysts select and verify every AI claim.
 How to run (Colab): open the notebook, keep PROVIDER = "colab" (Gemini of Colab, no key; otherwise
 "gemini" with GEMINI_API_KEY in Colab Secrets), Runtime > Run all, upload pea_g4_va_inputs.zip.
 At the end download va_outputs.zip and copy its content into va/: va_provenance.csv,
-va_replay_cache.json, va_selections.json, figures/*.png, specs/*.vl.json.
+va_replay_cache.json, va_selections.json, versions.txt (Python and package versions, provider
+and model of the run; versions are recorded, not pinned), figures/*.png, specs/*.vl.json.
 Replay: with PROVIDER = "replay" the notebook reruns identically without AI from
 va_replay_cache.json and va_selections.json. The cache stores the MD5 of every prompt: replay
 refuses a stored answer whose prompt has changed (live providers never read a cache). Before the
 export the notebook warns (without stopping) if an AI sentence is still "(to classify)" or an
 observation or note is empty. Each selection (brush of View 2, clicks of View 3, brush of
 fig 3c) is read in its own cell after the interaction; the cell prints and logs its source:
-"chart", "form" (values written by the group) or "form default" (not chosen by the group), with
+"chart", "form" (values typed in the form) or "form default" (the default values of the form: no
+human has chosen them), with
 the reason when the chart sent nothing back. Rehearsal exports go in va/_rehearsal_*/ (ignored by git, not
 delivered). va/test_fixture_cache.json holds hand-written
 answers for the technical test only ("test fixture, not AI output"): it is never exported and
