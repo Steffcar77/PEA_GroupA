@@ -12,7 +12,8 @@
 #          table_15_frontier_robustness.csv, table_15_university_quadrants.csv,
 #          table_15_quadrant_profiles.csv, table_15_efficiency_load.csv,
 #          table_15_efficiency_correlates.csv (descriptive, added 29 Nov 2026),
-#          table_15_presentation.html; output/figures/fig_15_variation, fig_15_efficiency_vs_load,
+#          table_15_inputs_outputs_by_year.csv, table_15_university_inputs.csv (descriptive,
+#          added 1 Dec 2026, from table_12_efficiency.csv), table_15_presentation.html; output/figures/fig_15_variation, fig_15_efficiency_vs_load,
 #          fig_15_robustness, fig_15_university_quadrants (.png and .pdf)
 
 tab_dir <- file.path("output", "tables")
@@ -134,12 +135,49 @@ efficiency_correlates <- do.call(rbind, lapply(names(correlate_vars), function(v
              spearman_rho = s[["spearman_rho"]], p_value = s[["p_value"]])
 }))
 
+# Inputs and outputs of the frontier by outcome year (added 1 December 2026). Frontier sample
+# of g4/12: 183 university-years, 61 universities. Publications in t; inputs in t-1;
+# current-management costs in million EUR, nominal and deflated to 2020 prices (ISTAT NIC).
+io_vars <- c(publications = "Scopus publications (t)",
+             faculty_lag = "Faculty (t-1)",
+             fellows_lag = "Research fellows (t-1)",
+             phd_lag = "PhD students (t-1)",
+             research_staff_lag = "Research staff = faculty + fellows + PhD students (t-1)",
+             cost_nominal_lag = "Current-management costs, nominal, million EUR (t-1)",
+             cost_real_lag = "Current-management costs, deflated, million EUR at 2020 prices (t-1)")
+stopifnot(all(complete.cases(eff[names(io_vars)])), all(table(eff$year) == 61L),
+          all(eff$research_staff_lag == eff$faculty_lag + eff$fellows_lag + eff$phd_lag))
+inputs_outputs_by_year <- do.call(rbind, lapply(names(io_vars), function(v) {
+  total <- tapply(eff[[v]], eff$year, sum)
+  med <- tapply(eff[[v]], eff$year, median)
+  data.frame(variable = io_vars[[v]], universities_per_year = 61L,
+             total_2021 = total[["2021"]], total_2022 = total[["2022"]], total_2023 = total[["2023"]],
+             median_2021 = med[["2021"]], median_2022 = med[["2022"]], median_2023 = med[["2023"]],
+             pct_change_total_2021_2023 = 100 * (total[["2023"]] / total[["2021"]] - 1))
+}))
+
+# Per-university medians over 2021-2023 of the frontier inputs and of the Farrell score
+# (added 1 December 2026). Each column is a separate median of three annual values.
+university_inputs <- aggregate(eff[, c("research_staff_lag", "faculty_lag", "fellows_lag", "phd_lag",
+                                       "cost_real_lag", "efficiency_farrell", "efficiency")],
+                               by = list(university = eff$id), FUN = median)
+names(university_inputs) <- c("university", "median_research_staff", "median_faculty",
+                              "median_fellows", "median_phd_students",
+                              "median_cost_real_million_eur2020", "median_farrell",
+                              "median_efficiency_inverse_farrell")
+university_inputs$efficient_years <- as.integer(tapply(eff$efficient, eff$id, sum)[university_inputs$university])
+stopifnot(nrow(university_inputs) == 61L,
+          isTRUE(all.equal(university_inputs$median_efficiency_inverse_farrell,
+                           quad$median_efficiency[match(university_inputs$university, quad$university)])))
+
 # Keep full original precision in CSV exports. Formatting applies only to HTML.
 tables <- list(sample_flow = flow, sample_descriptives = desc,
                sample_comparison = comparison, ols_results = ols,
                frontier_robustness = rob, university_quadrants = quad,
                quadrant_profiles = quadrant_profiles, efficiency_load = efficiency_load,
-               efficiency_correlates = efficiency_correlates)
+               efficiency_correlates = efficiency_correlates,
+               inputs_outputs_by_year = inputs_outputs_by_year,
+               university_inputs = university_inputs)
 for (name in names(tables)) {
   write.csv(tables[[name]], file.path(tab_dir, paste0("table_15_", name, ".csv")),
             row.names = FALSE)
@@ -206,7 +244,7 @@ draw_asset("efficiency_vs_load", function() {
          col = c(rep("grey15", 4), "grey70"))
   footer(c(paste0("183 university-years, 61 universities. Inputs: ", main_inputs_label,
                   ". Descriptive association; not an estimated causal effect."),
-           paste("Intervals lie above the estimate: the", main_estimator, "estimate is biased towards efficiency; the interval is for the true score and already corrects for that bias."),
+           paste("Intervals lie at or below the point: the", main_estimator, "estimate is biased towards efficiency; the interval is for the true score."),
            sprintf("Tests and subsampling treat repeated observations as independent; %d of %d intervals use a subsample size m < 10 (unstable).",
                    sum(eff$ci_unstable_m_lt_10), nrow(eff))))
 })
@@ -307,7 +345,8 @@ html_table <- function(d) {
 }
 titles <- c("Sample construction", "Descriptive statistics: OLS sample", "OLS and frontier samples",
             "OLS results: eight specifications", "Frontier robustness", "University quadrant data",
-            "Quadrant profiles", "Efficiency and teaching load", "Efficiency correlates across universities")
+            "Quadrant profiles", "Efficiency and teaching load", "Efficiency correlates across universities",
+            "Frontier inputs and outputs by year", "Frontier inputs and efficiency by university")
 descriptive_caveat <- paste("Descriptive statistics across universities, not effects. p-values are indicative only:",
                             "observations are not independent (repeated university-years, estimated scores) and several comparisons are made.")
 notes <- c(
@@ -317,7 +356,8 @@ notes <- c(
   paste("Source: g4/10. Outcome: log publications. SEs in parentheses: university-clustered HC1; 95% intervals use t with 59 degrees of freedom.",
         "All columns control for lagged log faculty and year effects. Column (7) uses regular students.",
         "Column (8) adds lagged log PhD students to (6) as a robustness check: PhD students may be a confounder or a mediator, so they are not in the main specification.",
-        "Targets label the intended estimands under identifying assumptions; these observational estimates do not establish causality."),
+        "Resources: columns with log current costs adjust for prior resources, because costs refer to the financial year t-1, which largely precedes enrolment for the academic year t-1/t.",
+        "These observational estimates do not establish causality."),
   paste("Source: g4/13. Farrell scores >= 1; 1 is the frontier. Fast tests report decisions at 5%, not p-values.",
         paste0("Main inputs: ", main_inputs_label, "."),
         "Correlations use common observations; score levels from different frontiers are not directly comparable.",
@@ -334,7 +374,13 @@ notes <- c(
         descriptive_caveat),
   paste("Sources: g4/12 and the project panel copy written by g4/07. Spearman correlations across universities between median efficiency 2021-2023 and the median lagged teaching load or the 2018 field shares (n = 60: Siena Stranieri has no shares).",
         "Field composition also affects Scopus coverage, so these correlations may partly reflect measurement.",
-        descriptive_caveat)
+        descriptive_caveat),
+  paste("Source: g4/12 (frontier sample: 183 university-years, 61 universities, including Siena Stranieri). Outcome year t = 2021-2023; publications refer to t, inputs to t-1.",
+        "Current-management costs in million EUR, nominal and deflated to 2020 prices with the ISTAT NIC index. Percentage change of totals from 2021 to 2023.",
+        "Descriptive statistics, not effects."),
+  paste("Source: g4/12. Per-university medians over the three outcome years 2021-2023; each column is a separate median, so the medians need not come from the same year.",
+        "Inputs refer to t-1; deflated costs in million EUR at 2020 prices. Farrell output scores >= 1 (1 = frontier); median efficiency = 1 / median Farrell, as in the quadrants.",
+        "efficient_years counts the years on the estimated frontier. Descriptive, not university quality or causal effects.")
 )
 html <- c("<!doctype html><html lang='en'><meta charset='utf-8'>",
           "<title>PEA Group A - Final tables and figures</title>",
@@ -359,4 +405,4 @@ html <- c(html, "<h2>Causal diagram (g4/16)</h2>",
           "<img src='../figures/fig_16_causal_dag.png' alt='Assumed causal diagram'>",
           "<p><a href='../figures/fig_16_causal_dag.pdf'>Vector PDF</a> | <a href='table_16_dag_edges.csv'>Edges and rationale</a> | <a href='table_16_dag_notes.csv'>Assumptions and limits</a></p>")
 writeLines(c(html, "</html>"), file.path(tab_dir, "table_15_presentation.html"), useBytes = TRUE)
-cat("15 completed: nine CSV tables, HTML index and four figures (PNG + PDF); no new estimation.\n")
+cat("15 completed: eleven CSV tables, HTML index and four figures (PNG + PDF); no new estimation.\n")

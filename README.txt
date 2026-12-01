@@ -111,7 +111,13 @@ g4/            Group scripts (numbered from 07):
                                    check, sample descriptives (including PhD students),
                                    data notes to verify at the source (adjunct 2023,
                                    Perugia Stranieri faculty 2022, Molise costs, PhD
-                                   students): table_07_data_notes.csv.
+                                   students not part of enrolled students, reference dates
+                                   of students, faculty and costs from the ANVUR indicator
+                                   sheets): table_07_data_notes.csv. Kit simulation
+                                   (00_simulated_causality.R, run in output/template_run/):
+                                   true values, OLS / NHN / NHN_Z estimates, standard errors
+                                   and convergence codes read from its saved results, no
+                                   re-estimation: table_07_simulation.csv (1/12/2026).
                08_ratio_variation.R  SDs of log(students/faculty) between and within
                                    universities, 2020-2022, and figure of the variation.
                09_ratio_decomposition.R  dlog(S/F) = dlog S - dlog F: variance shares (raw,
@@ -125,7 +131,10 @@ g4/            Group scripts (numbered from 07):
                                    and with cost control; column (7) = (6) with regular
                                    students / faculty as the load; column (8) = (6) + lagged
                                    log PhD students, robustness only); column (6) must
-                                   reproduce 06.
+                                   reproduce 06. Row "Resources" (1/12/2026, formerly
+                                   "Target"): cost columns "adjust for prior resources",
+                                   because costs of financial year t-1 largely precede
+                                   enrolment for academic year t-1/t.
                11_nhn_start_sensitivity.R  NHN of 06 (exposure in the frontier) from 32
                                    starting values, profile log-likelihood towards
                                    sigma_v -> 0, university-clustered SEs for the best NHN
@@ -187,7 +196,7 @@ g4/            Group scripts (numbered from 07):
                                    with the internal FEAR:::dea.cond only if
                                    RUN_SENSITIVITY; bw.condeff and fdh.cond are never used.
                15_final_figures_tables.R  Presentation assets from existing outputs only:
-                                   nine CSV tables, table_15_presentation.html (readable index),
+                                   eleven CSV tables, table_15_presentation.html (readable index),
                                    four 16:9 figures in PNG and vector PDF: variation,
                                    efficiency vs load, robustness, university quadrants.
                                    Quadrants use each university's median efficiency
@@ -198,17 +207,28 @@ g4/            Group scripts (numbered from 07):
                                    load quintile, and Spearman across universities with
                                    the load and the 2018 field shares (also reads
                                    output/g4_project_panel_2020_2023.csv); not effects,
-                                   p-values indicative only. Figures carry no file names:
+                                   p-values indicative only. Descriptive tables (1/12/2026)
+                                   from table_12_efficiency.csv: frontier inputs and outputs
+                                   by outcome year (totals, medians, % change of totals
+                                   2021-2023: table_15_inputs_outputs_by_year.csv) and
+                                   per-university medians of the frontier inputs and of the
+                                   Farrell score (table_15_university_inputs.csv).
+                                   Figures carry no file names:
                                    sources are in the table notes and in this README.
                                    Estimator and input labels read from 12, robustness
-                                   labels read from 13; footer explains why the intervals
-                                   lie above the estimate. The HTML index also links the
+                                   labels read from 13; the efficiency-vs-load footer explains
+                                   why the intervals lie at or below the point on the
+                                   1 / Farrell axis. The HTML index also links the
                                    figure and tables of 14.
                                    No new estimation or dependencies. Runs after 14.
                16_causal_dag.R  Assumed causal DAG in base R (PNG/PDF, 16:9), with
                                    node, edge and assumptions tables. Checks acyclicity.
                                    Distinguishes the deterministic ratio S/F from causal
-                                   hypotheses; students -> costs has unverified timing;
+                                   hypotheses; outcome in year t; costs C = financial year
+                                   t-1, largely before enrolment for academic year t-1/t,
+                                   so C is drawn mostly as prior resources (size -> costs,
+                                   1/12/2026) and students -> costs is a small residual
+                                   channel;
                                    PhD students have an ambiguous role (dashed links from
                                    reputation, size and students, and to publications);
                                    prior reputation -> faculty (hiring and promotions

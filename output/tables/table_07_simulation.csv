@@ -1,0 +1,17 @@
+"example","model","equation","parameter","true_value","estimate","std_error","convergence_code","convergence_message","n","estimate_minus_true"
+"A: support shifts the frontier","OLS","mean of log output","(Intercept)",0.640951947638711,0.644611773571879,0.00979815528874223,NA,"closed form (lm)",2000,0.00365982593316838
+"A: support shifts the frontier","OLS","mean of log output","x",0.7,0.695135093960921,0.00706071550506545,NA,"closed form (lm)",2000,-0.00486490603907863
+"A: support shifts the frontier","OLS","mean of log output","support",0.12,0.107979512792559,0.0140621351779653,NA,"closed form (lm)",2000,-0.0120204872074406
+"A: support shifts the frontier","SFA NHN","variance: lambda = sigma_u / sigma_v","lambda",3,2.92007453857998,0.227268541646955,0,"CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH",2000,-0.079925461420018
+"A: support shifts the frontier","SFA NHN","variance: sigma = sqrt(sigma_v^2 + sigma_u^2)","sigma",0.474341649025257,0.478488011024008,0.0113079253573995,0,"CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH",2000,0.00414636199875079
+"A: support shifts the frontier","SFA NHN","frontier","(Intercept)",1,1.00059272696784,0.0123387950893154,0,"CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH",2000,0.000592726967839852
+"A: support shifts the frontier","SFA NHN","frontier","x",0.7,0.700357232264861,0.00630706277699535,0,"CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH",2000,0.000357232264861285
+"A: support shifts the frontier","SFA NHN","frontier","support",0.12,0.118204772120395,0.0124579440668635,0,"CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH",2000,-0.00179522787960544
+"B: support reduces inefficiency","OLS","mean of log output","(Intercept)",0.640951947638711,0.644612656252392,0.0086536403093493,NA,"closed form (lm)",2000,0.00366070861368151
+"B: support reduces inefficiency","OLS","mean of log output","x",0.7,0.695444743867907,0.00623595876028674,NA,"closed form (lm)",2000,-0.00455525613209329
+"B: support reduces inefficiency","OLS","mean of log output","support",0.118370945373463,0.109796930946991,0.0124195479889338,NA,"closed form (lm)",2000,-0.00857401442647242
+"B: support reduces inefficiency","SFA NHN_Z","noise","sigma_v",0.15,0.152971987053184,0.00790833133168987,52,"ERROR: ABNORMAL_TERMINATION_IN_LNSRCH",2000,0.00297198705318369
+"B: support reduces inefficiency","SFA NHN_Z","frontier","(Intercept)",1,1.00105285861167,0.0110031437309238,52,"ERROR: ABNORMAL_TERMINATION_IN_LNSRCH",2000,0.00105285861166693
+"B: support reduces inefficiency","SFA NHN_Z","frontier","x",0.7,0.701443884497871,0.00565459967068393,52,"ERROR: ABNORMAL_TERMINATION_IN_LNSRCH",2000,0.00144388449787147
+"B: support reduces inefficiency","SFA NHN_Z","log sigma_u","(Intercept)",-0.798507696217772,-0.812607894934458,0.0347784469571819,52,"ERROR: ABNORMAL_TERMINATION_IN_LNSRCH",2000,-0.0141001987166866
+"B: support reduces inefficiency","SFA NHN_Z","log sigma_u","support",-0.4,-0.353117211396203,0.0395613053253333,52,"ERROR: ABNORMAL_TERMINATION_IN_LNSRCH",2000,0.0468827886037971

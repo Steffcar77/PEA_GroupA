@@ -13,7 +13,10 @@
 # in template/ (read only). Outputs:
 #   output/g4_project_panel_2020_2023.csv (group copy of the project panel);
 #   output/tables/table_sample_flow.csv, table_missing_values.csv,
-#   table_adjunct_check.csv, table_sample_descriptives.csv, table_07_data_notes.csv.
+#   table_adjunct_check.csv, table_sample_descriptives.csv, table_07_data_notes.csv,
+#   table_07_simulation.csv (added 1 December 2026: true values, estimates, standard errors and
+#   convergence codes of the kit simulation 00_simulated_causality.R, read from its saved
+#   results in output/template_run/; template/ is not touched and nothing is re-estimated).
 
 run_dir <- file.path("output", "template_run")
 tab_dir <- file.path("output", "tables")
@@ -296,24 +299,103 @@ phd_note <- sprintf(paste(
   "PhD students (STUDENTS ENROLLED IN PHD PROGRAMMES, ANVUR): observed for %d of %d university-years",
   "(%d missing, %d zeros). Median %s (2020) -> %s (2023), %s. Share of the total sum of squares of log PhD",
   "students left after university and year effects: %.1f%% (little within variation). Correlation with",
-  "faculty: %.2f in levels, %.2f in logs. PhD students are %.1f%% of enrolled students at the median",
-  "(%.1f%%-%.1f%%): it is not documented whether NUMBER OF ENROLLED STUDENTS already includes them.",
-  "To include in the data request."),
+  "faculty: %.2f in levels, %.2f in logs. PhD students amount to %.1f%% of enrolled students at the median",
+  "(%.1f%%-%.1f%%). They are not part of NUMBER OF ENROLLED STUDENTS: the ANVUR indicator of enrolled",
+  "students (iC00d) counts first-cycle, single-cycle and second-cycle degree programmes only (L, LMCU, LM),",
+  "so the two counts do not overlap and the research-staff input does not double count students."),
   sum(!is.na(panel$phd)), nrow(panel), sum(is.na(panel$phd)), sum(panel$phd == 0, na.rm = TRUE),
   format(phd_median[["2020"]]), format(phd_median[["2023"]]),
   pct(phd_median[["2023"]] / phd_median[["2020"]] - 1),
   100 * phd_within_share, cor(panel$phd, panel$faculty), cor(log_phd, log(panel$faculty)),
   100 * median(phd_share_students), 100 * min(phd_share_students), 100 * max(phd_share_students))
 
+# (e) Reference dates of the variables (added 1 December 2026; checked by the group on the
+# ANVUR university indicator sheets, not computed from the workbook).
+dates_note <- paste(
+  "Reference dates (ANVUR university indicator sheets): enrolled students of year y refer to the",
+  "academic year starting in y (y/y+1); faculty are staff in service on 31 December of y; current",
+  "costs refer to the financial year y (January-December); Scopus publications to calendar year y.",
+  "Checked for Tuscia and Iuav: faculty and enrolled students on the ANVUR sheets coincide with the workbook.",
+  "Hence the exposure in t-1 combines enrolment for academic year t-1/t with faculty on 31 December t-1,",
+  "and costs of t-1 largely precede that enrolment: they are mostly prior resources, not a response to it.")
+
 data_notes <- data.frame(
   item = c("Adjunct faculty 2023", "Perugia Stranieri faculty 2022", "Molise current-management costs",
-           "PhD students"),
+           "PhD students", "Reference dates"),
   status = c("treated as missing; no estimate affected", "to verify at the source",
              "components consistent; 2022 jump to verify at the source",
-             "complete; inclusion in enrolled students to verify"),
-  note = c(adj_note, ps_note, mo_note, phd_note)
+             "complete; not included in enrolled students (ANVUR iC00d: L, LMCU, LM)",
+             "checked on ANVUR indicator sheets (Tuscia, Iuav)"),
+  note = c(adj_note, ps_note, mo_note, phd_note, dates_note)
 )
 print(data_notes)
 write.csv(data_notes, file.path(tab_dir, "table_07_data_notes.csv"), row.names = FALSE)
+
+
+# 7. KIT SIMULATION: TRUE VALUES, ESTIMATES, SEs AND CONVERGENCE (added 1 Dec 2026) ----
+
+# Reads the objects saved by template/00_simulated_causality.R (run by the master in
+# output/template_run/ with its own set.seed(20261023)); no model is re-estimated here.
+sim_files <- file.path(run_dir, c("results_simulation_fits.rds", "results_simulation_truth.csv"))
+if (any(!file.exists(sim_files))) {
+  stop("Missing simulation outputs: ", paste(sim_files[!file.exists(sim_files)], collapse = ", "))
+}
+sim <- readRDS(sim_files[1])
+truth <- read.csv(sim_files[2])
+tA <- truth[truth$example == "A_frontier", ]
+tB <- truth[truth$example == "B_inefficiency", ]
+stopifnot(nrow(tA) == 1L, nrow(tB) == 1L)
+
+# Data-generating constants written in template/00_simulated_causality.R (not exported by the kit).
+dgp_intercept <- 1
+dgp_slope_x <- 0.7
+dgp_sigma_v <- 0.15
+dgp_sigma_u <- 0.45                       # scale of the underlying normal of u0 = |N(0, 0.45^2)|
+dgp_mean_u <- dgp_sigma_u * sqrt(2 / pi)  # E[u0]
+stopifnot(isTRUE(all.equal(tB$known_mean_log_output_change,
+                           dgp_mean_u * (1 - exp(tB$known_log_scale_change)))))
+
+ols_rows <- function(fit, example, true_values) {
+  s <- summary(fit)$coefficients
+  stopifnot(identical(rownames(s), c("(Intercept)", "x", "support")))
+  data.frame(example = example, model = "OLS", equation = "mean of log output",
+             parameter = rownames(s), true_value = true_values,
+             estimate = s[, "Estimate"], std_error = s[, "Std. Error"],
+             convergence_code = NA_integer_, convergence_message = "closed form (lm)",
+             n = nobs(fit))
+}
+sfa_rows <- function(fit, example, equations, true_values) {
+  out <- fit$out
+  stopifnot(nrow(out) == length(true_values), all(is.finite(out[, "st_err"])))
+  data.frame(example = example, model = paste("SFA", fit$model_name), equation = equations,
+             parameter = rownames(out), true_value = true_values,
+             estimate = out[, "par"], std_error = out[, "st_err"],
+             convergence_code = fit$opt$convergence, convergence_message = fit$opt$message,
+             n = fit$nobs)
+}
+stopifnot(identical(rownames(sim$fit_frontier$out), c("lambda", "sigma", "(Intercept)", "x", "support")),
+          identical(rownames(sim$fit_efficiency$out),
+                    c("sigma_v", "(Intercept)", "x", "(Intercept)", "support")))
+simulation <- rbind(
+  # Example A: support shifts the frontier by 0.12; OLS targets the mean, so its intercept is 1 - E[u0].
+  ols_rows(sim$ols_frontier, "A: support shifts the frontier",
+           c(dgp_intercept - dgp_mean_u, dgp_slope_x, tA$known_frontier_shift)),
+  sfa_rows(sim$fit_frontier, "A: support shifts the frontier",
+           c("variance: lambda = sigma_u / sigma_v", "variance: sigma = sqrt(sigma_v^2 + sigma_u^2)",
+             "frontier", "frontier", "frontier"),
+           c(dgp_sigma_u / dgp_sigma_v, sqrt(dgp_sigma_v^2 + dgp_sigma_u^2),
+             dgp_intercept, dgp_slope_x, tA$known_frontier_shift)),
+  # Example B: support multiplies inefficiency by exp(-0.4); OLS support = change in mean log output.
+  ols_rows(sim$ols_efficiency, "B: support reduces inefficiency",
+           c(dgp_intercept - dgp_mean_u, dgp_slope_x, tB$known_mean_log_output_change)),
+  sfa_rows(sim$fit_efficiency, "B: support reduces inefficiency",
+           c("noise", "frontier", "frontier", "log sigma_u", "log sigma_u"),
+           c(dgp_sigma_v, dgp_intercept, dgp_slope_x, log(dgp_sigma_u), tB$known_log_scale_change))
+)
+simulation$estimate_minus_true <- simulation$estimate - simulation$true_value
+rownames(simulation) <- NULL
+stopifnot(nrow(simulation) == 16L, all(simulation$n == 2000L))
+print(simulation)
+write.csv(simulation, file.path(tab_dir, "table_07_simulation.csv"), row.names = FALSE)
 
 cat("07 completed: tables written to output/tables/.\n")

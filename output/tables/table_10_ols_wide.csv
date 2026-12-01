@@ -12,7 +12,7 @@
 "Year effects","yes","yes","yes","yes","yes","yes","yes","yes"
 "2018 field shares","no","no","yes","yes","absorbed","absorbed","absorbed","absorbed"
 "University effects","no","no","no","no","yes","yes","yes","yes"
-"Target","total","fixed resources","total","fixed resources","total","fixed resources","fixed resources","fixed resources + PhD (robustness)"
+"Resources","not adjusted","adjusts for prior resources","not adjusted","adjusts for prior resources","not adjusted","adjusts for prior resources","adjusts for prior resources","adjusts for prior resources + PhD (robustness)"
 "N","180","180","180","180","180","180","180","180"
 "Universities","60","60","60","60","60","60","60","60"
 "R-squared","0.858","0.880","0.968","0.971","0.998","0.998","0.998","0.998"

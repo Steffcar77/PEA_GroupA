@@ -126,8 +126,14 @@ Materiale fuori dalla cartella (non va consegnato):
   Le elasticità NHN_Z usano i soli docenti come input lavoro: per la frontiera DEA principale
   (research staff) sono un'indicazione da una specificazione diversa, non una conferma del test RTS.
 - Dottorandi (phd = STUDENTS ENROLLED IN PHD PROGRAMMES, ANVUR): completi per 61 atenei × 4 anni,
-  senza zeri; 05 crea lag_log_phd. Non si sa se sono già inclusi negli iscritti (circa il 2%):
-  è nella richiesta di dati. Ruolo ambiguo (confondente o mediatore): nella OLS solo colonna (8).
+  senza zeri; 05 crea lag_log_phd. NON sono inclusi negli iscritti (verifica del 1/12/2026:
+  l'indicatore ANVUR degli iscritti, iC00d, conta solo L, LMCU, LM); tolti dalla richiesta di dati.
+  Ruolo ambiguo (confondente o mediatore): nella OLS solo colonna (8).
+- Date di riferimento (schede indicatori di Ateneo ANVUR, controllo su Tuscia e Iuav del 1/12/2026):
+  iscritti dell'anno y = a.a. che inizia in y (y/y+1); docenti in servizio al 31/12 di y; costi =
+  esercizio y; pubblicazioni = anno solare y. Quindi i costi del t-1 precedono in gran parte le
+  iscrizioni dell'a.a. t-1/t: sono soprattutto risorse precedenti (table_07_data_notes, voce
+  "Reference dates").
 - Il teaching_panel contiene già:
   - faculty, fellows, phd, students, graduates;
   - current_management (euro nominali);
@@ -148,10 +154,12 @@ Materiale fuori dalla cartella (non va consegnato):
 
 Nel report (da scrivere più avanti, su richiesta di Stefano del 23 novembre):
 - le stime sono associazioni: il target è un aumento di studenti a capacità docente iniziale fissa;
-- senza costi si considera il possibile effetto totale rispetto a questo intervento; con costi
-  il possibile effetto a docenti e spesa fissi. Nessuno dei due è identificato causalmente;
-- studenti, docenti e costi sono tutti in t-1: il loro ordine rispetto all'intervento non è noto.
-  Il ruolo dei costi come mediatore è un'ipotesi, non un fatto stabilito dal ritardo annuale.
+- (rivisto il 1/12/2026) i costi del t-1 sono l'esercizio t-1 e precedono in gran parte le
+  iscrizioni dell'a.a. t-1/t: le colonne con costi "adjust for prior resources" (riga "Resources"
+  di table_10, prima "Target": total / fixed resources); le colonne senza costi "not adjusted".
+  Nessuna delle due è identificata causalmente;
+- nel DAG i costi sono soprattutto risorse precedenti (capacità -> costi); S -> C resta un canale
+  residuo piccolo (solo gli ultimi mesi dell'esercizio seguono le iscrizioni).
 
 Esecuzione e script (confermati il 22 novembre 2026):
 - Il kit gira in output/template_run/, ricreata a ogni esecuzione di run_all_g4.R.
@@ -289,6 +297,30 @@ Esecuzione e script (confermati il 22 novembre 2026):
     - la frase dei simboli di fig_15_robustness è letta dagli stimatori presenti; nessuna figura
       riporta più nomi di file ("Source: g4/…");
     - nel DAG di 16 nuova freccia reputazione -> docenti (booklet p. 3, card del gruppo 2).
+18. (1 dicembre 2026, revisione finale del report contro il commit 1632820) Aggiunte e etichette
+    cambiate, senza nuove stime:
+    - 07: nuova table_07_simulation.csv (simulazione del kit: valori veri, stime OLS / NHN /
+      NHN_Z, SE, codice e messaggio di convergenza), letta da output/template_run/
+      (results_simulation_fits.rds e results_simulation_truth.csv); i valori veri non esportati
+      dal kit (1; 0,7; σv 0,15; σu 0,45) sono le costanti di template/00_simulated_causality.R.
+      La NHN_Z ha codice 52 (ABNORMAL_TERMINATION_IN_LNSRCH). table_07_data_notes: dottorandi
+      non inclusi negli iscritti (ANVUR iC00d: L, LMCU, LM) e nuova voce "Reference dates";
+    - 10: riga "Target" -> "Resources" ("not adjusted" / "adjusts for prior resources" /
+      "+ PhD (robustness)"); in table_10_ols_long la colonna target diventa resources. Stime
+      invariate;
+    - 15: nuove table_15_inputs_outputs_by_year.csv (per anno di esito 2021–2023: totali,
+      mediane e variazione % dei totali di pubblicazioni, docenti, assegnisti, dottorandi,
+      research staff, costi nominali e deflazionati) e table_15_university_inputs.csv (mediane
+      2021–2023 per ateneo degli input della frontiera e del Farrell); nota di
+      fig_15_efficiency_vs_load corretta ("Intervals lie at or below the point": l'asse è
+      1/Farrell; in 60 casi su 183 il limite coincide con la stima); nota di table_10 nell'indice;
+    - 16: sottotitolo "Outcome: publications in year t"; nodo "Current costs C (financial year
+      t-1)"; nuova freccia capacità -> costi (i costi sono soprattutto risorse precedenti), S -> C
+      ridotta a canale residuo; note 2–4 e righe in fondo alla figura riscritte con le date;
+    - results_for_report.md e README allineati. note_for_professor.md non toccata (nota già
+      inviata, documento storico). Zip della visual analytics non ricostruito: i suoi 5 file di
+      dati (tabelle di 12, 13, 14 e project panel) coincidono con il MANIFEST (MD5); è diverso
+      solo sessionInfo.txt, che nello zip resta quello del 29/11 usato nella sessione del 1/12.
 
 ## Piano: lavoro comune (prima della scelta tra idea A e B)
 Blocco 1: dati e benchmark del template
@@ -428,6 +460,14 @@ Noi usiamo risorse vere e test formali.
   compilati (senza output). Tutte le frasi dell'AI classificate (View 2: frase 2 misleading, altre
   verified; View 3: tutte verified); selezioni lette dal grafico. Difetto aperto nel controllo
   finale dell'export (diario). Pipeline R e output/ invariati.
+- 1 dicembre 2026, revisione finale del report (S1–S9, deviazione 18): nuove tabelle descrittive
+  (table_07_simulation, table_15_inputs_outputs_by_year, table_15_university_inputs), note dati
+  (dottorandi non negli iscritti, date di riferimento ANVUR), riga "Resources" in table_10, nota
+  di fig_15_efficiency_vs_load, DAG con date e capacità -> costi. Esecuzione completa da sessione
+  pulita con RUN_SENSITIVITY = TRUE, exit code 0, 1110 s, 8 controlli superati (sessionInfo.txt
+  del 1/12, 17:50); 38 tabelle identiche byte per byte a prima, numeri di table_10 identici.
+  results_for_report.md e README allineati. Repository GitHub risultato PUBBLICO: da rendere
+  privato (Settings su GitHub).
 - La prof il 27/11 ha chiesto i dottorandi insieme ai ricercatori. Il 28/11 (ore 23:47) ha
   risposto alla mail: si possono fare tutte le analisi, comprese quelle descrittive; per la parte
   non parametrica le misure condizionali con Z = carico didattico sarebbero più appropriate, ma i
@@ -488,9 +528,9 @@ Noi usiamo risorse vere e test formali.
    richiesta dati e limiti; R7 in evidenza come limite di misura (copertura Scopus).
 5. Facoltativo: theory_QA.md per l'orale.
 6. Prima della consegna: esecuzione completa di run_all_g4.R con RUN_SENSITIVITY <- TRUE da
-   sessione R pulita (--presentation-only non basta). Fatta il 29/11 (ultima alle 17:26, dopo la
-   deviazione 17); va ripetuta solo se dopo
-   cambia qualcosa in g4/, nel master o nei dati.
+   sessione R pulita (--presentation-only non basta). Ultima il 1/12/2026 alle 17:50, dopo la
+   deviazione 18; va ripetuta solo se dopo cambia qualcosa in g4/, nel master o nei dati.
+7. Rendere privato il repository GitHub (oggi pubblico).
 
 ## Diario del percorso
 Spostato in report/project_diary.md (24 novembre 2026). Per ogni passo: data, cosa, perché,

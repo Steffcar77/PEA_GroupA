@@ -15,11 +15,14 @@
 # lag_log_faculty. Since log(S/F) = log S - log F, holding log F fixed the
 # coefficient on log(S/F) equals the coefficient on log S: it is the association
 # of MORE STUDENTS AT FIXED FACULTY, i.e. the chosen intervention.
-# Without lag_lcurrent it targets the total effect; with lag_lcurrent it targets
-# the effect at fixed resources, because current costs can be a mediator
-# (more students -> more fees -> more spending -> research).
-# These target labels require a causal ordering not established by the data:
-# exposure, faculty and costs are all measured in t-1; costs may also precede demand.
+# Resources row (revised 1 December 2026; previously "Target": total / fixed resources).
+# Costs of t-1 refer to the financial year t-1 (January-December), while enrolled students
+# of t-1 refer to the academic year t-1/t (ANVUR indicator sheets; table_07_data_notes):
+# costs largely precede the enrolment that defines the exposure. The cost control therefore
+# mostly adjusts for prior resources (a possible confounder), not for a response of spending
+# to students; only the last months of the financial year could carry such a mediator.
+# Columns with lag_lcurrent are labelled "adjusts for prior resources"; columns without it
+# "not adjusted". Neither label identifies a causal effect.
 # These are associations: the lag does not make the exposure randomly assigned.
 #
 # Standard errors as in 06: vcovCL(cluster = university, type = "HC1"),
@@ -116,8 +119,8 @@ for (column in names(specs)) {
       lo = b - critical * se, hi = b + critical * se, p = tests[term, "Pr(>|t|)"],
       field_shares = s$fields, university_effects = s$university, cost_control = s$costs,
       phd_control = s$phd,
-      target = if (s$phd) "fixed resources + PhD (robustness)" else
-        if (s$costs) "fixed resources" else "total",
+      resources = if (s$phd) "adjusts for prior resources + PhD (robustness)" else
+        if (s$costs) "adjusts for prior resources" else "not adjusted",
       n = nobs(fits[[column]]$fit), universities = G,
       r_squared = summary(fits[[column]]$fit)$r.squared,
       r_squared_within = within_r2(fits[[column]]$fit, s)
@@ -155,7 +158,7 @@ wide <- data.frame(row = c("log(teaching load), t-1", "", "log faculty, t-1", ""
                            "95% CI, teaching load",
                            "Load measure", "Year effects", "2018 field shares",
                            "University effects",
-                           "Target", "N", "Universities", "R-squared",
+                           "Resources", "N", "Universities", "R-squared",
                            "Within R-squared"))
 for (column in names(specs)) {
   s <- specs[[column]]
@@ -164,7 +167,7 @@ for (column in names(specs)) {
                       cell(column, "lag_lcurrent"), cell(column, "lag_log_phd"),
                       sprintf("[%.2f, %.2f]", x$lo, x$hi), x$load_measure,
                       "yes", if (s$university) "absorbed" else yes_no(s$fields),
-                      yes_no(s$university), x$target, x$n, x$universities,
+                      yes_no(s$university), x$resources, x$n, x$universities,
                       sprintf("%.3f", x$r_squared),
                       if (s$university) sprintf("%.3f", x$r_squared_within) else "")
 }

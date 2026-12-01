@@ -632,6 +632,38 @@ passi restano in CLAUDE.md.
 - Da fare: replay del notebook (PROVIDER "replay") per verificare che riproduca la sessione;
   correzione del controllo finale dell'export; Sezione 5 di results_for_report.md; tag v1.0-report.
 
+1 dicembre 2026 – Revisione finale del report contro il commit 1632820 (Stefano, con Claude)
+- Cosa: richieste S1–S9 della revisione ("ogni numero del report deve uscire da una tabella
+  prodotta da uno script"); nessuna stima nuova (deviazione 18).
+  - S1/S2 (g4/15): table_15_inputs_outputs_by_year.csv e table_15_university_inputs.csv.
+  - S3 (g4/07): table_07_simulation.csv dai risultati salvati dal kit in output/template_run/.
+  - S4 (g4/07): dottorandi non inclusi negli iscritti (ANVUR iC00d: L, LMCU, LM); nuova voce
+    "Reference dates" (schede indicatori ANVUR, controllo su Tuscia e Iuav fatto dal gruppo).
+  - S5 (g4/10): riga "Target" -> "Resources" ("adjusts for prior resources" con i costi).
+  - S6 (g4/15): nota di fig_15_efficiency_vs_load: "Intervals lie at or below the point" (asse
+    1/Farrell; "at or" perché in 60 casi su 183 il limite inferiore Farrell coincide con la stima).
+  - S7 (g4/16): sottotitolo "publications in year t"; nodo costi = esercizio t−1; nuova freccia
+    capacità -> costi, per coerenza con "prior resources"; S -> C canale residuo; note riscritte.
+  - S8: deviazione 18, README, results_for_report.md (dottorandi, date, costi, simulazione,
+    nuove tabelle, conteggi del DAG).
+- Perché: i costi dell'esercizio t−1 precedono in gran parte le iscrizioni dell'a.a. t−1/t, quindi
+  il controllo sui costi aggiusta per risorse precedenti e non "a risorse fisse"; la nota della
+  figura confondeva la scala Farrell con quella 1/Farrell.
+- Risultato: esecuzione completa da sessione pulita (Rscript 4.5.3 --vanilla, RUN_SENSITIVITY =
+  TRUE), exit code 0, 1110 s, 8 controlli superati, sessionInfo.txt del 1/12 alle 17:50. Confronto
+  con le tabelle precedenti: 38 identiche byte per byte; cambiano solo table_07_data_notes (righe
+  4–5), table_10_ols_long/wide e table_15_ols_results (solo l'etichetta: numeri identici),
+  table_15_presentation.html e table_16_dag_*; 3 tabelle nuove. Figure: cambiano i PNG solo di
+  fig_15_efficiency_vs_load e fig_16_causal_dag; negli altri PDF cambia solo la data di creazione.
+- Simulazione: NHN (esempio A) codice 0; NHN_Z (esempio B) codice 52
+  (ABNORMAL_TERMINATION_IN_LNSRCH) anche dopo il riavvio del kit: stime vicine ai valori veri
+  (support −0,353 contro −0,4, SE 0,040), ma la convergenza non è certificata. Da dire nel report.
+- Visual analytics: zip degli input non ricostruito. I 5 file di dati coincidono con il MANIFEST
+  (MD5); diverso solo sessionInfo.txt (lo zip contiene quello del 29/11, usato nella sessione).
+  Notebook non toccato (difetto del controllo dell'export ancora aperto).
+- Problemi: il repository GitHub risulta pubblico (API senza login: 200). Da rendere privato da
+  Settings su GitHub (gh non è installato sul PC di Stefano).
+
 ## Note sui risultati (dagli output del 22 novembre 2026)
 - Interpretazione del coefficiente (10 e 06): con lag_log_faculty sempre presente, il coefficiente
   di log(S/F) coincide con quello di log S a docenti fissi, cioè l'intervento scelto ("più studenti
@@ -755,14 +787,14 @@ coperta (script, tabella o figura; tabelle in output/tables/, figure in output/f
 | Richiesta della card | Dove è coperta | Testo da scrivere nel report |
 |---|---|---|
 | Domanda causale: un aumento imposto della domanda didattica riduce la ricerca? | Nota alla prof §1; titolo e sottotitolo di fig_16_causal_dag | Sì: domanda, confronto, orizzonte, popolazione (punto 1 dello standard) |
-| Intervento (sceglierne uno): più studenti a docenti iniziali fissi, oppure teaching relief | Scelto il primo (CLAUDE.md, Decisioni confermate); fig_16 e table_16_dag_notes; target totale / a risorse fisse in table_10_ols_wide (colonne senza e con costi). Teaching relief solo come alternativa nella richiesta dati (nota §6) | Sì: motivare la scelta e perché il teaching relief è un intervento diverso |
+| Intervento (sceglierne uno): più studenti a docenti iniziali fissi, oppure teaching relief | Scelto il primo (CLAUDE.md, Decisioni confermate); fig_16 e table_16_dag_notes; riga "Resources" in table_10_ols_wide (colonne senza costi "not adjusted", con costi "adjusts for prior resources", dal 1/12/2026). Teaching relief solo come alternativa nella richiesta dati (nota §6) | Sì: motivare la scelta e perché il teaching relief è un intervento diverso |
 | Variabili: iscritti, docenti interni, costi correnti, pubblicazioni Scopus | 01 (teaching_panel); g4/07: table_sample_flow, table_sample_descriptives, table_missing_values; costi deflazionati in data/ e g4/12; studenti regolari nella colonna (7) di g4/10 | Sì: sezione dati (unità, mancanti, date, deflatore) |
 | ADJUNCT FACULTY: 2023 tutto zero, da verificare | g4/07: table_adjunct_check (61/61 zero nel 2023, nessuno zero nel 2020–22); Registro deviazioni n. 5 | Sì: estensione adjunct NON fatta perché il 2023 è di fatto mancante; inserire la verifica della fonte 2023 nella richiesta di dati |
 | Misura: lag_log_teaching_load in t−1, outcome log pubblicazioni in t | 05 e 06 del kit; controllo dell'esposizione in g4/07; variazione in g4/08: table_08_ratio_sd, table_08_ratio_by_year, fig_08_ratio_variation, fig_15_variation | Sì: commentare la variazione disponibile (2.6% al netto di effetti ateneo e anno) |
 | Fonti diverse del rapporto: calo dei docenti ≠ aumento degli iscritti | g4/09: table_09_decomposition, table_09_change_sources, fig_09_change_sources; frecce "definition" S → L e F → L in fig_16 | Sì: interpretare le quote e il fatto che il rapporto cala soprattutto per la crescita dei docenti |
 | Connessione SFA: una frontiera solo ricerca tratta gli obblighi didattici come inefficienza? | 06 (NHN e NHN_Z: results_group_04_sfa_coefficients, results_group_04_sfa_diagnostics); g4/11: table_11_*, fig_11_nhn_starts; g4/12: table_12_*, fig_12_efficiency_vs_load, fig_15_efficiency_vs_load; g4/13: table_13_*, fig_15_robustness | Sì: discussione esplicita. Sì: cosa aggiungerebbe un modello congiunto didattica-ricerca (idea A discussa nella nota §4, non stimata) |
 | Disegno causale: regola di iscrizione, allocazione di capacità o teaching relief indipendenti dalle prospettive di ricerca | Nota alla prof §6 (bozza di richiesta dati: numero programmato, date, regole di allocazione) | Sì: richiesta dati e proposta di disegno complete (punto 5 dello standard) |
-| Spillover attraverso tasse, finanziamento del personale e composizione degli studenti | Freccia tratteggiata S → C in fig_16 e table_16_dag_edges; nota §6 (una frase) | Sì: documentare i tre canali prima di affermare la restrizione di esclusione |
+| Spillover attraverso tasse, finanziamento del personale e composizione degli studenti | Freccia tratteggiata S → C in fig_16 e table_16_dag_edges (dal 1/12/2026 canale residuo: i costi del t−1 precedono in gran parte le iscrizioni dell'a.a. t−1/t); nota §6 (una frase) | Sì: documentare i tre canali prima di affermare la restrizione di esclusione |
 | Minacce: reputazione; qualità degli studenti, mix dei programmi e risposte del personale non osservati | Nodi e note del DAG (fig_16, table_16_dag_nodes, table_16_dag_notes); quote disciplinari 2018 come proxy (g4/10, colonne 3–4); effetti fissi di ateneo (colonne 5–7) | Sì: discutere le minacce. Sì: la demografia regionale non soddisfa automaticamente la restrizione di esclusione di uno strumento |
 | Compito: scomporre le variazioni del rapporto studenti/docenti | g4/09 (vedi sopra) | Sì: breve commento (vedi riga "Fonti diverse") |
 | Compito: risultati con e senza effetti fissi di ateneo | g4/10: table_10_ols_wide, table_10_ols_long; table_15_ols_results | Sì: commento (stima con effetti fissi molto imprecisa: 0.011, SE 0.350) |

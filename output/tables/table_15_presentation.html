@@ -34,7 +34,7 @@
 <tr><td>OLS/SFA of 06</td><td>180</td><td>60</td><td>requires 2018 field shares</td></tr>
 </tbody></table></div>
 <p><a href='table_15_sample_comparison.csv'>Download CSV</a></p>
-<h2>OLS results: eight specifications</h2><p>Source: g4/10. Outcome: log publications. SEs in parentheses: university-clustered HC1; 95% intervals use t with 59 degrees of freedom. All columns control for lagged log faculty and year effects. Column (7) uses regular students. Column (8) adds lagged log PhD students to (6) as a robustness check: PhD students may be a confounder or a mediator, so they are not in the main specification. Targets label the intended estimands under identifying assumptions; these observational estimates do not establish causality.</p>
+<h2>OLS results: eight specifications</h2><p>Source: g4/10. Outcome: log publications. SEs in parentheses: university-clustered HC1; 95% intervals use t with 59 degrees of freedom. All columns control for lagged log faculty and year effects. Column (7) uses regular students. Column (8) adds lagged log PhD students to (6) as a robustness check: PhD students may be a confounder or a mediator, so they are not in the main specification. Resources: columns with log current costs adjust for prior resources, because costs refer to the financial year t-1, which largely precedes enrolment for the academic year t-1/t. These observational estimates do not establish causality.</p>
 <div class='scroll'><table><thead><tr>
 <th>row</th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th><th>(5)</th><th>(6)</th><th>(7)</th><th>(8)</th>
 </tr></thead><tbody>
@@ -51,7 +51,7 @@
 <tr><td>Year effects</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
 <tr><td>2018 field shares</td><td>no</td><td>no</td><td>yes</td><td>yes</td><td>absorbed</td><td>absorbed</td><td>absorbed</td><td>absorbed</td></tr>
 <tr><td>University effects</td><td>no</td><td>no</td><td>no</td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
-<tr><td>Target</td><td>total</td><td>fixed resources</td><td>total</td><td>fixed resources</td><td>total</td><td>fixed resources</td><td>fixed resources</td><td>fixed resources + PhD (robustness)</td></tr>
+<tr><td>Resources</td><td>not adjusted</td><td>adjusts for prior resources</td><td>not adjusted</td><td>adjusts for prior resources</td><td>not adjusted</td><td>adjusts for prior resources</td><td>adjusts for prior resources</td><td>adjusts for prior resources + PhD (robustness)</td></tr>
 <tr><td>N</td><td>180</td><td>180</td><td>180</td><td>180</td><td>180</td><td>180</td><td>180</td><td>180</td></tr>
 <tr><td>Universities</td><td>60</td><td>60</td><td>60</td><td>60</td><td>60</td><td>60</td><td>60</td><td>60</td></tr>
 <tr><td>R-squared</td><td>0.858</td><td>0.880</td><td>0.968</td><td>0.971</td><td>0.998</td><td>0.998</td><td>0.998</td><td>0.998</td></tr>
@@ -177,6 +177,86 @@
 <tr><td>Social sciences / humanities share, 2018</td><td>60</td><td>-0.5430953</td><td>7.34382e-06</td></tr>
 </tbody></table></div>
 <p><a href='table_15_efficiency_correlates.csv'>Download CSV</a></p>
+<h2>Frontier inputs and outputs by year</h2><p>Source: g4/12 (frontier sample: 183 university-years, 61 universities, including Siena Stranieri). Outcome year t = 2021-2023; publications refer to t, inputs to t-1. Current-management costs in million EUR, nominal and deflated to 2020 prices with the ISTAT NIC index. Percentage change of totals from 2021 to 2023. Descriptive statistics, not effects.</p>
+<div class='scroll'><table><thead><tr>
+<th>variable</th><th>universities_per_year</th><th>total_2021</th><th>total_2022</th><th>total_2023</th><th>median_2021</th><th>median_2022</th><th>median_2023</th><th>pct_change_total_2021_2023</th>
+</tr></thead><tbody>
+<tr><td>Scopus publications (t)</td><td>61</td><td>169251.00</td><td>170710.00</td><td>172260.00</td><td>2176.0000</td><td>2308.0000</td><td>2245.0000</td><td>1.77783</td></tr>
+<tr><td>Faculty (t-1)</td><td>61</td><td>52029.00</td><td>53594.00</td><td>56603.00</td><td>645.0000</td><td>690.0000</td><td>734.0000</td><td>8.79125</td></tr>
+<tr><td>Research fellows (t-1)</td><td>61</td><td>14360.00</td><td>14552.00</td><td>14767.00</td><td>143.0000</td><td>142.0000</td><td>146.0000</td><td>2.83426</td></tr>
+<tr><td>PhD students (t-1)</td><td>61</td><td>29534.00</td><td>33638.00</td><td>37783.00</td><td>328.0000</td><td>347.0000</td><td>390.0000</td><td>27.93052</td></tr>
+<tr><td>Research staff = faculty + fellows + PhD students (t-1)</td><td>61</td><td>95923.00</td><td>101784.00</td><td>109153.00</td><td>1206.0000</td><td>1260.0000</td><td>1308.0000</td><td>13.79231</td></tr>
+<tr><td>Current-management costs, nominal, million EUR (t-1)</td><td>61</td><td>3451.88</td><td>3930.81</td><td>4706.72</td><td>46.8631</td><td>52.0730</td><td>63.1684</td><td>36.35206</td></tr>
+<tr><td>Current-management costs, deflated, million EUR at 2020 prices (t-1)</td><td>61</td><td>3451.88</td><td>3855.72</td><td>4270.14</td><td>46.8631</td><td>51.0783</td><td>57.3091</td><td>23.70457</td></tr>
+</tbody></table></div>
+<p><a href='table_15_inputs_outputs_by_year.csv'>Download CSV</a></p>
+<h2>Frontier inputs and efficiency by university</h2><p>Source: g4/12. Per-university medians over the three outcome years 2021-2023; each column is a separate median, so the medians need not come from the same year. Inputs refer to t-1; deflated costs in million EUR at 2020 prices. Farrell output scores >= 1 (1 = frontier); median efficiency = 1 / median Farrell, as in the quadrants. efficient_years counts the years on the estimated frontier. Descriptive, not university quality or causal effects.</p>
+<div class='scroll'><table><thead><tr>
+<th>university</th><th>median_research_staff</th><th>median_faculty</th><th>median_fellows</th><th>median_phd_students</th><th>median_cost_real_million_eur2020</th><th>median_farrell</th><th>median_efficiency_inverse_farrell</th><th>efficient_years</th>
+</tr></thead><tbody>
+<tr><td>Bari</td><td>2436</td><td>1520</td><td>175</td><td>746</td><td>81.01914</td><td>1.35265</td><td>0.7392914</td><td>0</td></tr>
+<tr><td>Bari Politecnico</td><td>701</td><td>329</td><td>110</td><td>262</td><td>17.80246</td><td>1.17572</td><td>0.8505441</td><td>0</td></tr>
+<tr><td>Basilicata</td><td>489</td><td>320</td><td>40</td><td>130</td><td>12.02452</td><td>1.17999</td><td>0.8474622</td><td>0</td></tr>
+<tr><td>Bergamo</td><td>646</td><td>407</td><td>97</td><td>154</td><td>22.21647</td><td>1.99953</td><td>0.5001180</td><td>0</td></tr>
+<tr><td>Bologna</td><td>6259</td><td>2997</td><td>1216</td><td>2046</td><td>229.52804</td><td>1.65161</td><td>0.6054684</td><td>0</td></tr>
+<tr><td>Brescia</td><td>1032</td><td>619</td><td>130</td><td>280</td><td>52.21736</td><td>1.08381</td><td>0.9226730</td><td>0</td></tr>
+<tr><td>Cagliari</td><td>1440</td><td>994</td><td>125</td><td>309</td><td>63.88022</td><td>1.50933</td><td>0.6625460</td><td>0</td></tr>
+<tr><td>Calabria</td><td>1245</td><td>807</td><td>165</td><td>282</td><td>56.68788</td><td>1.57071</td><td>0.6366538</td><td>0</td></tr>
+<tr><td>Camerino</td><td>582</td><td>283</td><td>77</td><td>224</td><td>17.43783</td><td>1.53123</td><td>0.6530691</td><td>0</td></tr>
+<tr><td>Cassino</td><td>406</td><td>258</td><td>30</td><td>118</td><td>9.62333</td><td>1.53737</td><td>0.6504624</td><td>0</td></tr>
+<tr><td>Catania</td><td>1960</td><td>1216</td><td>221</td><td>564</td><td>69.72199</td><td>1.28224</td><td>0.7798860</td><td>0</td></tr>
+<tr><td>Catanzaro</td><td>553</td><td>293</td><td>72</td><td>194</td><td>42.21061</td><td>1.02524</td><td>0.9753787</td><td>0</td></tr>
+<tr><td>Chieti e Pescara</td><td>1175</td><td>723</td><td>120</td><td>340</td><td>57.62034</td><td>1.52997</td><td>0.6536085</td><td>0</td></tr>
+<tr><td>Ferrara</td><td>1275</td><td>690</td><td>174</td><td>411</td><td>51.07831</td><td>1.32068</td><td>0.7571839</td><td>0</td></tr>
+<tr><td>Firenze</td><td>3445</td><td>1721</td><td>730</td><td>998</td><td>129.55106</td><td>1.31585</td><td>0.7599657</td><td>0</td></tr>
+<tr><td>Foggia</td><td>587</td><td>388</td><td>39</td><td>160</td><td>23.89110</td><td>1.13757</td><td>0.8790676</td><td>1</td></tr>
+<tr><td>Genova</td><td>2641</td><td>1307</td><td>335</td><td>1001</td><td>89.00683</td><td>1.23590</td><td>0.8091289</td><td>0</td></tr>
+<tr><td>Insubria</td><td>662</td><td>391</td><td>58</td><td>213</td><td>34.48485</td><td>1.11979</td><td>0.8930225</td><td>1</td></tr>
+<tr><td>L'Aquila</td><td>983</td><td>602</td><td>114</td><td>250</td><td>30.50854</td><td>1.06499</td><td>0.9389765</td><td>1</td></tr>
+<tr><td>Macerata</td><td>416</td><td>277</td><td>33</td><td>106</td><td>11.22830</td><td>2.55392</td><td>0.3915555</td><td>0</td></tr>
+<tr><td>Marche Politecnica</td><td>1166</td><td>592</td><td>227</td><td>345</td><td>44.87014</td><td>1.20387</td><td>0.8306521</td><td>0</td></tr>
+<tr><td>Messina</td><td>1610</td><td>1103</td><td>73</td><td>434</td><td>56.40599</td><td>1.32780</td><td>0.7531277</td><td>0</td></tr>
+<tr><td>Milano</td><td>4130</td><td>2306</td><td>733</td><td>1088</td><td>213.82597</td><td>1.15044</td><td>0.8692311</td><td>0</td></tr>
+<tr><td>Milano Bicocca</td><td>2133</td><td>1026</td><td>388</td><td>689</td><td>104.59959</td><td>1.30685</td><td>0.7652008</td><td>0</td></tr>
+<tr><td>Milano Politecnico</td><td>4451</td><td>1506</td><td>1045</td><td>1872</td><td>160.36588</td><td>1.68532</td><td>0.5933585</td><td>0</td></tr>
+<tr><td>Modena e Reggio Emilia</td><td>1666</td><td>811</td><td>352</td><td>496</td><td>67.85455</td><td>1.43456</td><td>0.6970769</td><td>0</td></tr>
+<tr><td>Molise</td><td>454</td><td>290</td><td>36</td><td>133</td><td>8.71977</td><td>1.06749</td><td>0.9367734</td><td>1</td></tr>
+<tr><td>Napoli Federico II</td><td>4773</td><td>2859</td><td>427</td><td>1487</td><td>169.51870</td><td>1.29150</td><td>0.7742951</td><td>0</td></tr>
+<tr><td>Napoli L'Orientale</td><td>375</td><td>223</td><td>41</td><td>111</td><td>8.97682</td><td>21.37609</td><td>0.0467812</td><td>0</td></tr>
+<tr><td>Napoli Parthenope</td><td>618</td><td>343</td><td>34</td><td>241</td><td>14.33712</td><td>1.28842</td><td>0.7761452</td><td>0</td></tr>
+<tr><td>Napoli Vanvitelli</td><td>1868</td><td>977</td><td>212</td><td>686</td><td>68.26138</td><td>1.27538</td><td>0.7840787</td><td>0</td></tr>
+<tr><td>Padova</td><td>4912</td><td>2374</td><td>898</td><td>1640</td><td>214.46958</td><td>1.32835</td><td>0.7528121</td><td>0</td></tr>
+<tr><td>Palermo</td><td>2396</td><td>1565</td><td>84</td><td>747</td><td>78.46225</td><td>1.45692</td><td>0.6863792</td><td>0</td></tr>
+<tr><td>Parma</td><td>1599</td><td>947</td><td>178</td><td>498</td><td>67.07913</td><td>1.58268</td><td>0.6318385</td><td>0</td></tr>
+<tr><td>Pavia</td><td>1744</td><td>901</td><td>244</td><td>599</td><td>88.84995</td><td>1.19163</td><td>0.8391873</td><td>0</td></tr>
+<tr><td>Perugia</td><td>1603</td><td>960</td><td>201</td><td>447</td><td>55.65752</td><td>1.23713</td><td>0.8083220</td><td>0</td></tr>
+<tr><td>Perugia Stranieri</td><td>95</td><td>55</td><td>7</td><td>33</td><td>2.89409</td><td>4.75609</td><td>0.2102567</td><td>0</td></tr>
+<tr><td>Piemonte Orientale</td><td>702</td><td>390</td><td>77</td><td>243</td><td>34.21486</td><td>1.40386</td><td>0.7123223</td><td>0</td></tr>
+<tr><td>Pisa</td><td>2982</td><td>1514</td><td>460</td><td>988</td><td>104.10495</td><td>1.22176</td><td>0.8184928</td><td>0</td></tr>
+<tr><td>Reggio Calabria</td><td>415</td><td>268</td><td>56</td><td>94</td><td>12.06557</td><td>1.44535</td><td>0.6918759</td><td>0</td></tr>
+<tr><td>Roma Foro Italico</td><td>108</td><td>64</td><td>9</td><td>37</td><td>4.51245</td><td>1.13444</td><td>0.8814935</td><td>0</td></tr>
+<tr><td>Roma La Sapienza</td><td>7635</td><td>3510</td><td>874</td><td>3251</td><td>215.98816</td><td>1.41017</td><td>0.7091346</td><td>0</td></tr>
+<tr><td>Roma Tor Vergata</td><td>2840</td><td>1273</td><td>282</td><td>1310</td><td>89.48946</td><td>1.48807</td><td>0.6720093</td><td>0</td></tr>
+<tr><td>Roma Tre</td><td>1616</td><td>896</td><td>209</td><td>511</td><td>46.77538</td><td>1.75576</td><td>0.5695525</td><td>0</td></tr>
+<tr><td>Salento</td><td>1041</td><td>617</td><td>142</td><td>305</td><td>22.70518</td><td>1.28297</td><td>0.7794440</td><td>0</td></tr>
+<tr><td>Salerno</td><td>1764</td><td>1001</td><td>223</td><td>548</td><td>49.84897</td><td>1.21835</td><td>0.8207808</td><td>0</td></tr>
+<tr><td>Sannio</td><td>376</td><td>209</td><td>51</td><td>116</td><td>6.92075</td><td>1.12199</td><td>0.8912739</td><td>0</td></tr>
+<tr><td>Sassari</td><td>909</td><td>595</td><td>67</td><td>245</td><td>39.21579</td><td>1.77021</td><td>0.5649050</td><td>0</td></tr>
+<tr><td>Siena</td><td>1350</td><td>711</td><td>141</td><td>500</td><td>55.17729</td><td>1.43773</td><td>0.6955390</td><td>0</td></tr>
+<tr><td>Siena Stranieri</td><td>133</td><td>73</td><td>24</td><td>39</td><td>4.28779</td><td>13.07471</td><td>0.0764836</td><td>0</td></tr>
+<tr><td>Teramo</td><td>434</td><td>231</td><td>33</td><td>173</td><td>12.64362</td><td>2.40676</td><td>0.4154961</td><td>0</td></tr>
+<tr><td>Torino</td><td>3771</td><td>2152</td><td>552</td><td>1067</td><td>187.15461</td><td>1.43685</td><td>0.6959652</td><td>0</td></tr>
+<tr><td>Torino Politecnico</td><td>2562</td><td>972</td><td>507</td><td>1097</td><td>84.25696</td><td>1.43411</td><td>0.6972971</td><td>0</td></tr>
+<tr><td>Trento</td><td>1900</td><td>735</td><td>356</td><td>759</td><td>59.35634</td><td>1.35450</td><td>0.7382804</td><td>0</td></tr>
+<tr><td>Trieste</td><td>1260</td><td>665</td><td>144</td><td>434</td><td>51.34443</td><td>1.22369</td><td>0.8172011</td><td>0</td></tr>
+<tr><td>Tuscia</td><td>652</td><td>341</td><td>77</td><td>234</td><td>13.10004</td><td>1.45272</td><td>0.6883646</td><td>0</td></tr>
+<tr><td>Udine</td><td>1081</td><td>651</td><td>178</td><td>248</td><td>37.72114</td><td>1.52665</td><td>0.6550303</td><td>0</td></tr>
+<tr><td>Urbino</td><td>568</td><td>345</td><td>75</td><td>148</td><td>12.25961</td><td>1.57371</td><td>0.6354414</td><td>0</td></tr>
+<tr><td>Venezia Cà Foscari</td><td>1307</td><td>632</td><td>279</td><td>393</td><td>50.70531</td><td>2.34828</td><td>0.4258440</td><td>0</td></tr>
+<tr><td>Venezia Iuav</td><td>362</td><td>162</td><td>77</td><td>113</td><td>15.40998</td><td>4.98962</td><td>0.2004161</td><td>0</td></tr>
+<tr><td>Verona</td><td>1526</td><td>792</td><td>288</td><td>436</td><td>95.31470</td><td>1.41914</td><td>0.7046529</td><td>0</td></tr>
+</tbody></table></div>
+<p><a href='table_15_university_inputs.csv'>Download CSV</a></p>
 <h2>variation</h2><img src='../figures/fig_15_variation.png' alt='variation'><p><a href='../figures/fig_15_variation.pdf'>Vector PDF</a></p>
 <h2>efficiency vs load</h2><img src='../figures/fig_15_efficiency_vs_load.png' alt='efficiency vs load'><p><a href='../figures/fig_15_efficiency_vs_load.pdf'>Vector PDF</a></p>
 <h2>robustness</h2><img src='../figures/fig_15_robustness.png' alt='robustness'><p><a href='../figures/fig_15_robustness.pdf'>Vector PDF</a></p>

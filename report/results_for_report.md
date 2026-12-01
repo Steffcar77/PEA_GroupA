@@ -1,6 +1,6 @@
 # Results for the report (Group A, project 4)
 
-Compiled from the outputs of the final run of 29/11/2026 (`run_all_g4.R` with RUN_SENSITIVITY = TRUE, `output/sessionInfo.txt` 17:26; R 4.5.3, sfa 1.2.0, FEAR 5.0). Every number is copied from the output file named next to it, or counted directly in it (counts, medians and ranks of the rows of that table); numbers in the sentences to adapt restate those listed with their source in the same section. No number is estimated here.
+Compiled from the outputs of the final run of 29/11/2026 (`run_all_g4.R` with RUN_SENSITIVITY = TRUE, `output/sessionInfo.txt` 17:26; R 4.5.3, sfa 1.2.0, FEAR 5.0), checked against the run of 1/12/2026 17:50 (deviation 18: new descriptive tables and labels; every table of the 29/11 run is otherwise byte-identical). Every number is copied from the output file named next to it, or counted directly in it (counts, medians and ranks of the rows of that table); numbers in the sentences to adapt restate those listed with their source in the same section. No number is estimated here.
 
 **Numbers frozen; visual analytics (Section 5) to be added after 1 December.**
 
@@ -18,16 +18,18 @@ How to use this file: each section gives sentences to adapt, the numbers with th
 - Missing values 2020-2023: 0 missing and 0 zeros in faculty, fellows, phd, students, graduates, current_management, publications; the only gaps are the 2018 field shares of 1 university (Siena Stranieri; 3 shares x 4 years = 12 cells), and the 8 zeros are a medicine share of 0 for 2 universities (`table_missing_values.csv`).
 - ADJUNCT FACULTY: 61 of 61 values are 0 in 2023 and none in 2020-2022; set to NA in the group copy, used in no estimate (`table_adjunct_check.csv`).
 - Medians of the regression sample (180 university-years): publications 2256.5; enrolled students (t-1) 21189; faculty (t-1) 712.5; students per faculty member 28.51 (range 13.84-57.99); research fellows 144.5; PhD students 355; current-management costs 52.00 million EUR nominal (`table_sample_descriptives.csv`).
-- PhD students: complete and never zero; median 328 (2020) -> 422 (2023), +28.7%; 2.0% of enrolled students at the median (0.7%-5.5%) (`table_07_data_notes.csv`).
+- PhD students: complete and never zero; median 328 (2020) -> 422 (2023), +28.7%; they amount to 2.0% of enrolled students at the median (0.7%-5.5%) but are not part of them: the ANVUR indicator of enrolled students (iC00d) counts L, LMCU and LM programmes only (`table_07_data_notes.csv`).
+- Reference dates (ANVUR university indicator sheets, checked for Tuscia and Iuav): enrolled students of year y = academic year y/y+1; faculty = in service on 31 December of y; current costs = financial year y; publications = calendar year y. The exposure in t-1 therefore combines enrolment for academic year t-1/t with faculty on 31 December t-1, and costs of t-1 largely precede that enrolment (`table_07_data_notes.csv`).
+- Frontier inputs and outputs by outcome year (totals, medians, % change of totals 2021-2023) (`table_15_inputs_outputs_by_year.csv`); per-university medians of the frontier inputs and of the Farrell score (`table_15_university_inputs.csv`).
 - Data notes to verify at the source: Perugia Stranieri faculty 55 -> 69 between 2021 and 2022 (+25.5%); Molise current-management costs jump +38.1% in 2022 (`table_07_data_notes.csv`).
 
 **Table.** `output/tables/table_15_sample_flow.csv` - *Table X. Sample construction: rows and universities kept at each restriction (sequential).* Add `output/tables/table_15_sample_descriptives.csv` - *Table X. Descriptive statistics of the regression sample (180 university-years, 60 universities; costs nominal).*
 
 ## 3.3 Causal diagram
 
-**Sentences to adapt.** The diagram states working assumptions for an externally imposed increase in enrolled students at fixed initial faculty; arrows are assumptions, not estimated effects. Prior reputation and institutional capacity are conceptual common causes of enrolment and research. Prior reputation may also raise the faculty stock, because hiring and promotions reflect prior research strength (booklet, Group 2 card): research success can then lower the student-faculty ratio, a further non-causal path between the teaching load and publications. The teaching load is a deterministic ratio of students and faculty, so an intervention on the ratio must specify its source. Costs and PhD students may be mediators or confounders, and their timing relative to the intervention is not established by the common one-year lag. No sufficient adjustment set is claimed.
+**Sentences to adapt.** The diagram states working assumptions for an externally imposed increase in enrolled students at fixed initial faculty; arrows are assumptions, not estimated effects. Prior reputation and institutional capacity are conceptual common causes of enrolment and research. Prior reputation may also raise the faculty stock, because hiring and promotions reflect prior research strength (booklet, Group 2 card): research success can then lower the student-faculty ratio, a further non-causal path between the teaching load and publications. The teaching load is a deterministic ratio of students and faculty, so an intervention on the ratio must specify its source. Current costs refer to the financial year t-1, which largely precedes enrolment for the academic year t-1/t: they mostly measure prior resources driven by institutional capacity, and a spending response to the new students can only be a small residual channel. PhD students may be mediators or confounders. No sufficient adjustment set is claimed.
 
-**Numbers.** 9 nodes and 17 edges: 4 ambiguous, 10 assumed, 2 definition, 1 timing (`table_16_dag_nodes.csv`, `table_16_dag_edges.csv`); 10 assumption notes (`table_16_dag_notes.csv`). The script checks that the graph is acyclic.
+**Numbers.** 9 nodes and 18 edges: 4 ambiguous, 11 assumed, 2 definition, 1 timing (`table_16_dag_nodes.csv`, `table_16_dag_edges.csv`); 10 assumption notes (`table_16_dag_notes.csv`). The script checks that the graph is acyclic.
 
 **Figure.** `output/figures/fig_16_causal_dag.pdf` - *Figure X. Assumed causal diagram for more students at fixed initial faculty. Solid: assumed links (no sign imposed); dotted: definition of S/F; dashed: possible mediation or confounding with unverified timing. Assumptions, not estimates.*
 
@@ -35,11 +37,11 @@ How to use this file: each section gives sentences to adapt, the numbers with th
 
 **Sentences to adapt.** The instructor's simulation assigns a binary support at random to 2000 simulated producers (seed 20261023, `template/00_simulated_causality.R`). In example A support shifts the frontier by a known amount; in example B it only scales inefficiency. Because support is randomised, the comparison of supported and unsupported units has a causal interpretation that our observational data do not have. The frontier models recover the true parameters approximately; OLS recovers the change in mean log output, not the location of the effect.
 
-**Numbers** (`output/template_run/results_simulation_fits.rds`, `output/template_run/results_simulation_truth.csv`):
+**Numbers** (`table_07_simulation.csv`, read by g4/07 from `output/template_run/results_simulation_fits.rds` and `results_simulation_truth.csv`; all parameters with true value, estimate, SE and optimizer code):
 - Example A (frontier shift, true value 0.12): NHN estimate 0.118 (SE 0.012); OLS estimate 0.108 (SE 0.014).
 - Example B (inefficiency scale, true log-scale change -0.4): NHN_Z coefficient on support in the scale equation -0.353 (SE 0.040; optimizer code 52, the kit restarts from the first fit). OLS estimate of the change in mean log output 0.110 (SE 0.012) against the true 0.118.
 
-**Table.** A small table built from these numbers: *Table X. Randomised simulation (n = 2000): true parameters and estimates (instructor's script 00_simulated_causality.R).*
+**Table.** `output/tables/table_07_simulation.csv` - *Table X. Randomised simulation (n = 2000): true parameters, estimates, standard errors and optimizer codes (instructor's script 00_simulated_causality.R). NHN_Z ends with optimizer code 52: estimates close to the true values, but convergence is not certified.*
 
 ## 3.5 Variation in the teaching load
 
@@ -57,7 +59,7 @@ How to use this file: each section gives sentences to adapt, the numbers with th
 
 ## 3.6 Association benchmark (OLS and SFA)
 
-**Sentences to adapt.** Without university effects the association between the lagged teaching load and log publications is negative with year effects only and positive once 2018 field shares are added; with university and year effects it is close to zero and very imprecise. Adding current costs changes the estimates by less than their standard errors. These are associations: the within-university estimate rests on little variation and does not identify an effect. In the stochastic frontier, the model with the load in the frontier is numerically unstable and is reported only as a diagnostic; in the scale equation the load is associated with more inefficiency, but the university-clustered standard error is large.
+**Sentences to adapt.** Without university effects the association between the lagged teaching load and log publications is negative with year effects only and positive once 2018 field shares are added; with university and year effects it is close to zero and very imprecise. Adding current costs, which mostly adjusts for prior resources (costs of financial year t-1 largely precede enrolment for academic year t-1/t; row "Resources" of the table), changes the estimates by less than their standard errors. These are associations: the within-university estimate rests on little variation and does not identify an effect. In the stochastic frontier, the model with the load in the frontier is numerically unstable and is reported only as a diagnostic; in the scale equation the load is associated with more inefficiency, but the university-clustered standard error is large.
 
 **Numbers** (load coefficient, university-clustered SE, 95% CI; 180 university-years, 60 universities) (`table_10_ols_long.csv`):
 - Column (1): -0.366 (0.479; -1.33 to 0.59).
@@ -82,7 +84,6 @@ How to use this file: each section gives sentences to adapt, the numbers with th
 **Data request** (from `report/note_for_professor.md`, Section 6):
 - admissions caps by programme and year, decision and announcement dates, allocation rules, enrolment and initial staff; a cap change is a candidate source of variation only after showing that its allocation is independent of research prospects and documenting fee, funding and student-composition responses;
 - extraordinary hiring plans as an alternative staff / teaching-relief intervention, with plan-specific allocations, dates, eligibility and the full allocation rule;
-- whether NUMBER OF ENROLLED STUDENTS already includes PhD students (2.0% of enrolled students at the median; `table_07_data_notes.csv`);
 - Scopus coverage check for the three humanities universities: AF-ID affiliation coverage, document filters, extraction dates, coverage of Italian-language monographs;
 - source verification of the 2023 ADJUNCT FACULTY values (61 of 61 are 0; `table_adjunct_check.csv`);
 - teaching hours per faculty member (course catalogues) instead of students per faculty, and department-level output including books (institutional repositories).
@@ -94,6 +95,7 @@ How to use this file: each section gives sentences to adapt, the numbers with th
 **Numbers.**
 - 183 university-years, 61 universities (`table_12_efficiency.csv`); one aggregated labour input, p + q = 3 (`table_12_notes.csv`).
 - Medians (t-1; medians do not add up): research staff 1260; faculty 709; fellows 143; PhD students 349; median deflated costs 50.71 million EUR (2020 prices) (`table_12_efficiency.csv`).
+- Totals of the 61 universities, outcome year 2021 -> 2023 (inputs in t-1): publications 169,251 -> 172,260 (+1.8%); faculty 52,029 -> 56,603 (+8.8%); research fellows +2.8%; PhD students 29,534 -> 37,783 (+27.9%); research staff 95,923 -> 109,153 (+13.8%); current-management costs +36.4% nominal, +23.7% deflated (`table_15_inputs_outputs_by_year.csv`, which also gives the yearly medians). Per-university medians of the inputs and of the Farrell score: `table_15_university_inputs.csv`.
 - Deflator (NIC, whole nation, annual mean, 2015 = 100): 2020 102.7, 2021 104.7, 2022 113.2; cost x NIC_2020 / NIC_t (`data/istat_nic_annual_2020_2022.csv`).
 
 ## 4.3 Tests
@@ -110,7 +112,7 @@ How to use this file: each section gives sentences to adapt, the numbers with th
 
 ## 4.4 Outliers and inference
 
-**Sentences to adapt.** The ap diagnostic flags as potential outliers the largest universities, which define the frontier in the upper part of the data; the main analysis keeps every observation and the version without them is a robustness check. Confidence intervals come from subsampling with the subsample size chosen for each observation. The intervals lie above the estimates because DEA is biased towards efficiency and the intervals refer to the true score. About a quarter of the intervals use very small subsamples and should be read with caution. Tests and intervals treat the three observations of each university as independent, which they are not.
+**Sentences to adapt.** The ap diagnostic flags as potential outliers the largest universities, which define the frontier in the upper part of the data; the main analysis keeps every observation and the version without them is a robustness check. Confidence intervals come from subsampling with the subsample size chosen for each observation. The intervals lie above the estimated Farrell scores (at or below the points on the 1/Farrell axis of the figure) because DEA is biased towards efficiency and the intervals refer to the true score. About a quarter of the intervals use very small subsamples and should be read with caution. Tests and intervals treat the three observations of each university as independent, which they are not.
 
 **Numbers.**
 - ap potential outliers: 13 university-years of 6 universities (Roma La Sapienza, Bologna, Milano, Torino, Padova, Milano Politecnico) (`table_12_outliers.csv`); largest separation gaps at 3 and 4 deletions (0.068 and 0.041) (`table_12_ap_r0.csv`).
@@ -175,11 +177,11 @@ How to use this file: each section gives sentences to adapt, the numbers with th
 **Sentences to adapt.** The results are descriptive associations and have several limits that the reader should keep in mind. Each limit below is stated with the evidence that motivates it.
 
 1. **Little within-university variation.** Net of university and year effects only 2.6% of the sum of squares of the load remains (SD 0.037 against 0.229) (`table_08_ratio_sd.csv`); the observed analogue of the intervention occurs in 4 of 120 changes (`table_09_fixed_faculty.csv`). The within estimate (0.011, SE 0.350) is uninformative (`table_10_ols_long.csv`).
-2. **Mediator or confounder.** Costs and PhD students may lie on the path from students to research or reflect prior capacity; their timing is not established by the common one-year lag. Adding PhD students moves the load coefficient to -0.077 (SE 0.333) (`table_10_ols_long.csv`); the DAG does not claim a sufficient adjustment set (`table_16_dag_notes.csv`).
+2. **Mediator or confounder.** Costs of financial year t-1 largely precede enrolment for academic year t-1/t, so they mostly reflect prior resources; only a small residual part could respond to the new students (`table_07_data_notes.csv`). PhD students may lie on the path from students to research or reflect prior capacity. Adding PhD students moves the load coefficient to -0.077 (SE 0.333) (`table_10_ols_long.csv`); the DAG does not claim a sufficient adjustment set (`table_16_dag_notes.csv`).
 3. **Non-independent panel.** The frontier pools 183 observations of 61 universities, each three times; tests and subsampling treat them as independent (`table_12_notes.csv`).
 4. **Scopus coverage and humanities universities.** Their median Farrell scores are 21.38, 13.07, 4.76 (`table_12_efficiency.csv`); without them convexity is rejected and the rule selects FDH with 37% of units efficient and a rank correlation of 0.830 (`table_13_robustness_summary.csv`). Coverage of Italian-language monographs is to be verified (data request).
 5. **ADJUNCT FACULTY 2023.** 61 of 61 values are 0 in 2023 and none in 2020-2022; treated as missing and not used (`table_adjunct_check.csv`).
-6. **PhD students possibly counted among enrolled students.** They are 2.0% of enrolled students at the median (0.7%-5.5%); whether they are included is not documented (`table_07_data_notes.csv`).
+6. **Reference dates checked on two universities.** The dates of students, faculty and costs come from the ANVUR university indicator sheets and were checked against the workbook for Tuscia and Iuav only; they are assumed to hold for all universities (`table_07_data_notes.csv`).
 7. **Research staff partly an outcome of research.** Fellows and PhD students are often funded by research projects; the rank correlation between the research-staff frontier and the faculty-only frontier is 0.838 (`table_13_robustness_summary.csv`).
 8. **Unstable intervals.** 51 of 183 intervals use a subsample size m < 10 (`table_12_efficiency_summary.csv`).
 9. **Boundary effect in the conditional analysis.** At the main bandwidth 5 observations have fewer than 5 other universities in their window, all at the extremes of the load (ranks 1, 180, 181, 182, 183 of 183 in Z) (`table_14_summary.csv`, `table_14_conditional_efficiency.csv`); the fall of R there is partly mechanical, and the analysis is simplified (uniform window, global bandwidth, no inference on R).
