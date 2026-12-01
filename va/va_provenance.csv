@@ -1,0 +1,80 @@
+time,step,actor,action,detail
+14:27:19,setup,Human→AI,prompt,[md5 1d8b6519] Reply with the single word OK.
+14:27:23,setup,AI,answer (colab),OK
+14:27:29,data,Code,inputs loaded and MD5-checked,"6 files, R run 2026-11-29 17:26"
+14:27:29,data,Code,tables built,"obs (183, 24), uni (61, 13)"
+14:29:31,View1,Human,QUESTION_1,"How does research-only efficiency vary with the lagged teaching load across universities, and does the picture change between 2021 and 2023? The three humanities universities should be easy to tell apart."
+14:29:31,View1,Human→AI,prompt,"[md5 87008b18] Analyst request: How does research-only efficiency vary with the lagged teaching load across universities, and does the picture change between 2021 and 2023? The three humanities universities should be easy to tell apart."
+14:29:45,View1,AI,answer (colab),"```json {   ""$schema"": ""https://vega.github.io/schema/vega-lite/v5.json"",   ""title"": {     ""text"": ""Research-Only Efficiency and Lagged Teaching Load"",     ""subtitle"": ""Comparison of research-only efficiency against log teaching load by university group""   },   ""data"": {     ""name"": ""table""   },   ""…"
+14:29:46,View1,Code,"spec validated, rules respected",attempt 1
+14:29:46,View1,Code,PNG and spec exported,va_fig1_efficiency_vs_load
+14:30:07,View1,Human,OBS_View1_1,"The three humanities universities are positioned significantly lower in efficiency compared to all other institutions, regardless of their lagged teaching load, and this pattern remains consistent across all analyzed years. Furthermore, the average distance to the other universities remains substant…"
+14:30:07,View1,Human,OBS_View1_2,"In any given year, across the entire spectrum of teaching loads, the range of research-only efficiency remains relatively stable, spanning approximately from 0.4 to 1.0"
+14:30:07,View1,Human,OBS_View1_3,"Moving from 2021 to 2023, there is a general shift where universities exhibit lower research efficiency levels alongside an upward trend in their lagged teaching loads"
+14:30:19,View2,Human,QUESTION_2,"Which university-years combine a given publication volume with high research-only efficiency, and how do they differ from the others?"
+14:30:19,View2,Human→AI,prompt,"[md5 026136e8] Analyst request: Which university-years combine a given publication volume with high research-only efficiency, and how do they differ from the others?"
+14:30:41,View2,AI,answer (colab),"{   ""$schema"": ""https://vega.github.io/schema/vega-lite/v5.json"",   ""title"": {     ""text"": ""Research-Only Efficiency and Publication Volume"",     ""subtitle"": ""Scatter plot with linked selection list for the selected year"",     ""anchor"": ""start""   },   ""data"": {     ""name"": ""table""   },   ""params"": […"
+14:30:42,View2,Code,"spec validated, rules respected",attempt 1
+14:30:42,View2,Code,PNG and spec exported,va_fig2a_efficiency_vs_publications
+14:34:57,View2,Human,view2_brush (chart),"{""brush"": {""publications"": [216.14084644563658, 1532.015584317803], ""efficiency"": [0.8356499689869589, 1.0156499663047498]}, ""year"": 2021}"
+14:34:58,View2,Code,PNG re-exported with the human selection drawn in,"va_fig2a_efficiency_vs_publications: year_sel, brush"
+14:34:58,View2,Code,profile computed,"9 selected vs 52 others, year 2021"
+14:36:15,View2,Human→AI,prompt,"[md5 62b10334] Analyst request: The analysts brushed 9 university-years in 2021: Bari Politecnico, Basilicata, Catanzaro, Foggia, Molise, Napoli Parthenope, Piemonte Orientale, Roma Foro Italico, Sannio. Show how the selection differs from the others: one row per label, the standardized difference o…"
+14:36:31,View2,AI,answer (colab),"{   ""$schema"": ""https://vega.github.io/schema/vega-lite/v5.json"",   ""data"": {""name"": ""table""},   ""title"": {     ""text"": ""Standardized Differences Between Selected Universities and Others (2021)"",     ""subtitle"": ""Comparison of 9 selected universities against remaining institutions across indicators""…"
+14:36:32,View2,Code,"spec validated, rules respected",attempt 1
+14:36:32,View2,Code,PNG and spec exported,va_fig2b_profile
+14:36:44,View2,Human→AI,prompt,[md5 d2d32f31] Write 4 short numbered findings and one caveat. Descriptive only: no causal language. Use only numbers from the table; do not invent numbers.
+14:36:59,View2,AI,answer (colab),### Findings  1. **Substantially smaller institution size:** The selected universities have fewer faculty members (mean of 285.6667 vs. 951.1154; difference of -665.4487; standardized difference of -0.939) and fewer total research staff (mean of 473.8889 vs. 1762.6538; difference of -1288.7650; stan…
+14:40:59,View3-R1,Human,QUESTION_3,How do university rankings change between the faculty-only frontier (R9) and the research-staff frontier?
+14:40:59,View3-R1,Human→AI,prompt,[md5 5e2482e7] Analyst request: How do university rankings change between the faculty-only frontier (R9) and the research-staff frontier?
+14:41:10,View3-R1,AI,answer (colab),"```json {   ""$schema"": ""https://vega.github.io/schema/vega-lite/v5.json"",   ""data"": {""name"": ""table""},   ""title"": {     ""text"": ""University Rank Changes Between Frontier Versions"",     ""subtitle"": ""Comparison of median Farrell score ranks (2021-2023) between faculty-only and research-staff models""  …"
+14:41:10,View3-R1,Code,"spec validated, rules respected",attempt 1
+14:41:10,View3-R1,Code,PNG and spec exported,va_fig3a_rank_slope
+14:44:00,View3-R1,Human,view3_picks (chart),"[""Basilicata"", ""Catania"", ""L'Aquila"", ""Milano Politecnico"", ""Torino Politecnico"", ""Trento""]"
+14:44:00,View3-R1,Human,NOTE_View3_R1,"Universities that drop when fellows and PhD students enter the input (the two Politecnici, Trento) seem to have many of them per faculty member; those that rise (Catania, Foggia, L'Aquila) seem to have few. To check in Round 2: is the rank change related to the staff share? The bottom ten, including…"
+14:44:28,View3-R2,Human→AI,prompt,"[md5 a0ded1cd] Show rank_change (y) against staff_share (x), with a horizontal zero line; highlight and label our picks."
+14:44:45,View3-R2,AI,answer (colab),"{   ""$schema"": ""https://vega.github.io/schema/vega-lite/v5.json"",   ""data"": {""name"": ""table""},   ""title"": {     ""text"": ""Rank Change vs. Staff Share"",     ""subtitle"": ""Rank change when research staff are included, relative to ratio of staff to faculty"",     ""anchor"": ""start""   },   ""layer"": [     { …"
+14:44:45,View3-R2,Code,"spec validated, rules respected",attempt 1
+14:44:45,View3-R2,Code,PNG and spec exported,va_fig3b_change_vs_share
+14:45:17,View3-R3,Human,"added size_tier, share_tier (terciles) and unstable flag",31 universities with at least one unstable interval
+14:45:24,View3-R3,Human→AI,prompt,"[md5 a8f4823f] Analyst request: Plot rank_change (y) against staff_share (x), one panel per size_tier (Small, Medium, Large), shape by 'unstable', a horizontal zero line in each panel. Below, list the brushed universities ranked by rank_change."
+14:45:50,View3-R3,AI,answer (colab),"{   ""$schema"": ""https://vega.github.io/schema/vega-lite/v5.json"",   ""title"": {     ""text"": ""Rank Change vs. Staff Share Across University Size Tiers"",     ""subtitle"": ""Selection in scatter plots filters the ranked university list below"",     ""anchor"": ""start""   },   ""data"": {""name"": ""table""},   ""vco…"
+14:45:50,View3-R3,Code,"spec validated, rules respected",attempt 1
+14:45:50,View3-R3,Code,PNG and spec exported,va_fig3c_change_by_size
+14:46:19,View3-R3,Human,view3c_brush (chart),"{""staff_share"": [1.3160002737343268, 2], ""rank_change"": [-34.32500344030554, -20.12499907426537]}"
+14:46:19,View3-R3,Code,brushed universities listed,"3: Milano Politecnico, Torino Politecnico, Trento"
+14:46:19,View3-R3,Code,PNG re-exported with the human selection drawn in,va_fig3c_change_by_size: brush
+14:46:50,View3-R4,Code,descriptive statistics computed,"Spearman correlations are descriptive, not tests"
+14:46:50,View3-R4,Human→AI,prompt,[md5 ff9ce17b] Draft 6 numbered findings for the report. Use only these numbers.
+14:47:05,View3-R4,AI,answer (colab),"Here are 6 numbered findings based strictly on the provided data:  1. **Strong negative overall correlation between rank change and staff share**: Across all 61 universities, the Spearman correlation between rank change and staff share is -0.782, with an overall mean rank change of 0.00 and a mean a…"
+14:56:06,View3-R4,Human,CLAIM_View3_1,verified
+14:56:06,View3-R4,Human,CLAIM_View3_2,verified
+14:56:06,View3-R4,Human,CLAIM_View3_3,verified
+14:56:06,View3-R4,Human,CLAIM_View3_4,verified
+14:56:06,View3-R4,Human,CLAIM_View3_5,verified
+14:56:06,View3-R4,Human,CLAIM_View3_6,verified
+14:56:06,View3-R4,Human,NOTE_View3,"All numbers checked against the Round 4 tables. The negative correlation is largely mechanical: adding fellows and PhD students to the input raises the inputs most where they are many, so those universities lose ranks; it is a re-ranking due to the input definition, not an effect of the teaching loa…"
+14:56:15,export,Code,software versions written,versions.txt: python: 3.13.18; altair: 6.3.0; vl-convert-python: 1.9.0.post1; pandas: 2.2.3; numpy: 2.4.6; jsonschema: 4.26.0; anywidget: 0.11.0; provider: colab; model: (default); colab: True
+14:58:59,View2,Human,CLAIM_View2_1,verified
+14:58:59,View2,Human,CLAIM_View2_2,misleading
+14:58:59,View2,Human,CLAIM_View2_3,verified
+14:58:59,View2,Human,CLAIM_View2_4,verified
+14:58:59,View2,Human,CLAIM_View2_5,verified
+14:58:59,View2,Human,NOTE_View2,"All numbers match the table of Step 2.3. Sentences 1-2: size and publications differ mainly because the brush selected 216-1,532 publications (sentence 2 restates the selection criterion). Sentence 3: the lower (fellows + PhD)/faculty ratio is partly mechanical, since they are part of the research-s…"
+14:59:01,View2,Human,CLAIM_View2_1,verified
+14:59:01,View2,Human,CLAIM_View2_2,misleading
+14:59:01,View2,Human,CLAIM_View2_3,verified
+14:59:01,View2,Human,CLAIM_View2_4,verified
+14:59:01,View2,Human,CLAIM_View2_5,verified
+14:59:01,View2,Human,NOTE_View2,"All numbers match the table of Step 2.3. Sentences 1-2: size and publications differ mainly because the brush selected 216-1,532 publications (sentence 2 restates the selection criterion). Sentence 3: the lower (fellows + PhD)/faculty ratio is partly mechanical, since they are part of the research-s…"
+14:59:11,export,Code,software versions written,versions.txt: python: 3.13.18; altair: 6.3.0; vl-convert-python: 1.9.0.post1; pandas: 2.2.3; numpy: 2.4.6; jsonschema: 4.26.0; anywidget: 0.11.0; provider: colab; model: (default); colab: True
+14:59:56,View1,Human,OBS_View1_1,"The three humanities universities are positioned significantly lower in efficiency compared to all other institutions, regardless of their lagged teaching load, and this pattern remains consistent across all analyzed years. Furthermore, the average distance to the other universities remains substant…"
+14:59:56,View1,Human,OBS_View1_2,"In any given year, across the entire spectrum of teaching loads, the range of research-only efficiency remains relatively stable, spanning approximately from 0.4 to 1.0"
+14:59:56,View1,Human,OBS_View1_3,"Moving from 2021 to 2023 the whole cloud moves down (lower research-only efficiency) and slightly to the left (lower lagged teaching loads). The pooled frontier is defined by 2021 observations, so the downward shift is relative to that year (see R1-R3 of g4/13)."
+14:59:57,View1,Human,OBS_View1_1,"The three humanities universities are positioned significantly lower in efficiency compared to all other institutions, regardless of their lagged teaching load, and this pattern remains consistent across all analyzed years. Furthermore, the average distance to the other universities remains substant…"
+14:59:57,View1,Human,OBS_View1_2,"In any given year, across the entire spectrum of teaching loads, the range of research-only efficiency remains relatively stable, spanning approximately from 0.4 to 1.0"
+14:59:57,View1,Human,OBS_View1_3,"Moving from 2021 to 2023 the whole cloud moves down (lower research-only efficiency) and slightly to the left (lower lagged teaching loads). The pooled frontier is defined by 2021 observations, so the downward shift is relative to that year (see R1-R3 of g4/13)."
+15:00:03,View1,Human,OBS_View1_1,"The three humanities universities are positioned significantly lower in efficiency compared to all other institutions, regardless of their lagged teaching load, and this pattern remains consistent across all analyzed years. Furthermore, the average distance to the other universities remains substant…"
+15:00:03,View1,Human,OBS_View1_2,"In any given year, across the entire spectrum of teaching loads, the range of research-only efficiency remains relatively stable, spanning approximately from 0.4 to 1.0"
+15:00:03,View1,Human,OBS_View1_3,"Moving from 2021 to 2023 the whole cloud moves down (lower research-only efficiency) and slightly to the left (lower lagged teaching loads). The pooled frontier is defined by 2021 observations, so the downward shift is relative to that year (see R1-R3 of g4/13)."
+15:00:18,export,Code,software versions written,versions.txt: python: 3.13.18; altair: 6.3.0; vl-convert-python: 1.9.0.post1; pandas: 2.2.3; numpy: 2.4.6; jsonschema: 4.26.0; anywidget: 0.11.0; provider: colab; model: (default); colab: True

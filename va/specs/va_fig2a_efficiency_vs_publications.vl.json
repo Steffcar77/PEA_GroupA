@@ -1,0 +1,169 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Research-Only Efficiency and Publication Volume",
+  "subtitle": "Scatter plot with linked selection list for the selected year",
+  "anchor": "start"
+ },
+ "data": {
+  "name": "table"
+ },
+ "params": [
+  {
+   "name": "year_sel",
+   "value": 2021,
+   "bind": {
+    "input": "range",
+    "min": 2021,
+    "max": 2023,
+    "step": 1,
+    "name": "Year: "
+   }
+  }
+ ],
+ "transform": [
+  {
+   "filter": "datum.year == year_sel"
+  }
+ ],
+ "hconcat": [
+  {
+   "title": "Efficiency vs. Publications",
+   "width": 380,
+   "height": 350,
+   "params": [
+    {
+     "name": "brush",
+     "select": {
+      "type": "interval",
+      "encodings": [
+       "x",
+       "y"
+      ]
+     }
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 65,
+    "color": "#4d4d4d"
+   },
+   "encoding": {
+    "x": {
+     "field": "publications",
+     "type": "quantitative",
+     "scale": {
+      "type": "log"
+     },
+     "title": "Publications (log scale)"
+    },
+    "y": {
+     "field": "efficiency",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       0,
+       1.05
+      ]
+     },
+     "title": "Research-only Efficiency"
+    },
+    "shape": {
+     "field": "group",
+     "type": "nominal",
+     "legend": {
+      "orient": "bottom",
+      "title": "University Group"
+     }
+    },
+    "opacity": {
+     "condition": {
+      "param": "brush",
+      "value": 0.9
+     },
+     "value": 0.25
+    },
+    "tooltip": [
+     {
+      "field": "university",
+      "type": "nominal",
+      "title": "University"
+     },
+     {
+      "field": "group",
+      "type": "nominal",
+      "title": "Group"
+     },
+     {
+      "field": "publications",
+      "type": "quantitative",
+      "title": "Publications"
+     },
+     {
+      "field": "efficiency",
+      "type": "quantitative",
+      "format": ".3f",
+      "title": "Efficiency"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Brushed Universities (Efficiency)",
+   "width": 180,
+   "height": {
+    "step": 14
+   },
+   "transform": [
+    {
+     "filter": {
+      "param": "brush",
+      "empty": false
+     }
+    }
+   ],
+   "mark": {
+    "type": "bar",
+    "color": "#4d4d4d"
+   },
+   "encoding": {
+    "y": {
+     "field": "university",
+     "type": "nominal",
+     "sort": "-x",
+     "title": null
+    },
+    "x": {
+     "field": "efficiency",
+     "type": "quantitative",
+     "scale": {
+      "domain": [
+       0,
+       1
+      ]
+     },
+     "title": "Efficiency"
+    },
+    "tooltip": [
+     {
+      "field": "university",
+      "type": "nominal",
+      "title": "University"
+     },
+     {
+      "field": "efficiency",
+      "type": "quantitative",
+      "format": ".3f",
+      "title": "Efficiency"
+     },
+     {
+      "field": "publications",
+      "type": "quantitative",
+      "title": "Publications"
+     }
+    ]
+   }
+  }
+ ]
+}

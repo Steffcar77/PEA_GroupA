@@ -365,7 +365,7 @@ Benchmark dell'anno scorso (progetto di Rita), errori da evitare:
 - "test" ridotti a un confronto tra DEA e FDH.
 Noi usiamo risorse vere e test formali.
 
-## Stato del lavoro (aggiornato al 29 novembre 2026)
+## Stato del lavoro (aggiornato al 1 dicembre 2026)
 - Ambiente: R 4.5.3 (C:\Program Files\R\R-4.5.3\bin\Rscript.exe; sul PC di Stefano c'è anche
   R 4.4.1 e Rscript non è nel PATH), sfa 1.2.0, FEAR 5.0.
 - Fatto: run_all_g4.R, g4/07–16; data/ (deflatore NIC); report/note_for_professor.md.
@@ -423,6 +423,11 @@ Noi usiamo risorse vere e test formali.
   posto di "Come usarlo martedì", nessun riferimento interno (martedì, tempi, date di lavoro, frasi
   in italiano); etichette di unstable "Unstable (m < 10)" / "Stable" (legenda di fig 3c intera).
   Test test_fixture passato. Ruoli e tempi di martedì sono nel diario.
+- 1 dicembre 2026, visual analytics eseguita in gruppo in Colab (PROVIDER "colab", modello
+  "(default)"), export finale 15:00 UTC: contenuto di va_outputs.zip in va/, notebook con i moduli
+  compilati (senza output). Tutte le frasi dell'AI classificate (View 2: frase 2 misleading, altre
+  verified; View 3: tutte verified); selezioni lette dal grafico. Difetto aperto nel controllo
+  finale dell'export (diario). Pipeline R e output/ invariati.
 - La prof il 27/11 ha chiesto i dottorandi insieme ai ricercatori. Il 28/11 (ore 23:47) ha
   risposto alla mail: si possono fare tutte le analisi, comprese quelle descrittive; per la parte
   non parametrica le misure condizionali con Z = carico didattico sarebbero più appropriate, ma i
@@ -474,14 +479,11 @@ Noi usiamo risorse vere e test formali.
 2. g4/14 fatto il 28/11 e confermato il 29/11 come versione semplificata e descrittiva
    (deviazione 15). Regola di lettura citata da Badin, Daraio e Simar (2012) (dispensa, §18).
    Lo stimatore segue estimator_short di 12 (campione principale confermato il 29/11: DEA CRS).
-3. Visual analytics martedì 1 dicembre 2026 (notebook congelato il 30/11): run in gruppo in Colab
-   di va/PEA_G4_visual_analytics.ipynb con PROVIDER "colab" e va/data/pea_g4_va_inputs.zip, con
-   osservazioni, selezioni e classificazioni (istruzioni nella cella "How to run"; ruoli e tempi,
-   circa 1 ora e 40 minuti, nel diario). Dopo: copiare il contenuto di va_outputs.zip in va/;
-   "re-run the notebook once in replay mode and check that it reproduces the session (same
-   figures, same selections)"; commit, poi la Sezione 5 di results_for_report.md con le verifiche umane, poi il tag
-   v1.0-report. La pipeline R non cambia: nessuna nuova esecuzione completa (servirebbe solo con
-   uno script R in g4/).
+3. Visual analytics: sessione fatta il 1/12/2026 (diario). Restano: replay del notebook
+   (PROVIDER "replay") per verificare che riproduca la sessione (stesse figure, stesse selezioni);
+   correzione del controllo finale dell'export (confronto con le chiavi attese; modifica al
+   notebook congelato, da concordare con Stefano); commit; Sezione 5 di results_for_report.md con
+   le verifiche umane; tag v1.0-report. La pipeline R non cambia.
 4. Report e slide, quando Stefano lo chiede: integrare systematic review, simulazione,
    richiesta dati e limiti; R7 in evidenza come limite di misura (copertura Scopus).
 5. Facoltativo: theory_QA.md per l'orale.

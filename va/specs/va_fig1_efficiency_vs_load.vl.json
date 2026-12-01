@@ -1,0 +1,110 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Research-Only Efficiency and Lagged Teaching Load",
+  "subtitle": "Comparison of research-only efficiency against log teaching load by university group"
+ },
+ "data": {
+  "name": "table"
+ },
+ "params": [
+  {
+   "name": "year_sel",
+   "value": 2021,
+   "bind": {
+    "input": "range",
+    "min": 2021,
+    "max": 2023,
+    "step": 1,
+    "name": "Year: "
+   }
+  }
+ ],
+ "transform": [
+  {
+   "filter": "datum.year == year_sel"
+  }
+ ],
+ "mark": {
+  "type": "point",
+  "filled": true,
+  "size": 80,
+  "color": "#333333",
+  "opacity": 0.8
+ },
+ "encoding": {
+  "x": {
+   "field": "lag_log_teaching_load",
+   "type": "quantitative",
+   "scale": {
+    "zero": false
+   },
+   "title": "Lagged Teaching Load (log(enrolled students / faculty))"
+  },
+  "y": {
+   "field": "efficiency",
+   "type": "quantitative",
+   "scale": {
+    "domain": [
+     0,
+     1
+    ]
+   },
+   "title": "Research-Only Efficiency (1 / Farrell output score)"
+  },
+  "shape": {
+   "field": "group",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Other universities",
+     "Humanities (3 universities)"
+    ],
+    "range": [
+     "circle",
+     "triangle-up"
+    ]
+   },
+   "legend": {
+    "orient": "bottom",
+    "title": "University Group"
+   }
+  },
+  "tooltip": [
+   {
+    "field": "university",
+    "type": "nominal",
+    "title": "University"
+   },
+   {
+    "field": "year",
+    "type": "quantitative",
+    "title": "Year"
+   },
+   {
+    "field": "efficiency",
+    "type": "quantitative",
+    "format": ".3f",
+    "title": "Efficiency"
+   },
+   {
+    "field": "efficiency_farrell",
+    "type": "quantitative",
+    "format": ".3f",
+    "title": "Farrell Output Score"
+   },
+   {
+    "field": "lag_log_teaching_load",
+    "type": "quantitative",
+    "format": ".3f",
+    "title": "Lagged Teaching Load"
+   },
+   {
+    "field": "publications",
+    "type": "quantitative",
+    "format": ",d",
+    "title": "Publications"
+   }
+  ]
+ }
+}

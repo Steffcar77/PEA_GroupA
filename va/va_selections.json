@@ -1,0 +1,57 @@
+{
+ "selections": {
+  "view2_brush": {
+   "brush": {
+    "publications": [
+     216.14084644563658,
+     1532.015584317803
+    ],
+    "efficiency": [
+     0.8356499689869589,
+     1.0156499663047498
+    ]
+   },
+   "year": 2021
+  },
+  "view3_picks": [
+   "Basilicata",
+   "Catania",
+   "L'Aquila",
+   "Milano Politecnico",
+   "Torino Politecnico",
+   "Trento"
+  ],
+  "view3c_brush": {
+   "staff_share": [
+    1.3160002737343268,
+    2
+   ],
+   "rank_change": [
+    -34.32500344030554,
+    -20.12499907426537
+   ]
+  }
+ },
+ "human": {
+  "QUESTION_1": "How does research-only efficiency vary with the lagged teaching load across universities, and does the picture change between 2021 and 2023? The three humanities universities should be easy to tell apart.",
+  "OBS_View1_1": "The three humanities universities are positioned significantly lower in efficiency compared to all other institutions, regardless of their lagged teaching load, and this pattern remains consistent across all analyzed years. Furthermore, the average distance to the other universities remains substantial.",
+  "OBS_View1_2": "In any given year, across the entire spectrum of teaching loads, the range of research-only efficiency remains relatively stable, spanning approximately from 0.4 to 1.0",
+  "OBS_View1_3": "Moving from 2021 to 2023 the whole cloud moves down (lower research-only efficiency) and slightly to the left (lower lagged teaching loads). The pooled frontier is defined by 2021 observations, so the downward shift is relative to that year (see R1-R3 of g4/13).",
+  "QUESTION_2": "Which university-years combine a given publication volume with high research-only efficiency, and how do they differ from the others?",
+  "QUESTION_3": "How do university rankings change between the faculty-only frontier (R9) and the research-staff frontier?",
+  "NOTE_View3_R1": "Universities that drop when fellows and PhD students enter the input (the two Politecnici, Trento) seem to have many of them per faculty member; those that rise (Catania, Foggia, L'Aquila) seem to have few. To check in Round 2: is the rank change related to the staff share? The bottom ten, including the humanities universities, do not move.",
+  "CLAIM_View3_1": "verified",
+  "CLAIM_View3_2": "verified",
+  "CLAIM_View3_3": "verified",
+  "CLAIM_View3_4": "verified",
+  "CLAIM_View3_5": "verified",
+  "CLAIM_View3_6": "verified",
+  "NOTE_View3": "All numbers checked against the Round 4 tables. The negative correlation is largely mechanical: adding fellows and PhD students to the input raises the inputs most where they are many, so those universities lose ranks; it is a re-ranking due to the input definition, not an effect of the teaching load. The largest drops are large research-intensive universities (the two Politecnici, Trento) whose fellows and PhD students may partly be an outcome of research funding. The big movers have stable intervals, so their moves are not due to uncertain scores. Mean rank change is 0 by construction (sentence 1). Size tiers are sensitive to universities exactly at the tercile limits (sentence 2). Descriptive only.",
+  "CLAIM_View2_1": "verified",
+  "CLAIM_View2_2": "misleading",
+  "CLAIM_View2_3": "verified",
+  "CLAIM_View2_4": "verified",
+  "CLAIM_View2_5": "verified",
+  "NOTE_View2": "All numbers match the table of Step 2.3. Sentences 1-2: size and publications differ mainly because the brush selected 216-1,532 publications (sentence 2 restates the selection criterion). Sentence 3: the lower (fellows + PhD)/faculty ratio is partly mechanical, since they are part of the research-staff input. Sentence 5 omits that the group was selected on efficiency and publications. The AI does not mention the teaching load, the variable of interest: it does not differ from the others (std. diff. -0.08). n = 9; descriptive only."
+ }
+}

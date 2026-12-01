@@ -1,0 +1,171 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Rank Change vs. Staff Share Across University Size Tiers",
+  "subtitle": "Selection in scatter plots filters the ranked university list below",
+  "anchor": "start"
+ },
+ "data": {
+  "name": "table"
+ },
+ "vconcat": [
+  {
+   "facet": {
+    "column": {
+     "field": "size_tier",
+     "type": "nominal",
+     "sort": [
+      "Small",
+      "Medium",
+      "Large"
+     ],
+     "title": "Size Tier"
+    }
+   },
+   "spec": {
+    "width": 200,
+    "height": 220,
+    "layer": [
+     {
+      "mark": {
+       "type": "rule",
+       "color": "#969696",
+       "strokeDash": [
+        4,
+        4
+       ]
+      },
+      "encoding": {
+       "y": {
+        "datum": 0
+       }
+      }
+     },
+     {
+      "params": [
+       {
+        "name": "brush",
+        "select": {
+         "type": "interval"
+        }
+       }
+      ],
+      "mark": {
+       "type": "point",
+       "filled": true,
+       "size": 65,
+       "opacity": 0.85
+      },
+      "encoding": {
+       "x": {
+        "field": "staff_share",
+        "type": "quantitative",
+        "title": "Staff Share (Fellows + PhD / Faculty)"
+       },
+       "y": {
+        "field": "rank_change",
+        "type": "quantitative",
+        "title": "Rank Change"
+       },
+       "shape": {
+        "field": "unstable",
+        "type": "nominal",
+        "legend": {
+         "orient": "bottom",
+         "title": "Stability"
+        }
+       },
+       "color": {
+        "value": "#000000"
+       },
+       "tooltip": [
+        {
+         "field": "university",
+         "type": "nominal",
+         "title": "University"
+        },
+        {
+         "field": "rank_change",
+         "type": "quantitative",
+         "title": "Rank Change"
+        },
+        {
+         "field": "staff_share",
+         "type": "quantitative",
+         "title": "Staff Share",
+         "format": ".3f"
+        },
+        {
+         "field": "size_tier",
+         "type": "nominal",
+         "title": "Size Tier"
+        },
+        {
+         "field": "unstable",
+         "type": "nominal",
+         "title": "Stability"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "title": {
+    "text": "Selected Universities Ranked by Rank Change",
+    "anchor": "start"
+   },
+   "width": 640,
+   "height": {
+    "step": 14
+   },
+   "transform": [
+    {
+     "filter": {
+      "param": "brush",
+      "empty": false
+     }
+    }
+   ],
+   "mark": {
+    "type": "bar",
+    "color": "#4d4d4d"
+   },
+   "encoding": {
+    "y": {
+     "field": "university",
+     "type": "nominal",
+     "sort": {
+      "field": "rank_change",
+      "order": "descending"
+     },
+     "title": "University"
+    },
+    "x": {
+     "field": "rank_change",
+     "type": "quantitative",
+     "title": "Rank Change"
+    },
+    "tooltip": [
+     {
+      "field": "university",
+      "type": "nominal",
+      "title": "University"
+     },
+     {
+      "field": "rank_change",
+      "type": "quantitative",
+      "title": "Rank Change"
+     },
+     {
+      "field": "staff_share",
+      "type": "quantitative",
+      "title": "Staff Share",
+      "format": ".3f"
+     }
+    ]
+   }
+  }
+ ]
+}

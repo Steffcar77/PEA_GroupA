@@ -1,0 +1,90 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "data": {
+  "name": "table"
+ },
+ "title": {
+  "text": "Standardized Differences Between Selected Universities and Others (2021)",
+  "subtitle": "Comparison of 9 selected universities against remaining institutions across indicators"
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#000000",
+    "strokeDash": [
+     3,
+     3
+    ]
+   },
+   "encoding": {
+    "x": {
+     "datum": 0
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "bar",
+    "color": "#4d4d4d"
+   },
+   "encoding": {
+    "y": {
+     "field": "label",
+     "type": "nominal",
+     "title": "Variable",
+     "sort": {
+      "field": "std_difference",
+      "order": "descending"
+     }
+    },
+    "x": {
+     "field": "std_difference",
+     "type": "quantitative",
+     "title": "Standardized Difference (SD)"
+    },
+    "tooltip": [
+     {
+      "field": "label",
+      "type": "nominal",
+      "title": "Variable"
+     },
+     {
+      "field": "std_difference",
+      "type": "quantitative",
+      "title": "Std. Difference",
+      "format": ".3f"
+     },
+     {
+      "field": "difference",
+      "type": "quantitative",
+      "title": "Difference",
+      "format": ".3f"
+     },
+     {
+      "field": "selection_mean",
+      "type": "quantitative",
+      "title": "Selection Mean",
+      "format": ".3f"
+     },
+     {
+      "field": "others_mean",
+      "type": "quantitative",
+      "title": "Others Mean",
+      "format": ".3f"
+     },
+     {
+      "field": "n_selection",
+      "type": "quantitative",
+      "title": "N (Selection)"
+     },
+     {
+      "field": "n_others",
+      "type": "quantitative",
+      "title": "N (Others)"
+     }
+    ]
+   }
+  }
+ ]
+}

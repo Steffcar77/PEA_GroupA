@@ -1,0 +1,187 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "data": {
+  "name": "table"
+ },
+ "title": {
+  "text": "University Rank Changes Between Frontier Versions",
+  "subtitle": "Comparison of median Farrell score ranks (2021-2023) between faculty-only and research-staff models"
+ },
+ "width": 500,
+ "height": 600,
+ "encoding": {
+  "x": {
+   "field": "version",
+   "type": "ordinal",
+   "sort": [
+    "Faculty only (R9)",
+    "Research staff (main)"
+   ],
+   "axis": {
+    "title": "Frontier Version",
+    "labelAngle": 0
+   }
+  },
+  "y": {
+   "field": "rank",
+   "type": "quantitative",
+   "scale": {
+    "reverse": true
+   },
+   "axis": {
+    "title": "Rank (1 = Most Efficient)"
+   }
+  }
+ },
+ "layer": [
+  {
+   "params": [
+    {
+     "name": "pick",
+     "select": {
+      "type": "point",
+      "fields": [
+       "university"
+      ]
+     }
+    }
+   ],
+   "mark": {
+    "type": "line",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "detail": {
+     "field": "university",
+     "type": "nominal"
+    },
+    "color": {
+     "condition": {
+      "param": "pick",
+      "value": "#000000"
+     },
+     "value": "#d9d9d9"
+    },
+    "opacity": {
+     "condition": {
+      "param": "pick",
+      "value": 1
+     },
+     "value": 0.4
+    },
+    "tooltip": [
+     {
+      "field": "university",
+      "type": "nominal",
+      "title": "University"
+     },
+     {
+      "field": "version",
+      "type": "nominal",
+      "title": "Version"
+     },
+     {
+      "field": "rank",
+      "type": "quantitative",
+      "title": "Rank"
+     },
+     {
+      "field": "rank_change",
+      "type": "quantitative",
+      "title": "Rank Change"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 30
+   },
+   "encoding": {
+    "detail": {
+     "field": "university",
+     "type": "nominal"
+    },
+    "color": {
+     "condition": {
+      "param": "pick",
+      "value": "#000000"
+     },
+     "value": "#969696"
+    },
+    "tooltip": [
+     {
+      "field": "university",
+      "type": "nominal",
+      "title": "University"
+     },
+     {
+      "field": "version",
+      "type": "nominal",
+      "title": "Version"
+     },
+     {
+      "field": "rank",
+      "type": "quantitative",
+      "title": "Rank"
+     },
+     {
+      "field": "rank_change",
+      "type": "quantitative",
+      "title": "Rank Change"
+     }
+    ]
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.label_top10 && datum.version === 'Research staff (main)'"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 8,
+    "fontSize": 10
+   },
+   "encoding": {
+    "text": {
+     "field": "university",
+     "type": "nominal"
+    },
+    "color": {
+     "condition": {
+      "param": "pick",
+      "value": "#000000"
+     },
+     "value": "#4d4d4d"
+    },
+    "tooltip": [
+     {
+      "field": "university",
+      "type": "nominal",
+      "title": "University"
+     },
+     {
+      "field": "version",
+      "type": "nominal",
+      "title": "Version"
+     },
+     {
+      "field": "rank",
+      "type": "quantitative",
+      "title": "Rank"
+     },
+     {
+      "field": "rank_change",
+      "type": "quantitative",
+      "title": "Rank Change"
+     }
+    ]
+   }
+  }
+ ]
+}

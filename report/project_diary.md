@@ -594,6 +594,44 @@ passi restano in CLAUDE.md.
   decidono; circa 1 ora e 40 minuti. Dopo: copiare va_outputs.zip in va/, scrivere la Sezione 5 di
   results_for_report.md, tag v1.0-report.
 
+1 dicembre 2026 – Visual analytics: sessione in gruppo in Colab (Filippo)
+- Cosa: esecuzione completa di va/PEA_G4_visual_analytics.ipynb in Colab con PROVIDER "colab"
+  (Gemini di Colab; modello non indicato: "(default)" in versions.txt), input
+  va/data/pea_g4_va_inputs.zip (R run 29/11 17:26, MD5 controllati). Sessione 14:27–15:00 ora di
+  Colab (UTC; 15:27–16:00 in Italia), export finale alle 15:00:18 UTC. Gli export precedenti della
+  stessa sessione non sono usati.
+- Selezioni (tutte lette dal grafico: "(chart)" nella provenienza):
+  - View 2: brush sul 2021, pubblicazioni 216–1.532 ed efficienza 0,84–1,02 → 9 atenei: Bari
+    Politecnico, Basilicata, Catanzaro, Foggia, Molise, Napoli Parthenope, Piemonte Orientale,
+    Roma Foro Italico, Sannio (profilo: 9 contro 52);
+  - View 3: 6 atenei scelti sul grafico a pendenza (Basilicata, Catania, L'Aquila, Milano
+    Politecnico, Torino Politecnico, Trento); brush di fig 3c su 3 (Milano Politecnico, Torino
+    Politecnico, Trento).
+- Giudizi sulle frasi dell'AI (nessuna frase ancora da classificare): View 2, frase 2
+  "misleading" (ripete il criterio della selezione), le altre 4 "verified"; View 3, tutte e 6
+  "verified". Note del gruppo in NOTE_View2, NOTE_View3_R1 e NOTE_View3 (va_selections.json).
+- Correzione tracciata: OBS_View1_3 alle 14:30 diceva che tra 2021 e 2023 il carico ritardato
+  sale; corretta alle 14:59: la nuvola scende (efficienza più bassa rispetto al 2021, che definisce
+  la frontiera pooled; vedi R1–R3 di g4/13) e si sposta un po' a sinistra (carico più basso).
+  Entrambe le versioni restano nella provenienza.
+- Controlli prima del commit (Claude, sola lettura): zip con i 17 file attesi; provider colab;
+  nessuna chiave umana vuota, "(empty)" o "(to classify)"; cache con provider colab, recorded
+  2026-12-01 15:00 e r_run 2026-11-29 17:26, uguale al MANIFEST; notebook senza output, codice
+  identico al notebook congelato del 30/11, cambiano solo i valori dei moduli (4 celle), uguali a
+  va_selections.json; nessun file di test_fixture.
+- File: contenuto dello zip in va/ (va_provenance.csv, va_replay_cache.json, va_selections.json,
+  versions.txt, figures/ con 7 PNG, specs/ con 6 .vl.json); notebook sostituito con quello salvato
+  da Colab (stesso codice, formato JSON di Colab: per questo il diff è grande). Pipeline R e
+  output/ invariati.
+- Difetto trovato nel notebook: l'ultima cella controlla solo le chiavi già registrate. Se una
+  cella di claim check non viene eseguita, l'export dice "Every AI sentence is classified" anche se
+  mancano giudizi. Nella provenienza c'è un export alle 14:56:15, prima che i claim di View 2
+  fossero registrati (14:58:59); l'export finale li contiene tutti. Correzione da fare: confrontare
+  con l'elenco delle chiavi attese (OBS_View1_1–3, CLAIM_View2_1–5, NOTE_View2, NOTE_View3_R1,
+  CLAIM_View3_1–6, NOTE_View3). Non ancora corretto (notebook congelato).
+- Da fare: replay del notebook (PROVIDER "replay") per verificare che riproduca la sessione;
+  correzione del controllo finale dell'export; Sezione 5 di results_for_report.md; tag v1.0-report.
+
 ## Note sui risultati (dagli output del 22 novembre 2026)
 - Interpretazione del coefficiente (10 e 06): con lag_log_faculty sempre presente, il coefficiente
   di log(S/F) coincide con quello di log S a docenti fissi, cioè l'intervento scelto ("più studenti

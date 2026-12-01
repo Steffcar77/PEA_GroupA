@@ -1,0 +1,145 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "data": {
+  "name": "table"
+ },
+ "title": {
+  "text": "Rank Change vs. Staff Share",
+  "subtitle": "Rank change when research staff are included, relative to ratio of staff to faculty",
+  "anchor": "start"
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rule",
+    "strokeDash": [
+     4,
+     4
+    ],
+    "color": "#969696"
+   },
+   "encoding": {
+    "y": {
+     "datum": 0
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "filled": true
+   },
+   "encoding": {
+    "x": {
+     "field": "staff_share",
+     "type": "quantitative",
+     "title": "Staff Share (Fellows + PhD students / Faculty)"
+    },
+    "y": {
+     "field": "rank_change",
+     "type": "quantitative",
+     "title": "Rank Change (positive = better rank with research staff)"
+    },
+    "color": {
+     "field": "picked",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "Picked",
+       "Other"
+      ],
+      "range": [
+       "#000000",
+       "#969696"
+      ]
+     },
+     "legend": {
+      "orient": "bottom",
+      "title": "Selection"
+     }
+    },
+    "shape": {
+     "field": "picked",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "Picked",
+       "Other"
+      ],
+      "range": [
+       "square",
+       "circle"
+      ]
+     },
+     "legend": {
+      "orient": "bottom",
+      "title": "Selection"
+     }
+    },
+    "size": {
+     "field": "picked",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "Picked",
+       "Other"
+      ],
+      "range": [
+       100,
+       35
+      ]
+     },
+     "legend": {
+      "orient": "bottom",
+      "title": "Selection"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "university",
+      "type": "nominal",
+      "title": "University"
+     },
+     {
+      "field": "staff_share",
+      "type": "quantitative",
+      "title": "Staff Share",
+      "format": ".3f"
+     },
+     {
+      "field": "rank_change",
+      "type": "quantitative",
+      "title": "Rank Change"
+     }
+    ]
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.picked == 'Picked'"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "dy": -8,
+    "fontSize": 10,
+    "color": "#000000"
+   },
+   "encoding": {
+    "x": {
+     "field": "staff_share",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "rank_change",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "university",
+     "type": "nominal"
+    }
+   }
+  }
+ ]
+}
